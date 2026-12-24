@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { DemoTopBar } from '@/components/DemoTopBar';
 import { InterestLpConfig, INTEREST_LP_LIST } from '@/data/lpData';
 import { EXCLUSIVE_GUIDES } from '@/data/exclusiveGuides';
+import { OFFICIAL_SITE_CONTENT, SALON_INFO } from '@/data/seedData';
 import { useColletStore } from '@/context/ColletStoreContext';
 import {
   Sparkles,
@@ -17,6 +18,10 @@ import {
   Quote,
   XCircle,
   Star,
+  MapPin,
+  Clock,
+  HelpCircle,
+  Award,
 } from 'lucide-react';
 
 export function InterestLpPage({ config }: { config: InterestLpConfig }) {
@@ -290,61 +295,169 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
         </section>
 
         {/* =====================================================
-            4. 専門家の信頼＆イメージ事例（お客様の声）
+            4. 信頼獲得：代表・大平めぐみ氏 実写真プロフィール＆経歴・資格・お客様の声
         ===================================================== */}
         <section
-          className="rounded-[2rem] p-7 sm:p-10 border border-black/5 space-y-6"
+          className="rounded-[2rem] p-6 sm:p-10 border border-black/5 space-y-8"
           style={{ backgroundColor: theme.mainSoft }}
         >
-          <div className="grid lg:grid-cols-5 gap-6 items-center">
-            <div className="lg:col-span-3 space-y-3">
-              <div
-                className="font-display text-xs tracking-[0.24em] uppercase font-semibold"
-                style={{ color: theme.mainColor }}
-              >
-                EXPERT CREDIBILITY
+          {/* 代表プロフィールカード（実写真＋14年現場経験＋資格） */}
+          <div className="bg-white rounded-3xl overflow-hidden border border-black/5 shadow-sm grid lg:grid-cols-12">
+            <div className="lg:col-span-4 relative min-h-[300px]">
+              <img
+                src={OFFICIAL_SITE_CONTENT.ownerImage}
+                alt="Styling Salon Collet 代表 大平めぐみ"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div className="lg:col-span-8 p-6 sm:p-8 space-y-4">
+              <div>
+                <div
+                  className="font-display text-xs tracking-[0.24em] uppercase font-semibold"
+                  style={{ color: theme.mainColor }}
+                >
+                  PROFILE &amp; CREDIBILITY
+                </div>
+                <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold text-[#23201E] mt-1">
+                  担当イメージコンサルタント：{SALON_INFO.owner}
+                  <span className="font-display text-sm text-[#8C827A] ml-2">
+                    - {SALON_INFO.ownerEn} -
+                  </span>
+                </h2>
+                <p className="text-xs text-[#6E655F] mt-1">
+                  那須塩原在住 ／ {SALON_INFO.ownerProfile.pc} ／ 顔タイプ：{SALON_INFO.ownerProfile.faceType} ／ 骨格：{SALON_INFO.ownerProfile.skeleton}
+                </p>
               </div>
-              <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold text-[#23201E]">
-                Styling Salon Collet が選ばれる理由
-              </h2>
-              <p className="text-sm text-[#433C38] leading-relaxed">{config.colletStrength}</p>
+
+              <p className="text-xs sm:text-sm text-[#433C38] leading-relaxed">{config.colletStrength}</p>
+
+              {/* 経歴・資格 */}
+              <div className="grid sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1">
+                  <div className="font-bold text-[#23201E] flex items-center gap-1.5">
+                    <Award className="w-3.5 h-3.5" style={{ color: theme.mainColor }} />
+                    現場経歴（ブライダル計14年）
+                  </div>
+                  {SALON_INFO.ownerProfile.career.map((c) => (
+                    <div key={c} className="text-[#4D4640]">・{c}</div>
+                  ))}
+                </div>
+                <div className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1">
+                  <div className="font-bold text-[#23201E]">保有資格</div>
+                  <div className="flex flex-wrap gap-1 pt-0.5">
+                    {SALON_INFO.ownerProfile.qualifications.map((q) => (
+                      <span
+                        key={q}
+                        className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-[#E8E1DA] text-[#4D4640]"
+                      >
+                        {q}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
 
               {/* 選ばれる理由の詳細 */}
-              <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-white border border-black/5 shadow-xs space-y-2.5">
+              <div className="p-4 rounded-2xl border border-black/5 space-y-1.5" style={{ backgroundColor: theme.pageBg }}>
                 <p className="text-xs text-[#6E655F] leading-relaxed">
                   <strong>よくあるお悩み：</strong>
                   {config.because.competitorLimit}
                 </p>
                 <p
-                  className="text-xs sm:text-sm font-medium leading-relaxed pt-2 border-t border-black/5"
+                  className="text-xs sm:text-sm font-medium leading-relaxed pt-1.5 border-t border-black/5"
                   style={{ color: theme.darkSurface }}
                 >
                   {config.because.statement}
                 </p>
               </div>
             </div>
-            <div className="lg:col-span-2 grid gap-3">
+          </div>
+
+          {/* お客様の声（イメージ事例） */}
+          <div className="space-y-3">
+            <div className="text-xs font-bold tracking-wider text-center" style={{ color: theme.mainColor }}>
+              VOICE（ご感想イメージ）
+            </div>
+            <div className="grid md:grid-cols-2 gap-4">
               {config.voices.map((v, i) => (
-                <div key={i} className="bg-white rounded-2xl p-4 shadow-sm border border-black/5 space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px]">
+                <div key={i} className="bg-white rounded-2xl p-5 shadow-sm border border-black/5 space-y-2">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="font-semibold" style={{ color: theme.mainColor }}>
                       {v.tag}
                     </span>
                     <span className="flex items-center gap-0.5" style={{ color: theme.goldAccent }}>
-                      <Star className="w-3 h-3 fill-current" />
-                      <Star className="w-3 h-3 fill-current" />
-                      <Star className="w-3 h-3 fill-current" />
-                      <Star className="w-3 h-3 fill-current" />
-                      <Star className="w-3 h-3 fill-current" />
+                      <Star className="w-3.5 h-3.5 fill-current" />
+                      <Star className="w-3.5 h-3.5 fill-current" />
+                      <Star className="w-3.5 h-3.5 fill-current" />
+                      <Star className="w-3.5 h-3.5 fill-current" />
+                      <Star className="w-3.5 h-3.5 fill-current" />
                     </span>
                   </div>
-                  <p className="text-xs text-[#3E3834] leading-relaxed flex items-start gap-1.5">
-                    <Quote className="w-3.5 h-3.5 shrink-0 opacity-40 mt-0.5" />
+                  <p className="text-xs sm:text-sm text-[#3E3834] leading-relaxed flex items-start gap-1.5">
+                    <Quote className="w-4 h-4 shrink-0 opacity-40 mt-0.5" />
                     <span>{v.comment}</span>
                   </p>
-                  <div className="text-[10px] text-[#8C827A] text-right">{v.profile}</div>
+                  <div className="text-[11px] text-[#8C827A] text-right">{v.profile}</div>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* =====================================================
+            5. おすすめ診断メニュー・明確な料金と安心のFAQ
+        ===================================================== */}
+        <section className="grid lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 bg-white rounded-3xl border border-black/5 p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-4">
+            <div className="space-y-3">
+              <span
+                className="inline-block text-[11px] font-bold px-3 py-1 rounded-full text-white"
+                style={{ backgroundColor: theme.mainColor }}
+              >
+                おすすめ対面診断メニュー
+              </span>
+              <h3 className="font-serif-jp text-lg sm:text-xl font-semibold text-[#23201E]">
+                {config.recommendedMenuLabel}
+              </h3>
+              <div className="font-display text-2xl sm:text-3xl font-semibold text-[#23201E]">
+                {config.recommendedMenuPrice}
+              </div>
+              <p className="text-xs text-[#5E5650] leading-relaxed">
+                無理な勧誘や追加料金は一切ありません。まずは下の公式LINE限定ガイドを読んでから、納得されたタイミングでご予約いただけます。
+              </p>
+            </div>
+            <div className="pt-3 border-t border-black/5 text-xs text-[#5E5650] space-y-1.5">
+              <div className="flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: theme.mainColor }} />
+                <span>栃木県那須塩原市（完全予約制プライベートサロン）</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 shrink-0" style={{ color: theme.mainColor }} />
+                <span>営業時間：{SALON_INFO.hours}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-black/5 p-6 sm:p-7 shadow-sm space-y-4">
+            <h3 className="font-serif-jp text-lg font-semibold text-[#23201E] flex items-center gap-2">
+              <HelpCircle className="w-5 h-5" style={{ color: theme.mainColor }} />
+              よくあるご質問（はじめての方もご安心ください）
+            </h3>
+            <div className="space-y-3 text-xs">
+              {OFFICIAL_SITE_CONTENT.officialFaq.map((item) => (
+                <div key={item.q} className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1">
+                  <div className="font-semibold text-[#23201E]">Q. {item.q}</div>
+                  <p className="text-[#5E5650] leading-relaxed">A. {item.a}</p>
+                </div>
+              ))}
+              <div className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1">
+                <div className="font-semibold text-[#23201E]">
+                  Q. 公式LINEに登録したらしつこい営業メッセージが来ませんか？
+                </div>
+                <p className="text-[#5E5650] leading-relaxed">
+                  A. 強引な勧誘は一切行いません。限定ガイドをお受け取りいただいた後、不要であればいつでもブロック可能ですのでご安心ください。
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -587,6 +700,21 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
           )}
         </section>
       </main>
+
+      {/* サロン基本情報フッター（信頼・運営元明記） */}
+      <footer className="border-t border-black/5 bg-white py-8 px-4 text-center text-xs text-[#6E655F] space-y-2">
+        <div className="font-display text-base tracking-[0.16em] text-[#23201E]">
+          Styling Salon Collet
+        </div>
+        <p>
+          代表：{SALON_INFO.owner} ／ {SALON_INFO.address} ／ 公式LINE：{SALON_INFO.lineId}
+        </p>
+        <div className="pt-1">
+          <Link href="/" className="underline hover:text-[#23201E]">
+            サロン公式HP・全メニュー・特商法表記を見る
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }
