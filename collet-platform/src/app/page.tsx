@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { DemoTopBar } from '@/components/DemoTopBar';
 import { OFFICIAL_MENUS, OFFICIAL_SITE_CONTENT, SALON_INFO } from '@/data/seedData';
@@ -40,6 +40,14 @@ export default function SalonHomePage() {
   const [menuCategory, setMenuCategory] = useState<string>('すべて');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [legalModal, setLegalModal] = useState<'privacy' | 'tokushoho' | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab');
+    if (tabParam === 'booking' || tabParam === 'menu' || tabParam === 'home') {
+      setActiveTab(tabParam);
+    }
+  }, []);
 
   const openBookingWithMenu = (menuId: string) => {
     setSelectedMenuId(menuId);

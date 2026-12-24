@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { DemoTopBar } from '@/components/DemoTopBar';
 import { INTEREST_LP_LIST } from '@/data/lpData';
+import { EXCLUSIVE_GUIDES } from '@/data/exclusiveGuides';
 import { Sparkles, ArrowRight } from 'lucide-react';
 
 export default function SceneFeatureHubPage() {
@@ -70,11 +71,15 @@ export default function SceneFeatureHubPage() {
                 <p className="text-xs text-[#5E5650] leading-relaxed">{lp.subheadline}</p>
 
                 <div
-                  className="p-3.5 rounded-xl text-xs space-y-1"
+                  className="p-3.5 rounded-xl text-xs space-y-1.5"
                   style={{ backgroundColor: lp.theme.mainSoft }}
                 >
-                  <div className="font-semibold text-[#23201E]">おすすめメニュー：{lp.recommendedMenuLabel}</div>
-                  <div className="text-[#5E5650]">{lp.recommendedMenuPrice}</div>
+                  <div className="font-bold text-[#23201E]">
+                    LINE限定ガイド：『{EXCLUSIVE_GUIDES[lp.slug].title}』
+                  </div>
+                  <div className="text-[#5E5650]">
+                    おすすめ診断：{lp.recommendedMenuLabel}（{lp.recommendedMenuPrice}）
+                  </div>
                 </div>
 
                 <div

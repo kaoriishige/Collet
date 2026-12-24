@@ -11,7 +11,7 @@ export function MembershipView() {
 
   const handleSelectPlan = (planId: 'free' | 'ai_style' | 'expert_support', planName: string) => {
     changeMembershipPlan(activeCustomer.id, planId);
-    setMessage(`会員プランを「${planName}」へ更新しました（デモ処理・実課金なし）。管理画面の月額継続売上にも即時反映されています。`);
+    setMessage(`会員プランを「${planName}」へ変更しました（※デモ版のため実際の課金は発生しません）。`);
   };
 
   return (
@@ -24,7 +24,7 @@ export function MembershipView() {
           診断後もずっと寄り添う月額会員プラン
         </h2>
         <p className="text-xs sm:text-sm text-[#6E655F] mt-2">
-          ※下記料金はテスト販売用の仮設定です。本番では Stripe Billing による自動継続課金・プラン変更・解約に対応します。
+          ※下記料金はテスト販売用の仮設定です。いつでもプラン変更・解約が可能です。
         </p>
       </div>
 

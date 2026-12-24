@@ -307,11 +307,13 @@ export function ReservationFlowView({ initialMenuId }: { initialMenuId?: string 
             </div>
           </div>
 
-          <div className="bg-[#23201E] text-[#FAF8F6] rounded-3xl p-5 text-xs space-y-2">
-            <div className="font-semibold text-[#DFC6EC]">本番決済アーキテクチャ設計</div>
-            <p className="text-[#D5CCC4] leading-relaxed">
-              本番環境では Stripe Checkout と署名検証付き Webhook（`/api/stripe/webhook`）を接続し、決済完了と同時に予約ステータスを「予約確定」へ自動更新し、公式LINEへ確定通知を送信します。
-            </p>
+          <div className="bg-[#23201E] text-[#FAF8F6] rounded-3xl p-5 text-xs space-y-2.5">
+            <div className="font-semibold text-[#DFC6EC]">ご予約から当日までの流れ</div>
+            <ol className="space-y-1.5 text-[#D8CFC8] leading-relaxed list-decimal list-inside">
+              <li>フォームから仮予約をお申し込みいただきます。</li>
+              <li>レンタルサロンの空き状況を確認し、公式LINEより確定場所をご案内します。</li>
+              <li>事前のオンライン決済（または銀行振込）完了をもってご予約確定となります。</li>
+            </ol>
           </div>
         </div>
       </div>
