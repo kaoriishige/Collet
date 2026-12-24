@@ -18,10 +18,10 @@ export default function LpHubPage() {
             自動集客ファネル（興味別ランディングページ）
           </div>
           <h1 className="font-serif-jp text-2xl sm:text-4xl font-semibold text-[#23201E]">
-            お悩み・興味別ランディングページ（全4種）
+            お悩み・興味別ランディングページ（全5種）
           </h1>
           <p className="text-xs sm:text-sm text-[#6E655F] leading-relaxed">
-            SNS・広告・法人紹介から「興味別の専用LP」へ誘導し、<strong>30秒無料体験 → 無料カルテ会員登録 → AIスタイリスト無料お試し → 有料会員（¥1,980仮）または対面診断予約</strong>までを自動で回します。
+            SNS・広告・法人紹介から「興味別の専用LP」へ誘導し、<strong>30秒お悩み整理 → 公式LINE（@664oqite）連携 → 写真アップロード＆AIスタイリスト無料体験 → 有料会員（¥1,980仮）または対面診断予約</strong>までを自動で回します。
           </p>
         </div>
 

@@ -37,6 +37,10 @@ export interface InterestLpConfig {
     afterPoints: string[];
   };
   colletStrength: string;
+  because: {
+    competitorLimit: string;
+    statement: string;
+  };
   voices: { profile: string; comment: string; tag: string }[];
   freeOfferTitle: string;
   freeOfferDesc: string;
@@ -104,6 +108,12 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     },
     colletStrength:
       '大平めぐみ氏は「婚活アドバイザー」「印象力アップアドバイザー」資格に加え、16タイプパーソナルカラー・顔タイプ®・骨格診断の専門資格を保有。婚活の現場目線で「選ばれる印象」を設計します。',
+    because: {
+      competitorLimit:
+        'ネットの「婚活ワンピ」や量販店での自己流購入は手軽ですが、無難すぎて印象に残らなかったり、顔立ちと服がちぐはぐになりプロフィール写真やお見合いで損をしてしまいます。',
+      statement:
+        'Styling Salon Colletは、婚活中の方に「会った瞬間3秒で選ばれる清潔感と好印象の勝負服」を提供します。なぜなら、婚活アドバイザー・印象力アップアドバイザー資格を持つ代表が、16タイプPC×顔タイプ®×骨格で相手目線の第一印象を設計しているからです。',
+    },
     voices: [
       {
         profile: '30代前半・女性（イメージ事例・デモ）',
@@ -216,6 +226,12 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     },
     colletStrength:
       '那須高原の結婚式場にてフラワーコーディネーター7年、ウェディングプランナー7年（計14年）の現場経験を持つ大平めぐみ氏だからこそできる、実践的なブライダル診断です。',
+    because: {
+      competitorLimit:
+        '式場衣装室はドレス点数こそ豊富ですが、販売目線やその場の雰囲気で進みやすく、「写真に残ったとき本当に自分が一番輝く白・色・ブーケ」の客観的根拠がないまま試着迷子になりがちです。',
+      statement:
+        'Styling Salon Colletは、挙式を控える新郎新婦に「一生見返したくなる最高の晴れ姿を迷わず選べる確信」を提供します。なぜなら、代表が那須高原の結婚式場で装花7年・ウエディングプランナー7年（計14年）の現場経験を積み、16タイプカラーと会場・写真映えを知り尽くしているからです。',
+    },
     voices: [
       {
         profile: '30代・新郎新婦様（イメージ事例・デモ）',
@@ -328,6 +344,12 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     },
     colletStrength:
       '診断だけで終わらせず、スマホで見返せる「デジタル診断カルテ」と、買い物前に写真で相談できる「AIスタイリスト」で、診断後の毎朝まで寄り添います。',
+    because: {
+      competitorLimit:
+        '無料自己診断は思い込みで誤診しやすく、都内や大型サロンも診断PDFを渡して終わりになりがちなため、翌週のアウトレットや通販の前で結局また「無難な黒」を買ってしまいます。',
+      statement:
+        'Styling Salon Colletは、「昔似合っていた色が似合わなくなった」30〜50代の方に「もう買い物で失敗しない一生モノの似合う軸」を提供します。なぜなら、1st・2ndまで診る16タイプPC×顔タイプ®×骨格の精密診断に加え、那須アウトレット同行・自宅クローゼット整理・AIスタイリストで日常まで伴走しているからです。',
+    },
     voices: [
       {
         profile: '30代後半・女性（イメージ事例・デモ）',
@@ -440,6 +462,12 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     },
     colletStrength:
       'Colletは男女問わず大歓迎。印象力アップアドバイザー資格とメンズ専用16タイプパーソナルカラー診断（¥14,000〜）で、ビジネスで成果につながる外見戦略をご提案します。',
+    because: {
+      competitorLimit:
+        'スーツ量販店の店員任せや自己流の配色は手っ取り早い反面、肌映りや顔立ちとの調和までは診てもらえず、「清潔感はあるが印象に残らない・どこか野暮ったい」状態に留まりがちです。',
+      statement:
+        'Styling Salon Colletは、営業職やビジネスパーソン（男女）に「商談の最初の3秒で信頼感を勝ち取る戦略的スタイリング」を提供します。なぜなら、印象力アップアドバイザー資格とメンズ専用16タイプパーソナルカラー診断で、スーツ・シャツ・ネクタイを理論で設計できるからです。',
+    },
     voices: [
       {
         profile: '30代・営業職男性（イメージ事例・デモ）',
@@ -498,11 +526,130 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
       { day: '14日後', title: 'メンズ16タイプPC診断／法人向け印象アップ研修のご案内', goal: '対面診断＆法人相談へ' },
     ],
   },
+  furisode: {
+    slug: 'furisode',
+    badge: '成人式・振袖選び・母娘ペア診断',
+    shortTitle: '成人式・振袖LP',
+    headline: '一生に一度の二十歳の晴れ姿。\n30万円の振袖選びで、絶対に後悔しない。',
+    subheadline:
+      '呉服店やレンタル店で「どれを着てもピンとこない…」となる前に。元ブライダル装花＆プランナー14年のプロが、お嬢様の肌と顔立ちが最も輝く振袖・帯・髪飾りの色と柄を導きます。',
+    accentFrom: '#FCECEF',
+    accentTo: '#FBF4E4',
+    theme: {
+      heroImage: '/images/lp/wedding-hero.jpg',
+      pageBg: '#FDF9F7',
+      mainColor: '#B5455D',
+      mainSoft: '#FBECEF',
+      accentCta: '#C13D58',
+      accentCtaHover: '#A12F47',
+      darkSurface: '#2B1922',
+      goldAccent: '#D2A653',
+      enTagline: 'COMING OF AGE FURISODE & MOTHER-DAUGHTER STYLING',
+      swatches: [
+        { name: '紅梅ローズ', hex: '#C14B65' },
+        { name: '金箔ゴールド', hex: '#D4AC5A' },
+        { name: '桜かさね', hex: '#F3C8D0' },
+        { name: '京紫', hex: '#5D3554' },
+        { name: '練色アイボリー', hex: '#FAF4EB' },
+      ],
+    },
+    metrics: [
+      { num: '一生モノ', label: '二十歳の記念写真に自信' },
+      { num: '母娘ペア', label: 'ペア割特典あり（要確認）' },
+      { num: '14年', label: '晴れ姿・装花のプロ経験' },
+    ],
+    painPoints: [
+      '振袖の色・柄が多すぎて、お店に行っても何を選べばいいか分からない',
+      'お母様とお嬢様で「似合うと思う色」の意見が分かれて迷っている',
+      '高いレンタル・購入費用をかけるのに、前撮り写真で顔がくすむのが怖い',
+      '振袖だけでなく、帯・重ね衿・髪飾り・メイクまでトータルで似合わせたい',
+    ],
+    beforeAfter: {
+      beforeTitle: 'BEFORE｜知識なしでお店へ行く振袖選び',
+      beforePoints: [
+        '店員さんの「今流行ってますよ」に流されて決めてしまう',
+        '柄の大きさや色が顔立ちと合わず、振袖に着られてしまう',
+        '前撮り写真を見てから「別の色にすればよかった」と後悔',
+      ],
+      afterTitle: 'AFTER｜Collet診断後の振袖・小物選び',
+      afterPoints: [
+        '16タイプPC×顔タイプで「一番肌が輝く振袖色と柄の大きさ」が明確に',
+        'お母様も納得の客観的根拠で、楽しくスムーズに運命の一着が決定',
+        '店頭での試着写真もAIスタイリストに送って帯・小物の相性を確認可能',
+      ],
+    },
+    colletStrength:
+      '元フラワーコーディネーター7年×ウエディングプランナー7年の大平めぐみ氏が、振袖の色味だけでなく髪飾りの花・帯合わせ・写真映えまでトータルでアドバイス。母娘ペアでのご来店も大歓迎です。',
+    because: {
+      competitorLimit:
+        '呉服店やレンタル店は振袖の点数こそ豊富ですが、お店の在庫や流行優先の提案になりやすく、「お嬢様の肌と顔立ちに本当に似合う色・柄の大きさ」を客観的な理論で診断してはくれません。',
+      statement:
+        'Styling Salon Colletは、成人式の振袖選びで後悔したくない母娘に「二十歳の記念写真を一生誇れる、本当に似合う一着を迷わず選べる確信」を提供します。なぜなら、16タイプPC×顔タイプ診断®に加え、晴れ姿と装花を14年間手掛けたプロが振袖・帯・髪飾りまで客観的に設計できるからです。',
+    },
+    voices: [
+      {
+        profile: '19歳女性＆お母様（イメージ事例・デモ）',
+        tag: '母娘ペア診断',
+        comment:
+          '赤系と思い込んでいましたが、診断で似合うと分かった深みのあるワイン×金柄を試着したら満場一致で即決でした！',
+      },
+      {
+        profile: '20歳女性（イメージ事例・デモ）',
+        tag: '振袖・髪飾り選び',
+        comment:
+          '顔タイプに合う柄の大きさまで教えてもらえたので、振袖に着られず友達からも「一番似合ってた」と褒められました。',
+      },
+    ],
+    freeOfferTitle: '30秒・振袖選びお悩み整理（無料）',
+    freeOfferDesc:
+      '振袖選びの現在地を3問で整理。公式LINE連携後、気になる振袖カタログや試着写真を送ってAIスタイリストを1回無料体験できます。',
+    questions: [
+      {
+        id: 'q1',
+        question: '現在の振袖選びの進捗はどの段階ですか？',
+        options: [
+          { label: 'これからお店・展示会を見に行くところ', tag: '試着前ベストタイミング', score: 3 },
+          { label: 'カタログやお店を見たが、色や柄が多すぎて迷っている', tag: '振袖迷子解消が必要', score: 3 },
+          { label: '振袖は決まったが、帯・小物・髪飾り・メイクで悩み中', tag: '小物・メイク仕上げ重視', score: 2 },
+        ],
+      },
+      {
+        id: 'q2',
+        question: '振袖選びで一番気になっていることは？',
+        options: [
+          { label: 'お顔映りが暗くならず、写真でパッと華やかに見える色か', tag: '16タイプPC最優先', score: 3 },
+          { label: '古典柄・モダン柄・大きな花柄など、顔立ちに合う柄のテイスト', tag: '顔タイプ診断最優先', score: 3 },
+          { label: '母娘でお互いに納得して、楽しく運命の一着を決めたい', tag: '母娘ペア診断推奨', score: 2 },
+        ],
+      },
+      {
+        id: 'q3',
+        question: 'ご希望の受け方は？',
+        options: [
+          { label: '母娘ペアで一緒に診断を受けてみたい', tag: '母娘ペア向き', score: 3 },
+          { label: 'お嬢様だけで16タイプPC＋顔タイプ診断を受けたい', tag: 'セットメニュー②向き', score: 2 },
+          { label: 'まずはLINEで気になる振袖の写真をAIに相談してみたい', tag: 'LINE無料体験向き', score: 2 },
+        ],
+      },
+    ],
+    aiTrialPrompt: '成人式の振袖選びで、顔映りが明るく写真映えする色味や柄・髪飾りの選び方を教えてください',
+    aiTrialScene: '結婚式・お呼ばれ',
+    recommendedMenuId: 'set-pc-face',
+    recommendedMenuLabel: 'セットメニュー②（16タイプPC＋顔タイプ診断®）※ペア割あり',
+    recommendedMenuPrice: '約3時間 ¥24,000（公式料金）',
+    stepEmails: [
+      { day: '登録直後', title: '公式LINE連携完了＆振袖写真AIお試し体験のご案内', goal: '母娘で価値を体感' },
+      { day: '3日後', title: '呉服店に行く前に知るべき「振袖で老ける色・輝く色」', goal: '失敗回避の重要性を理解' },
+      { day: '7日後', title: '母娘ペア診断・16タイプPC＋顔タイプ診断の空き枠案内', goal: '対面診断予約へ誘導' },
+      { day: '14日後', title: '前撮り・試着のたびに写真相談できるAIスタイル会員案内', goal: '成人式当日までの継続支援' },
+    ],
+  },
 };
 
 export const INTEREST_LP_LIST: InterestLpConfig[] = [
   INTEREST_LPS.konkatsu,
   INTEREST_LPS.wedding,
+  INTEREST_LPS.furisode,
   INTEREST_LPS.style,
   INTEREST_LPS.business,
 ];

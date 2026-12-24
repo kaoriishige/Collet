@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { DemoTopBar } from '@/components/DemoTopBar';
 import { INTEREST_LP_LIST } from '@/data/lpData';
+import { COLLET_BECAUSE_SLOTS, OFFICIAL_AI_FAQ } from '@/data/becauseMatrix';
 import { OFFICIAL_MENUS, SALON_INFO } from '@/data/seedData';
 import { useColletStore } from '@/context/ColletStoreContext';
 import { DigitalKarteView } from '@/components/customer/DigitalKarteView';
@@ -211,7 +212,7 @@ export default function CustomerPlatformPage() {
                   LP一覧を見る →
                 </Link>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
                 {INTEREST_LP_LIST.map((lp) => (
                   <Link
                     key={lp.slug}
@@ -297,6 +298,79 @@ export default function CustomerPlatformPage() {
                   <p className="text-xs text-[#6E655F] mt-2 leading-relaxed">{card.desc}</p>
                 </button>
               ))}
+            </section>
+
+            {/* Colletが選ばれる5つの理由（ビコーズマトリクス） */}
+            <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm space-y-5">
+              <div>
+                <p className="font-display text-xs tracking-[0.2em] text-[#B485C9] uppercase">
+                  5 Reasons to Choose Collet（Because Matrix）
+                </p>
+                <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
+                  無料診断や大型サロンではなく、Colletが選ばれる5つの理由
+                </h2>
+                <p className="text-xs text-[#6E655F] mt-1">
+                  『ビコーズ・フレームワーク』に基づき、大手・自己流では満たせない不満をCollet固有の事実と専門性で解決します。
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {COLLET_BECAUSE_SLOTS.map((slot) => (
+                  <div
+                    key={slot.id}
+                    className="p-5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] flex flex-col justify-between space-y-3"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="font-display text-xl font-semibold text-[#B485C9]">
+                          {slot.num}
+                        </span>
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-white border border-[#E8E1DA] text-[#6E655F]">
+                          {slot.role.split('・')[0]}
+                        </span>
+                      </div>
+                      <h3 className="font-serif-jp text-sm font-semibold text-[#23201E]">
+                        {slot.title}
+                      </h3>
+                      <p className="text-[11px] text-[#6E655F] leading-relaxed">
+                        <strong>よくある不満：</strong>
+                        {slot.friction}
+                      </p>
+                      <p className="text-[11px] text-[#23201E] leading-relaxed pt-1 border-t border-[#E8E1DA]">
+                        <strong className="text-[#7B4B94]">なぜなら：</strong>
+                        {slot.evidence}
+                      </p>
+                    </div>
+                    {slot.lpSlug && (
+                      <Link
+                        href={`/lp/${slot.lpSlug}`}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B485C9] hover:underline"
+                      >
+                        関連する無料体験LPを見る <ArrowRight className="w-3 h-3" />
+                      </Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* AI検索・お客様向け 公式一次情報FAQ */}
+            <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm space-y-4">
+              <div>
+                <p className="font-display text-xs tracking-[0.2em] text-[#BFA074] uppercase">
+                  Official FAQ（AI Search Ready）
+                </p>
+                <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
+                  よくあるご質問（公式一次情報）
+                </h2>
+              </div>
+              <div className="grid md:grid-cols-2 gap-3.5">
+                {OFFICIAL_AI_FAQ.map((item) => (
+                  <div key={item.q} className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1.5">
+                    <div className="text-xs font-semibold text-[#23201E]">Q. {item.q}</div>
+                    <p className="text-xs text-[#5E5650] leading-relaxed">A. {item.a}</p>
+                  </div>
+                ))}
+              </div>
             </section>
 
             {/* 大平氏プロフィール＆お知らせ */}

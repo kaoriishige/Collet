@@ -30,6 +30,7 @@ npm run dev
 - `/lp`：興味別LP一覧ハブ
 - `/lp/konkatsu`：婚活ファッション・第一印象アップLP
 - `/lp/wedding`：ウェディング・ドレス＆タキシード選びLP
+- `/lp/furisode`：成人式・振袖選び失敗回避LP（母娘ペア向け）
 - `/lp/style`：垢抜け・お洋服迷子卒業LP
 - `/lp/business`：ビジネス印象アップ・メンズ対応LP
 

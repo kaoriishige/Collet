@@ -160,6 +160,7 @@ export function ColletStoreProvider({ children }: { children: React.ReactNode })
     const lpLabelMap: Record<LpSlug, string> = {
       konkatsu: '婚活LP',
       wedding: 'ウェディングLP',
+      furisode: '成人式・振袖LP',
       style: '垢抜け・トータル診断LP',
       business: 'ビジネス・メンズLP',
     };

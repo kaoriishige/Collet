@@ -5,7 +5,13 @@ import { LpSlug } from '@/types/collet';
 import { InterestLpPage } from '@/components/lp/InterestLpPage';
 
 export function generateStaticParams() {
-  return [{ slug: 'konkatsu' }, { slug: 'wedding' }, { slug: 'style' }, { slug: 'business' }];
+  return [
+    { slug: 'konkatsu' },
+    { slug: 'wedding' },
+    { slug: 'furisode' },
+    { slug: 'style' },
+    { slug: 'business' },
+  ];
 }
 
 export default async function DynamicLpRoute({

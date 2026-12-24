@@ -59,7 +59,7 @@ export interface DigitalKarte {
   photoDataUrl?: string;
 }
 
-export type LpSlug = 'konkatsu' | 'wedding' | 'style' | 'business';
+export type LpSlug = 'konkatsu' | 'wedding' | 'furisode' | 'style' | 'business';
 
 export interface Customer {
   id: string;

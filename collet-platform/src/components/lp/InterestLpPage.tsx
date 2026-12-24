@@ -367,6 +367,23 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 Styling Salon Collet が選ばれる理由
               </h2>
               <p className="text-sm text-[#433C38] leading-relaxed">{config.colletStrength}</p>
+
+              {/* ビコーズ・フレームワーク（代替手段との決定的違い） */}
+              <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-white border border-black/5 shadow-xs space-y-2.5">
+                <div className="text-[11px] font-bold tracking-wider text-[#8C827A]">
+                  他社・自己流との決定的な違い（BECAUSE STATEMENT）
+                </div>
+                <p className="text-xs text-[#6E655F] leading-relaxed">
+                  <strong>よくある落とし穴：</strong>
+                  {config.because.competitorLimit}
+                </p>
+                <p
+                  className="text-xs sm:text-sm font-medium leading-relaxed pt-2 border-t border-black/5"
+                  style={{ color: theme.darkSurface }}
+                >
+                  {config.because.statement}
+                </p>
+              </div>
             </div>
             <div className="lg:col-span-2 grid gap-3">
               {config.voices.map((v, i) => (
