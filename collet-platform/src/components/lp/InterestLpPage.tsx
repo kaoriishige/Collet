@@ -33,10 +33,8 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
   const [step, setStep] = useState<'check' | 'register' | 'trial' | 'converted'>('check');
   const [answers, setAnswers] = useState<Record<string, { label: string; tag: string; score: number }>>({});
 
-  // 無料登録フォーム
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
+  // LINE連携登録フォーム（メール不要・LINEファースト）
+  const [lineName, setLineName] = useState('');
   const [referralCode, setReferralCode] = useState('');
   const [registeredCustomerId, setRegisteredCustomerId] = useState<string | null>(null);
 
@@ -51,13 +49,13 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
 
   const handleRegisterAndStartTrial = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
+    const displayName = lineName.trim() || 'LINEゲスト';
 
     const newCustomer = registerCustomer({
-      name: name.trim(),
-      kana: name.trim(),
-      email: email.trim(),
-      phone: phone.trim() || '090-0000-0000',
+      name: displayName,
+      kana: displayName,
+      email: `line_${Date.now().toString().slice(-5)}@line-demo.collet`,
+      phone: 'LINE連携（電話番号任意）',
       referralCode: referralCode.trim() || undefined,
       sourceLp: config.slug,
       funnelStage: '無料体験登録',
@@ -81,7 +79,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
       addAiConsultation({
         customerId: newCustomer.id,
         customerName: newCustomer.name,
-        question: `【${config.shortTitle} 無料体験】${config.aiTrialPrompt}`,
+        question: `【${config.shortTitle} LINE無料体験】${config.aiTrialPrompt}`,
         scene: config.aiTrialScene,
         reply,
       });
@@ -192,8 +190,8 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 無料で30秒セルフチェック＆AI体験
                 <ArrowRight className="w-4 h-4" />
               </a>
-              <span className="text-xs text-white/80">
-                ※登録無料・クレカ不要・その場でAI提案が届く
+              <span className="text-xs text-white/85">
+                ※公式LINE 1タップ連携・メール入力不要・クレカ不要
               </span>
             </div>
 
@@ -378,7 +376,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
           <div className="grid grid-cols-4 gap-2 text-[11px] text-center">
             {[
               { id: 'check', label: '1. 無料チェック' },
-              { id: 'register', label: '2. 無料会員登録' },
+              { id: 'register', label: '2. 公式LINE連携' },
               { id: 'trial', label: '3. AI無料体験' },
               { id: 'converted', label: '4. 有料プランへ' },
             ].map((s, idx) => {
@@ -488,7 +486,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
             </div>
           )}
 
-          {/* STEP 2: 無料カルテ会員登録 */}
+          {/* STEP 2: 公式LINE友だち追加＆1タップ連携（メール不要） */}
           {step === 'register' && (
             <form onSubmit={handleRegisterAndStartTrial} className="space-y-5">
               <div
@@ -509,46 +507,21 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                   ))}
                 </div>
                 <p className="text-xs text-[#433C38] leading-relaxed pt-1">
-                  お名前とメールアドレスを登録（無料カルテ会員）すると、<strong>あなた専用のAIスタイリスト無料お試し提案</strong>が今すぐ表示されます。
+                  面倒なメール入力は不要です。<strong>Styling Salon Collet 公式LINE（@664oqite）</strong>と連携（無料）するだけで、診断結果と<strong>あなた専用のAIスタイリスト無料お試し提案</strong>が今すぐ届きます。
                 </p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3.5 text-sm">
                 <div>
                   <label className="block text-xs font-medium text-[#6E655F] mb-1">
-                    お名前 <span style={{ color: theme.accentCta }}>*</span>
+                    LINE表示名（ニックネーム可） <span className="text-[#06C755]">*</span>
                   </label>
                   <input
                     type="text"
                     required
-                    placeholder="例：山田 花子"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-[#E5DDD5] bg-[#FAF8F6]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#6E655F] mb-1">
-                    メールアドレス <span style={{ color: theme.accentCta }}>*</span>
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="example@email.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-[#E5DDD5] bg-[#FAF8F6]"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-[#6E655F] mb-1">
-                    電話番号（任意）
-                  </label>
-                  <input
-                    type="tel"
-                    placeholder="090-1234-5678"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="例：みさき / 山田 花子"
+                    value={lineName}
+                    onChange={(e) => setLineName(e.target.value)}
                     className="w-full px-4 py-3 rounded-xl border border-[#E5DDD5] bg-[#FAF8F6]"
                   />
                 </div>
@@ -568,16 +541,16 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
 
               <button
                 type="submit"
-                className="w-full py-4 rounded-full text-white text-sm font-semibold shadow-lg transition-all cursor-pointer"
-                style={{
-                  background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
-                }}
+                className="w-full py-4 rounded-full bg-[#06C755] hover:bg-[#05B34C] text-white text-sm sm:text-base font-bold shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2"
               >
-                無料カルテ会員に登録してAI提案を受け取る（¥0）
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-[#06C755] text-[10px] font-extrabold">
+                  LINE
+                </span>
+                公式LINEで結果を受け取り、AIを無料体験する（¥0・デモ）
               </button>
               <p className="text-center text-[11px] text-[#8C827A] flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" />
-                登録と同時に自動フォロー配信（デモ）が開始され、管理画面の顧客リストにも自動登録されます。
+                本番ではLINEログイン（LIFF）で1タップ自動登録＆公式LINE（@664oqite）から結果と自動フォローが届きます。
               </p>
             </form>
           )}
@@ -585,10 +558,10 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
           {/* STEP 3: AIスタイリスト無料体験 → 有料オファー */}
           {step === 'trial' && (
             <div className="space-y-6">
-              <div className="p-4 rounded-2xl bg-[#F2FAF4] border border-[#C3E5CC] text-xs text-[#235733] flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <div className="p-4 rounded-2xl bg-[#EBF9F0] border border-[#AEE5C1] text-xs text-[#195E32] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-[#06C755]" />
                 <span>
-                  <strong>{name} 様、無料カルテ会員登録が完了しました！</strong>（流入元：{config.shortTitle} として管理画面へ自動記録済）
+                  <strong>{lineName || 'LINEゲスト'} 様、公式LINE連携＆無料カルテ会員登録が完了しました！</strong>（流入元：{config.shortTitle} ／ LINE自動ステップ配信セット済）
                 </span>
               </div>
 
@@ -742,7 +715,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 {convertedType === 'ai_style' ? 'AIスタイル会員' : '専門家サポート会員'}へのご登録が完了しました（デモ）
               </h3>
               <p className="text-xs sm:text-sm text-[#6E655F] max-w-lg mx-auto leading-relaxed">
-                {name} 様のアカウントは「無料体験 → 有料会員」へ自動転換され、店舗管理画面の顧客数・月額継続売上（MRR）にも即時反映されています。
+                {lineName || 'LINEゲスト'} 様のアカウントは「公式LINE無料体験 → 有料会員」へ自動転換され、店舗管理画面の顧客数・月額継続売上（MRR）にも即時反映されています。
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <Link
@@ -778,7 +751,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 AUTO FOLLOW-UP SCENARIO（システム自動化）
               </div>
               <h3 className="font-serif-jp text-lg font-semibold mt-0.5">
-                無料登録後、即決しなかったお客様も自動で有料へ導くステップ配信
+                LINE友だち追加後、即決しなかったお客様も自動で有料へ導くLINEステップ配信
               </h3>
             </div>
             <span className="text-[10px] px-3 py-1 rounded-full bg-[#FAF8F6] border border-[#E8E1DA] text-[#6E655F]">

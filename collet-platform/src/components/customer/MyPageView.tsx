@@ -26,10 +26,16 @@ export function MyPageView({
 
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    const created = registerCustomer({ name, kana, email, phone, referralCode });
+    if (!name.trim()) return;
+    const created = registerCustomer({
+      name,
+      kana: kana || name,
+      email: email.trim() || `line_${Date.now().toString().slice(-5)}@line-demo.collet`,
+      phone: phone.trim() || 'LINE連携',
+      referralCode,
+    });
     setRegSuccess(
-      `${created.name} 様の会員登録が完了しました！${
+      `${created.name} 様の公式LINE連携・会員登録が完了しました！${
         created.partnerId ? '法人紹介コードが正常に紐付けられました。' : ''
       }`
     );
@@ -85,42 +91,17 @@ export function MyPageView({
             className="mt-5 p-5 rounded-2xl bg-[#FAF8F6] border border-[#E8E1DA] space-y-3"
           >
             <div className="text-xs font-semibold text-[#23201E]">
-              新規会員登録（法人紹介コードのテストにもご利用いただけます）
+              公式LINE連携・新規会員登録（メール入力不要・紹介コードテスト対応）
             </div>
             <div className="grid sm:grid-cols-2 gap-3">
               <input
                 type="text"
                 required
-                placeholder="お名前（例：中村 花子）"
+                placeholder="LINE表示名 / お名前（例：中村 花子）"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="px-3.5 py-2 rounded-xl border border-[#E8E1DA] bg-white text-sm"
               />
-              <input
-                type="text"
-                placeholder="フリガナ（例：ナカムラ ハナコ）"
-                value={kana}
-                onChange={(e) => setKana(e.target.value)}
-                className="px-3.5 py-2 rounded-xl border border-[#E8E1DA] bg-white text-sm"
-              />
-              <input
-                type="email"
-                required
-                placeholder="メールアドレス"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="px-3.5 py-2 rounded-xl border border-[#E8E1DA] bg-white text-sm"
-              />
-              <input
-                type="tel"
-                required
-                placeholder="電話番号"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="px-3.5 py-2 rounded-xl border border-[#E8E1DA] bg-white text-sm"
-              />
-            </div>
-            <div className="grid sm:grid-cols-2 gap-3 items-center">
               <input
                 type="text"
                 placeholder="法人紹介コード（任意：例 MARRIAGE-NASU-01）"
@@ -128,11 +109,27 @@ export function MyPageView({
                 onChange={(e) => setReferralCode(e.target.value)}
                 className="px-3.5 py-2 rounded-xl border border-[#E8E1DA] bg-white text-sm"
               />
+              <input
+                type="tel"
+                placeholder="電話番号（任意）"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                className="px-3.5 py-2 rounded-xl border border-[#E8E1DA] bg-white text-sm"
+              />
+              <input
+                type="email"
+                placeholder="メールアドレス（任意・LINE通知が基本）"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="px-3.5 py-2 rounded-xl border border-[#E8E1DA] bg-white text-sm"
+              />
+            </div>
+            <div className="flex justify-end">
               <button
                 type="submit"
-                className="py-2.5 rounded-full bg-[#B485C9] text-white text-xs font-medium hover:bg-[#9D6DB3] cursor-pointer"
+                className="px-6 py-2.5 rounded-full bg-[#06C755] text-white text-xs font-bold hover:bg-[#05B34C] cursor-pointer"
               >
-                テスト会員登録を完了する
+                公式LINE連携で無料登録を完了する（デモ）
               </button>
             </div>
           </form>
