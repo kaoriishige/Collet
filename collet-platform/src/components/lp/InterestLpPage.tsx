@@ -217,11 +217,11 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 }}
               >
                 <Sparkles className="w-4 h-4" />
-                無料で30秒セルフチェック＆AI体験
+                公式LINEで無料ガイドを受け取る（30秒）
                 <ArrowRight className="w-4 h-4" />
               </a>
               <span className="text-xs text-white/85">
-                ※公式LINE 1タップ連携・メール入力不要・クレカ不要
+                ※公式LINE登録無料・メール入力不要・強引な勧誘なし
               </span>
             </div>
 
@@ -422,10 +422,10 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
           {/* ファネル進捗ステップバー */}
           <div className="grid grid-cols-4 gap-2 text-[11px] text-center">
             {[
-              { id: 'check', label: '1. 無料チェック' },
-              { id: 'register', label: '2. 公式LINE連携' },
-              { id: 'trial', label: '3. AI無料体験' },
-              { id: 'converted', label: '4. 有料プランへ' },
+              { id: 'check', label: '1. お悩み整理' },
+              { id: 'register', label: '2. 公式LINE登録' },
+              { id: 'trial', label: '3. 無料ガイド＆相談' },
+              { id: 'converted', label: '4. 診断予約・継続' },
             ].map((s, idx) => {
               const order = ['check', 'register', 'trial', 'converted'];
               const currentIdx = order.indexOf(step);
@@ -528,7 +528,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                   background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
                 }}
               >
-                診断結果を見て、AIスタイリストを無料体験する →
+                お悩み整理を完了して、公式LINE限定ガイドへ進む →
               </button>
             </div>
           )}
@@ -593,11 +593,11 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-[#06C755] text-[10px] font-extrabold">
                   LINE
                 </span>
-                公式LINEを連携して「AI無料体験（写真相談）」へ進む（¥0）
+                公式LINE（@664oqite）に登録して限定ガイドを受け取る（デモ）
               </button>
               <p className="text-center text-[11px] text-[#8C827A] flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" />
-                ※まだお写真や診断データがないため、次のステップでお洋服の写真とご相談内容をお送りいただきます。
+                ※正確なパーソナルカラー・骨格診断は対面で行います。まずはLINEで失敗しない選び方と予約案内をお届けします。
               </p>
             </form>
           )}
