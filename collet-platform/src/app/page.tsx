@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { DemoTopBar } from '@/components/DemoTopBar';
 import { OFFICIAL_MENUS, OFFICIAL_SITE_CONTENT, SALON_INFO } from '@/data/seedData';
 import { INTEREST_LP_LIST } from '@/data/lpData';
+import { REAL_ACHIEVEMENTS, SALON_COLUMNS } from '@/data/salonColumns';
 import { useColletStore } from '@/context/ColletStoreContext';
 import { ReservationFlowView } from '@/components/customer/ReservationFlowView';
 import {
@@ -489,6 +490,92 @@ export default function SalonHomePage() {
                     ))}
                   </div>
                 </div>
+              </div>
+            </section>
+
+            {/* 5.5 自治体・法人・イベント実績（アメブロ確認済みの実在実績） */}
+            <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm space-y-5">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="font-display text-xs tracking-[0.2em] text-[#BFA074] uppercase">
+                    ACHIEVEMENTS &amp; EVENTS
+                  </p>
+                  <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
+                    自治体・企業イベント・セミナー実績
+                  </h2>
+                  <p className="text-xs text-[#6E655F] mt-1">
+                    個人サロンでの対面診断に加え、自治体婚活・保険会社様イベント・地元商工会など地域に根ざした活動を行っています。
+                  </p>
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {REAL_ACHIEVEMENTS.map((ach) => (
+                  <a
+                    key={ach.title}
+                    href={ach.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] hover:border-[#B485C9] transition-colors space-y-1.5 block"
+                  >
+                    <span className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E8E1DA] text-[#7B4B94]">
+                      {ach.category}
+                    </span>
+                    <div className="font-serif-jp text-sm font-semibold text-[#23201E]">
+                      {ach.title}
+                    </div>
+                    <p className="text-xs text-[#5E5650] leading-relaxed">{ach.detail}</p>
+                  </a>
+                ))}
+              </div>
+            </section>
+
+            {/* 5.6 お役立ちコラム（アメブロ厳選記事の公式HP統合版） */}
+            <section className="space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="font-display text-xs tracking-[0.2em] text-[#B485C9] uppercase">
+                    STYLE COLUMN
+                  </p>
+                  <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
+                    お役立ちコラム・診断事例
+                  </h2>
+                  <p className="text-xs text-[#6E655F] mt-1">
+                    色選び・ウェディング・成人式・ママのセレモニー服など、日々の装いに役立つ記事をまとめています。
+                  </p>
+                </div>
+              </div>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+                {SALON_COLUMNS.map((col) => (
+                  <Link
+                    key={col.slug}
+                    href={`/columns/${col.slug}`}
+                    className="group bg-white rounded-3xl border border-[#E8E1DA] overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="h-40 overflow-hidden relative">
+                        <img
+                          src={col.image}
+                          alt={col.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        />
+                        <span className="absolute top-3 left-3 text-[10px] px-2.5 py-0.5 rounded-full bg-white/90 text-[#7B4B94] font-semibold">
+                          {col.category}
+                        </span>
+                      </div>
+                      <div className="p-5 space-y-2">
+                        <h3 className="font-serif-jp text-sm font-semibold text-[#23201E] leading-snug group-hover:text-[#7B4B94] transition-colors">
+                          {col.title}
+                        </h3>
+                        <p className="text-xs text-[#6E655F] leading-relaxed line-clamp-3">
+                          {col.summary}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="px-5 pb-5 text-xs font-semibold text-[#B485C9] inline-flex items-center gap-1">
+                      記事を読む <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </Link>
+                ))}
               </div>
             </section>
 
