@@ -51,7 +51,7 @@ export function DemoTopBar() {
                 }`}
               >
                 <Magnet className="w-3.5 h-3.5" />
-                興味別LP
+                お悩み別特集
               </Link>
               <Link
                 href="/"

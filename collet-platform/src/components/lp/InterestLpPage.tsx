@@ -14,7 +14,6 @@ import {
   ArrowRight,
   Crown,
   Calendar,
-  Mail,
   ShieldCheck,
   AlertCircle,
   Lock,
@@ -370,13 +369,10 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
               </h2>
               <p className="text-sm text-[#433C38] leading-relaxed">{config.colletStrength}</p>
 
-              {/* ビコーズ・フレームワーク（代替手段との決定的違い） */}
+              {/* 選ばれる理由の詳細 */}
               <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-white border border-black/5 shadow-xs space-y-2.5">
-                <div className="text-[11px] font-bold tracking-wider text-[#8C827A]">
-                  他社・自己流との決定的な違い（BECAUSE STATEMENT）
-                </div>
                 <p className="text-xs text-[#6E655F] leading-relaxed">
-                  <strong>よくある落とし穴：</strong>
+                  <strong>よくあるお悩み：</strong>
                   {config.because.competitorLimit}
                 </p>
                 <p
@@ -610,11 +606,11 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
               <div className="p-4 rounded-2xl bg-[#EBF9F0] border border-[#AEE5C1] text-xs text-[#195E32] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[#06C755]" />
                 <span>
-                  <strong>{lineName || 'LINEゲスト'} 様、公式LINE連携が完了しました！</strong>（流入元：{config.shortTitle} ／ LINEステップ配信セット済）
+                  <strong>{lineName || 'お客様'}、公式LINEへのご登録ありがとうございます！</strong>限定ガイドをご用意しました。
                 </span>
               </div>
 
-              {/* ★ LINE登録特典：本物の保存版ガイド（今すぐ閲覧＆PDF保存可能） */}
+              {/* ★ LINE登録特典：本物の保存版ガイド */}
               <div
                 className="rounded-3xl p-6 text-white shadow-lg space-y-4"
                 style={{
@@ -626,7 +622,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                     className="text-[11px] font-bold px-3 py-1 rounded-full text-[#23201E]"
                     style={{ backgroundColor: theme.goldAccent }}
                   >
-                    公式LINE登録特典・解放済
+                    公式LINEご登録プレゼント
                   </span>
                   <span className="text-[11px] text-white/80">{exclusiveGuide.readTime}</span>
                 </div>
@@ -928,64 +924,26 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 {convertedType === 'ai_style' ? 'AIスタイル会員' : '専門家サポート会員'}へのご登録が完了しました（デモ）
               </h3>
               <p className="text-xs sm:text-sm text-[#6E655F] max-w-lg mx-auto leading-relaxed">
-                {lineName || 'LINEゲスト'} 様のアカウントは「公式LINE無料体験 → 有料会員」へ自動転換され、店舗管理画面の顧客数・月額継続売上（MRR）にも即時反映されています。
+                {lineName || 'お客様'}のご登録を受け付けました。下のボタンから会員マイページをご利用いただけます。
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <Link
-                  href="/"
+                  href="/mypage"
                   className="px-6 py-3 rounded-full text-white text-xs font-semibold"
                   style={{ backgroundColor: theme.darkSurface }}
                 >
-                  マイページ・AIスタイリストを使う
+                  会員マイページへ進む
                 </Link>
                 <Link
-                  href="/admin"
+                  href="/"
                   className="px-6 py-3 rounded-full text-white text-xs font-semibold"
                   style={{ backgroundColor: theme.mainColor }}
                 >
-                  店舗管理画面で反映を確認する
+                  サロン公式HPを見る
                 </Link>
               </div>
             </div>
           )}
-        </section>
-
-        {/* =====================================================
-            6. 自動ステップ配信（LINE / メール）設計パネル
-        ===================================================== */}
-        <section className="bg-white rounded-3xl border border-black/5 p-6 sm:p-8 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-            <div>
-              <div
-                className="text-xs font-semibold flex items-center gap-1.5"
-                style={{ color: theme.mainColor }}
-              >
-                <Mail className="w-3.5 h-3.5" />
-                AUTO FOLLOW-UP SCENARIO（システム自動化）
-              </div>
-              <h3 className="font-serif-jp text-lg font-semibold mt-0.5">
-                LINE友だち追加後、即決しなかったお客様も自動で有料へ導くLINEステップ配信
-              </h3>
-            </div>
-            <span className="text-[10px] px-3 py-1 rounded-full bg-[#FAF8F6] border border-[#E8E1DA] text-[#6E655F]">
-              LINE Messaging API 連携設計
-            </span>
-          </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
-            {config.stepEmails.map((st, idx) => (
-              <div
-                key={st.day}
-                className="p-4 rounded-2xl border border-black/5 space-y-1.5"
-                style={{ backgroundColor: idx % 2 === 0 ? theme.mainSoft : '#FAF8F6' }}
-              >
-                <div className="font-bold" style={{ color: theme.mainColor }}>
-                  {st.day}
-                </div>
-                <div className="font-semibold text-[#23201E] leading-snug">{st.title}</div>
-                <div className="text-[11px] text-[#6E655F]">目的：{st.goal}</div>
-              </div>
-            ))}
-          </div>
         </section>
       </main>
     </div>

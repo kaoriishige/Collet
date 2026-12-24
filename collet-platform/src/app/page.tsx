@@ -250,19 +250,19 @@ export default function SalonHomePage() {
               </div>
             </section>
 
-            {/* 3. お悩み別ランディングページ（LINE限定ガイド付） */}
+            {/* 3. お悩み・シーン別特集（LINE限定ガイド付） */}
             <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm space-y-4">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="font-display text-xs tracking-[0.2em] text-[#B485C9] uppercase">
-                    Special Guide by Interest
+                    RECOMMENDED BY SCENE
                   </p>
                   <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
-                    お悩み・目的別の専用ページ（公式LINE限定ガイド付）
+                    お悩み・目的から探すスタイル特集
                   </h2>
                 </div>
                 <Link href="/lp" className="text-xs font-medium text-[#B485C9] hover:underline">
-                  全5種を見る →
+                  特集一覧を見る →
                 </Link>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
@@ -310,7 +310,7 @@ export default function SalonHomePage() {
                     PICKUP MENU
                   </p>
                   <h2 className="font-serif-jp text-2xl font-semibold mt-1">
-                    人気メニュー（全19メニューはメニュー一覧へ）
+                    人気メニュー
                   </h2>
                 </div>
                 <button
@@ -318,7 +318,7 @@ export default function SalonHomePage() {
                   onClick={() => setActiveTab('menu')}
                   className="text-xs font-semibold text-[#B485C9] hover:underline cursor-pointer"
                 >
-                  すべてのメニュー・料金（ペア割・出張・グループ含む）を見る →
+                  すべてのメニュー・料金を見る →
                 </button>
               </div>
 

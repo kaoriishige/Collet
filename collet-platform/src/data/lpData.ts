@@ -57,7 +57,7 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
   konkatsu: {
     slug: 'konkatsu',
     badge: '婚活・お見合い・プロフィール写真',
-    shortTitle: '婚活ファッションLP',
+    shortTitle: '婚活・お見合いスタイル',
     headline: '第一印象3秒で選ばれる、\n「あなたらしい婚活スタイル」へ。',
     subheadline:
       'プロフィール写真やお見合いで無難な服を選んでいませんか？婚活アドバイザー資格を持つイメージコンサルタントが、清潔感と愛され印象を最大化する装いを導きます。',
@@ -175,7 +175,7 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
   wedding: {
     slug: 'wedding',
     badge: 'ウェディング・ドレス＆タキシード選び',
-    shortTitle: 'ウェディングLP',
+    shortTitle: 'ウェディング・ドレス選び',
     headline: '元プランナー7年×花7年が導く、\n運命のドレス＆タキシード選び。',
     subheadline:
       '試着を繰り返しても決めきれないドレス迷子・タキシード迷子を卒業。那須高原のブライダル現場14年のプロが、会場の空気感・ブーケ・お二人の肌映りまで踏まえてご提案します。',
@@ -293,7 +293,7 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
   style: {
     slug: 'style',
     badge: '垢抜け・お洋服迷子卒業・30代〜50代',
-    shortTitle: '垢抜け・トータル診断LP',
+    shortTitle: '大人女性の垢抜け・お洋服迷子',
     headline: '「昔似合っていた服が似合わない」を卒業。\n毎日がときめく、一生モノの似合う軸。',
     subheadline:
       'クローゼットに服はあるのに着る服がない…。16タイプパーソナルカラー・顔タイプ®・骨格診断とAIスタイリストで、もう買い物で失敗しない洗練ワードローブへ。',
@@ -411,7 +411,7 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
   business: {
     slug: 'business',
     badge: 'ビジネス印象アップ・営業職・メンズ対応',
-    shortTitle: 'ビジネス・メンズLP',
+    shortTitle: 'ビジネス・メンズ印象アップ',
     headline: '信頼感と清潔感を一瞬で伝える、\n戦略的ビジネス・スタイリング。',
     subheadline:
       '営業職・接客業・経営者の方へ。スーツ・シャツ・ネクタイ・オフィスカジュアルの色とシルエットを理論で整え、商談や人前での印象力を一段引き上げます。',
@@ -529,7 +529,7 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
   furisode: {
     slug: 'furisode',
     badge: '成人式・振袖選び・母娘ペア診断',
-    shortTitle: '成人式・振袖LP',
+    shortTitle: '成人式・振袖選び',
     headline: '一生に一度の二十歳の晴れ姿。\n30万円の振袖選びで、絶対に後悔しない。',
     subheadline:
       '呉服店やレンタル店で「どれを着てもピンとこない…」となる前に。元ブライダル装花＆プランナー14年のプロが、お嬢様の肌と顔立ちが最も輝く振袖・帯・髪飾りの色と柄を導きます。',
