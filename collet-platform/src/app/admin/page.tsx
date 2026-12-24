@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { DemoTopBar } from '@/components/DemoTopBar';
 import { useColletStore } from '@/context/ColletStoreContext';
 import { MEMBERSHIP_PLANS, SALON_INFO } from '@/data/seedData';
+import { INTEREST_LP_LIST } from '@/data/lpData';
 import { ReservationStatus } from '@/types/collet';
 import { AdminKarteManager, AdminAiConsultationManager } from '@/components/admin/AdminKarteAndAi';
 import { AdminPartnersView } from '@/components/admin/AdminPartnersView';
@@ -155,6 +156,39 @@ export default function AdminDashboardPage() {
                   <div className="text-[11px] text-[#6E655F] mt-1">{kpi.sub}</div>
                 </div>
               ))}
+            </div>
+
+            {/* 興味別LP 自動集客ファネル実績 */}
+            <div className="bg-white rounded-3xl border border-[#E8E1DA] p-6 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 className="font-serif-jp text-lg font-semibold">
+                    興味別LP・無料体験→有料転換ファネル状況
+                  </h2>
+                  <p className="text-xs text-[#6E655F]">
+                    各LPからの無料会員登録・AI無料体験・有料会員転換がリアルタイムで集計されます。
+                  </p>
+                </div>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                {INTEREST_LP_LIST.map((lp) => {
+                  const lpCustomers = customers.filter((c) => c.sourceLp === lp.slug);
+                  const lpPaid = lpCustomers.filter((c) => c.plan !== 'free').length;
+                  return (
+                    <div
+                      key={lp.slug}
+                      className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] text-xs space-y-1.5"
+                    >
+                      <div className="font-semibold text-[#23201E]">{lp.shortTitle}</div>
+                      <div className="text-[11px] text-[#8C827A]">/lp/{lp.slug}</div>
+                      <div className="flex items-center justify-between pt-2 border-t border-[#E8E1DA]">
+                        <span>無料登録：{lpCustomers.length}名</span>
+                        <span className="font-semibold text-[#7B4B94]">有料転換：{lpPaid}名</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="grid lg:grid-cols-5 gap-6">

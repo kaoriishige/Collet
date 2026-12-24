@@ -13,11 +13,13 @@ import {
   X,
   FileText,
   CheckCircle2,
+  Magnet,
 } from 'lucide-react';
 
 export function DemoTopBar() {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
+  const isLp = pathname?.startsWith('/lp');
   const { customers, activeCustomer, setActiveCustomerId, resetDemoData } = useColletStore();
   const [showGuide, setShowGuide] = useState(false);
 
@@ -36,12 +38,23 @@ export function DemoTopBar() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* 顧客画面 ⇔ 管理画面 切替 */}
+            {/* 興味別LP ⇔ 顧客画面 ⇔ 管理画面 切替 */}
             <div className="inline-flex rounded-full bg-[#332E2B] p-0.5 border border-[#47403B]">
+              <Link
+                href="/lp"
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-colors ${
+                  isLp
+                    ? 'bg-[#BFA074] text-white font-medium'
+                    : 'text-[#C9C0B8] hover:text-white'
+                }`}
+              >
+                <Magnet className="w-3.5 h-3.5" />
+                興味別LP(集客)
+              </Link>
               <Link
                 href="/"
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-colors ${
-                  !isAdmin
+                  !isAdmin && !isLp
                     ? 'bg-[#FAF8F6] text-[#23201E] font-medium'
                     : 'text-[#C9C0B8] hover:text-white'
                 }`}

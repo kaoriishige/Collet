@@ -7,6 +7,7 @@ import {
   CorporatePartner,
   Customer,
   DigitalKarte,
+  LpSlug,
   MembershipPlanId,
   NotificationLog,
   PartnerCategory,
@@ -48,7 +49,10 @@ interface ColletContextValue extends ColletState {
     email: string;
     phone: string;
     referralCode?: string;
+    sourceLp?: LpSlug;
+    funnelStage?: Customer['funnelStage'];
   }) => Customer;
+  updateCustomerFunnelStage: (customerId: string, stage: Customer['funnelStage']) => void;
   createReservation: (input: Omit<Reservation, 'id' | 'status' | 'paymentStatus' | 'createdAt'>) => Reservation;
   updateReservation: (
     id: string,
@@ -147,8 +151,17 @@ export function ColletStoreProvider({ children }: { children: React.ReactNode })
       plan: 'free',
       referralCode: matchedPartner?.referralCode || input.referralCode?.trim() || undefined,
       partnerId: matchedPartner?.id,
+      sourceLp: input.sourceLp,
+      funnelStage: input.funnelStage || '無料体験登録',
       createdAt: todayStr(),
       purchaseHistory: [],
+    };
+
+    const lpLabelMap: Record<LpSlug, string> = {
+      konkatsu: '婚活LP',
+      wedding: 'ウェディングLP',
+      style: '垢抜け・トータル診断LP',
+      business: 'ビジネス・メンズLP',
     };
 
     setState((prev) => ({
@@ -164,17 +177,27 @@ export function ColletStoreProvider({ children }: { children: React.ReactNode })
         {
           id: `noti-${Date.now()}`,
           timestamp: nowStr(),
-          channel: 'システム',
-          recipient: '管理者（大平様）',
-          message: `新規会員登録：${newCustomer.name} 様${
+          channel: 'LINE（デモ）',
+          recipient: `${newCustomer.name} 様 / 管理者`,
+          message: `${input.sourceLp ? `【${lpLabelMap[input.sourceLp]}】` : ''}無料体験登録：${newCustomer.name} 様${
             matchedPartner ? `（法人紹介：${matchedPartner.name}）` : ''
-          }`,
+          }。自動フォロー配信（当日・3日後・7日後）をセットしました。`,
         },
         ...prev.notifications,
       ],
     }));
 
     return newCustomer;
+  };
+
+  const updateCustomerFunnelStage: ColletContextValue['updateCustomerFunnelStage'] = (
+    customerId,
+    stage
+  ) => {
+    setState((prev) => ({
+      ...prev,
+      customers: prev.customers.map((c) => (c.id === customerId ? { ...c, funnelStage: stage } : c)),
+    }));
   };
 
   const createReservation: ColletContextValue['createReservation'] = (input) => {
@@ -377,6 +400,7 @@ export function ColletStoreProvider({ children }: { children: React.ReactNode })
                 ...c,
                 plan: newPlan,
                 planStartedAt: todayStr(),
+                funnelStage: newPlan !== 'free' ? '有料会員' : c.funnelStage,
                 purchaseHistory:
                   planInfo.price > 0
                     ? [
@@ -461,6 +485,7 @@ export function ColletStoreProvider({ children }: { children: React.ReactNode })
         activeKarte,
         setActiveCustomerId,
         registerCustomer,
+        updateCustomerFunnelStage,
         createReservation,
         updateReservation,
         completeDemoPayment,

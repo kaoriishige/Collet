@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { DemoTopBar } from '@/components/DemoTopBar';
+import { INTEREST_LP_LIST } from '@/data/lpData';
 import { OFFICIAL_MENUS, SALON_INFO } from '@/data/seedData';
 import { useColletStore } from '@/context/ColletStoreContext';
 import { DigitalKarteView } from '@/components/customer/DigitalKarteView';
@@ -185,6 +187,52 @@ export default function CustomerPlatformPage() {
                     デジタルカルテを見る
                   </button>
                 </div>
+              </div>
+            </section>
+
+            {/* お悩み・興味別LP（無料体験→有料自動ファネル入口） */}
+            <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="font-display text-xs tracking-[0.2em] text-[#B485C9] uppercase">
+                    Free Trial Funnel by Interest
+                  </p>
+                  <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
+                    お悩み・目的別の無料体験ページから始める
+                  </h2>
+                  <p className="text-xs text-[#6E655F] mt-1">
+                    30秒セルフチェック → 無料カルテ会員登録 → AIスタイリスト無料体験 → 有料プラン・診断予約へスムーズにご案内します。
+                  </p>
+                </div>
+                <Link
+                  href="/lp"
+                  className="text-xs font-medium text-[#B485C9] hover:underline"
+                >
+                  LP一覧を見る →
+                </Link>
+              </div>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                {INTEREST_LP_LIST.map((lp) => (
+                  <Link
+                    key={lp.slug}
+                    href={`/lp/${lp.slug}`}
+                    className="rounded-2xl border border-[#E8E1DA] p-4 hover:border-[#B485C9] hover:shadow-md transition-all flex flex-col justify-between"
+                    style={{ background: `linear-gradient(135deg, ${lp.accentFrom} 0%, #FFFFFF 100%)` }}
+                  >
+                    <div>
+                      <span className="text-[10px] font-semibold text-[#7B4B94]">{lp.badge}</span>
+                      <div className="font-serif-jp font-semibold text-sm text-[#23201E] mt-1">
+                        {lp.shortTitle}
+                      </div>
+                      <p className="text-[11px] text-[#6E655F] mt-1.5 leading-relaxed">
+                        {lp.freeOfferTitle}
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B485C9] mt-3">
+                      無料体験を開く <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </Link>
+                ))}
               </div>
             </section>
 

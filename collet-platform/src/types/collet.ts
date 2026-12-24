@@ -59,6 +59,8 @@ export interface DigitalKarte {
   photoDataUrl?: string;
 }
 
+export type LpSlug = 'konkatsu' | 'wedding' | 'style' | 'business';
+
 export interface Customer {
   id: string;
   name: string;
@@ -70,6 +72,8 @@ export interface Customer {
   planStartedAt?: string;
   referralCode?: string;
   partnerId?: string;
+  sourceLp?: LpSlug;
+  funnelStage?: '無料体験登録' | 'AI体験済' | '有料会員' | '診断予約済';
   createdAt: string;
   purchaseHistory: {
     id: string;
