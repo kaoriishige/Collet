@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { DemoTopBar } from '@/components/DemoTopBar';
 import { InterestLpConfig, INTEREST_LP_LIST } from '@/data/lpData';
+import { EXCLUSIVE_GUIDES } from '@/data/exclusiveGuides';
 import { useColletStore } from '@/context/ColletStoreContext';
 import { AiStylistReply } from '@/types/collet';
 import {
@@ -31,6 +32,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
     useColletStore();
 
   const { theme } = config;
+  const exclusiveGuide = EXCLUSIVE_GUIDES[config.slug];
 
   // 自動ファネルの4段階状態
   const [step, setStep] = useState<'check' | 'register' | 'trial' | 'converted'>('check');
@@ -610,6 +612,53 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 <span>
                   <strong>{lineName || 'LINEゲスト'} 様、公式LINE連携が完了しました！</strong>（流入元：{config.shortTitle} ／ LINEステップ配信セット済）
                 </span>
+              </div>
+
+              {/* ★ LINE登録特典：本物の保存版ガイド（今すぐ閲覧＆PDF保存可能） */}
+              <div
+                className="rounded-3xl p-6 text-white shadow-lg space-y-4"
+                style={{
+                  background: `linear-gradient(135deg, ${theme.darkSurface} 0%, ${theme.mainColor} 140%)`,
+                }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span
+                    className="text-[11px] font-bold px-3 py-1 rounded-full text-[#23201E]"
+                    style={{ backgroundColor: theme.goldAccent }}
+                  >
+                    公式LINE登録特典・解放済
+                  </span>
+                  <span className="text-[11px] text-white/80">{exclusiveGuide.readTime}</span>
+                </div>
+                <h3 className="font-serif-jp text-lg sm:text-xl font-semibold leading-snug">
+                  {exclusiveGuide.title}
+                </h3>
+                <p className="text-xs text-white/85 leading-relaxed">
+                  {exclusiveGuide.subtitle}（NG例3選・現場ルール・そのまま使える実践チェックリスト収録）
+                </p>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <Link
+                    href={`/guides/${config.slug}`}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#23201E] text-xs sm:text-sm font-bold hover:bg-white/90 shadow"
+                  >
+                    <Sparkles className="w-4 h-4" style={{ color: theme.mainColor }} />
+                    限定ガイド全文を読む / PDF保存する
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (registeredCustomerId) {
+                        updateCustomerFunnelStage(registeredCustomerId, '診断予約済');
+                      }
+                      router.push('/');
+                    }}
+                    className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-white/15 border border-white/30 text-white text-xs font-semibold hover:bg-white/25 cursor-pointer"
+                  >
+                    <Calendar className="w-4 h-4" />
+                    対面診断を予約する
+                  </button>
+                </div>
               </div>
 
               {/* まだAI回答前：お客様から写真と相談内容を受け取るフォーム */}
