@@ -13,7 +13,6 @@ import {
   ArrowRight,
   Crown,
   Calendar,
-  AlertCircle,
   Lock,
   Quote,
   XCircle,
@@ -27,18 +26,13 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
   const { theme } = config;
   const exclusiveGuide = EXCLUSIVE_GUIDES[config.slug];
 
-  // 3段階ステップ（お悩み整理 → 公式LINE登録 → 限定ガイド受取＆予約案内）
-  const [step, setStep] = useState<'check' | 'register' | 'trial'>('check');
-  const [answers, setAnswers] = useState<Record<string, { label: string; tag: string; score: number }>>({});
+  // 2段階ステップ（公式LINE登録 → 限定ガイド受取＆予約案内）
+  const [step, setStep] = useState<'register' | 'guide'>('register');
 
   // LINE連携登録フォーム（メール不要・LINEファースト）
   const [lineName, setLineName] = useState('');
   const [referralCode, setReferralCode] = useState('');
   const [registeredCustomerId, setRegisteredCustomerId] = useState<string | null>(null);
-
-  const allAnswered = config.questions.every((q) => Boolean(answers[q.id]));
-  const totalScore = Object.values(answers).reduce((s, a) => s + a.score, 0);
-  const selectedTags = Object.values(answers).map((a) => a.tag);
 
   const handleLineConnect = (e: React.FormEvent) => {
     e.preventDefault();
@@ -54,7 +48,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
       funnelStage: '無料体験登録',
     });
     setRegisteredCustomerId(newCustomer.id);
-    setStep('trial');
+    setStep('guide');
   };
 
   return (
@@ -363,20 +357,19 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
           className="bg-white rounded-[2rem] p-6 sm:p-10 shadow-xl space-y-6 border-2"
           style={{ borderColor: theme.mainColor }}
         >
-          {/* 進捗ステップバー（3ステップ） */}
-          <div className="grid grid-cols-3 gap-2 text-[11px] text-center">
+          {/* 進捗ステップバー（無駄のない2ステップ） */}
+          <div className="grid grid-cols-2 gap-2 text-xs text-center">
             {[
-              { id: 'check', label: '1. お悩み整理' },
-              { id: 'register', label: '2. 公式LINE登録' },
-              { id: 'trial', label: '3. 限定ガイド受取＆予約' },
+              { id: 'register', label: 'STEP 1. 公式LINE登録（無料）' },
+              { id: 'guide', label: 'STEP 2. 限定ガイド受取＆ご予約' },
             ].map((s, idx) => {
-              const order = ['check', 'register', 'trial'];
+              const order = ['register', 'guide'];
               const currentIdx = order.indexOf(step);
               const active = idx <= currentIdx;
               return (
                 <div
                   key={s.id}
-                  className="py-2.5 px-1 rounded-xl font-semibold transition-all"
+                  className="py-2.5 px-2 rounded-xl font-semibold transition-all"
                   style={
                     active
                       ? { backgroundColor: theme.mainColor, color: '#fff' }
@@ -389,16 +382,15 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
             })}
           </div>
 
-          {/* STEP 1: お悩み整理＋もらえる限定ガイドの中身プレビュー */}
-          {step === 'check' && (
-            <div className="space-y-6">
-              {/* 限定ガイドの中身紹介カード */}
+          {/* STEP 1: 限定ガイド中身確認 → 公式LINE登録（1アクション） */}
+          {step === 'register' && (
+            <form onSubmit={handleLineConnect} className="space-y-6">
               <div
                 className="rounded-2xl p-5 sm:p-6 border space-y-3"
                 style={{ backgroundColor: theme.mainSoft, borderColor: `${theme.mainColor}44` }}
               >
                 <div className="text-[11px] font-bold tracking-wider" style={{ color: theme.mainColor }}>
-                  公式LINEご登録で今すぐ読める限定小冊子（PDF保存可）
+                  公式LINEご登録で今すぐ読める限定小冊子（PDF保存可・無料）
                 </div>
                 <h2 className="font-serif-jp text-lg sm:text-xl font-semibold text-[#23201E] leading-snug">
                   『{exclusiveGuide.title}』
@@ -420,114 +412,6 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                     {exclusiveGuide.checklistTitle}
                   </div>
                 </div>
-              </div>
-
-              <div className="text-center max-w-2xl mx-auto">
-                <span
-                  className="text-xs font-semibold tracking-wider"
-                  style={{ color: theme.mainColor }}
-                >
-                  STEP 1 / 30秒お悩み整理
-                </span>
-                <h3 className="font-serif-jp text-xl font-semibold mt-1 text-[#23201E]">
-                  まずは今の状況を3つ選んでください
-                </h3>
-              </div>
-
-              <div className="space-y-4">
-                {config.questions.map((q, qIdx) => (
-                  <div
-                    key={q.id}
-                    className="p-5 rounded-2xl border border-black/5"
-                    style={{ backgroundColor: theme.pageBg }}
-                  >
-                    <div
-                      className="text-xs font-bold mb-1"
-                      style={{ color: theme.mainColor }}
-                    >
-                      QUESTION 0{qIdx + 1}
-                    </div>
-                    <div className="font-medium text-sm sm:text-base text-[#23201E] mb-3">
-                      {q.question}
-                    </div>
-                    <div className="grid gap-2">
-                      {q.options.map((opt) => {
-                        const selected = answers[q.id]?.label === opt.label;
-                        return (
-                          <button
-                            key={opt.label}
-                            type="button"
-                            onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                            className="w-full text-left px-4 py-3.5 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer flex items-center justify-between gap-2"
-                            style={
-                              selected
-                                ? {
-                                    backgroundColor: theme.darkSurface,
-                                    color: '#fff',
-                                    borderColor: theme.darkSurface,
-                                    fontWeight: 600,
-                                  }
-                                : {
-                                    backgroundColor: '#fff',
-                                    color: '#352F2B',
-                                    borderColor: '#E5DDD5',
-                                  }
-                            }
-                          >
-                            <span>{opt.label}</span>
-                            {selected && <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: theme.goldAccent }} />}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex items-start gap-2 text-[11px] text-[#8C827A]">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                <span>
-                  本チェックは現状のお悩み整理のための無料体験であり、正式なパーソナルカラー・骨格・顔タイプ診断ではありません。
-                </span>
-              </div>
-
-              <button
-                type="button"
-                disabled={!allAnswered}
-                onClick={() => setStep('register')}
-                className="w-full py-4 rounded-full text-white text-sm font-semibold shadow-lg disabled:opacity-40 transition-all cursor-pointer"
-                style={{
-                  background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
-                }}
-              >
-                お悩み整理を完了して、公式LINE限定ガイドへ進む →
-              </button>
-            </div>
-          )}
-
-          {/* STEP 2: 公式LINE友だち追加＆1タップ連携（無料AI体験チケット解放） */}
-          {step === 'register' && (
-            <form onSubmit={handleLineConnect} className="space-y-5">
-              <div
-                className="p-5 rounded-2xl border space-y-2.5"
-                style={{ backgroundColor: theme.mainSoft, borderColor: `${theme.mainColor}44` }}
-              >
-                <div className="text-xs font-bold" style={{ color: theme.mainColor }}>
-                  お悩み整理完了（改善ポテンシャル：{totalScore >= 7 ? '非常に高い ★' : '高い'}）
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {selectedTags.map((t) => (
-                    <span
-                      key={t}
-                      className="text-[11px] px-3 py-1 rounded-full bg-white text-[#23201E] font-medium shadow-xs"
-                    >
-                      #{t}
-                    </span>
-                  ))}
-                </div>
-                <p className="text-xs text-[#433C38] leading-relaxed pt-1">
-                  <strong>Styling Salon Collet 公式LINE（@664oqite）</strong>と連携すると、次の画面で<strong>相談したい洋服の写真や希望条件を送って「AIスタイリスト1回無料体験」</strong>をご利用いただけます。
-                </p>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3.5 text-sm">
@@ -565,17 +449,17 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-[#06C755] text-[10px] font-extrabold">
                   LINE
                 </span>
-                公式LINE（@664oqite）に登録して限定ガイドを受け取る（デモ）
+                公式LINE（@664oqite）に登録してこの限定ガイドを読む（無料）
               </button>
               <p className="text-center text-[11px] text-[#8C827A] flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" />
-                ※正確なパーソナルカラー・骨格診断は対面で行います。まずはLINEで失敗しない選び方と予約案内をお届けします。
+                ※正確なパーソナルカラー・骨格診断は対面で行います。まずはLINE限定ガイドをお役立てください。
               </p>
             </form>
           )}
 
-          {/* STEP 3: 写真アップロード＆相談内容入力 → AIスタイリスト無料体験 → 有料オファー */}
-          {step === 'trial' && (
+          {/* STEP 2: 限定ガイド受取＆対面診断予約案内 */}
+          {step === 'guide' && (
             <div className="space-y-6">
               <div className="p-4 rounded-2xl bg-[#EBF9F0] border border-[#AEE5C1] text-xs text-[#195E32] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[#06C755]" />
