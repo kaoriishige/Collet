@@ -207,8 +207,24 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
               {config.subheadline}
             </p>
 
+            {/* もらえる限定ガイドの中身を一目で明示 */}
+            <div className="p-4 rounded-2xl bg-white/12 backdrop-blur-md border border-white/25 space-y-2 max-w-xl">
+              <div className="flex items-center gap-2 text-[11px] font-bold" style={{ color: theme.goldAccent }}>
+                <span>公式LINEご登録で無料プレゼント</span>
+                <span className="text-white/75 font-normal">（{exclusiveGuide.readTime}）</span>
+              </div>
+              <div className="font-serif-jp text-sm sm:text-base font-semibold text-white leading-snug">
+                『{exclusiveGuide.title}』
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px] text-white/90">
+                <span className="px-2.5 py-0.5 rounded-full bg-white/15">やりがちなNG例3選と解決法</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white/15">現場のプロの実践ルール</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white/15">そのまま使えるチェックリスト</span>
+              </div>
+            </div>
+
             {/* 強いコントラストのCTAボタン */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <a
                 href="#free-funnel"
                 className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full text-white text-sm font-semibold shadow-xl transition-transform hover:-translate-y-0.5"
@@ -218,11 +234,11 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 }}
               >
                 <Sparkles className="w-4 h-4" />
-                公式LINEで無料ガイドを受け取る（30秒）
+                この保存版ガイドを無料で受け取る（30秒）
                 <ArrowRight className="w-4 h-4" />
               </a>
               <span className="text-xs text-white/85">
-                ※公式LINE登録無料・メール入力不要・強引な勧誘なし
+                ※公式LINE登録無料・メール入力不要
               </span>
             </div>
 
@@ -444,20 +460,49 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
             })}
           </div>
 
-          {/* STEP 1: 30秒セルフチェック */}
+          {/* STEP 1: お悩み整理＋もらえる限定ガイドの中身プレビュー */}
           {step === 'check' && (
             <div className="space-y-6">
+              {/* 限定ガイドの中身紹介カード */}
+              <div
+                className="rounded-2xl p-5 sm:p-6 border space-y-3"
+                style={{ backgroundColor: theme.mainSoft, borderColor: `${theme.mainColor}44` }}
+              >
+                <div className="text-[11px] font-bold tracking-wider" style={{ color: theme.mainColor }}>
+                  公式LINEご登録で今すぐ読める限定小冊子（PDF保存可）
+                </div>
+                <h2 className="font-serif-jp text-lg sm:text-xl font-semibold text-[#23201E] leading-snug">
+                  『{exclusiveGuide.title}』
+                </h2>
+                <p className="text-xs text-[#4D4640] leading-relaxed">{exclusiveGuide.subtitle}</p>
+                <div className="grid sm:grid-cols-2 gap-2 pt-1 text-xs text-[#23201E]">
+                  {exclusiveGuide.worstMistakes.map((m, i) => (
+                    <div key={m.mistake} className="bg-white/90 rounded-xl px-3.5 py-2.5 border border-black/5">
+                      <span className="font-bold mr-1.5" style={{ color: theme.accentCta }}>
+                        収録{i + 1}.
+                      </span>
+                      {m.mistake}
+                    </div>
+                  ))}
+                  <div className="bg-white/90 rounded-xl px-3.5 py-2.5 border border-black/5">
+                    <span className="font-bold mr-1.5" style={{ color: theme.mainColor }}>
+                      特典.
+                    </span>
+                    {exclusiveGuide.checklistTitle}
+                  </div>
+                </div>
+              </div>
+
               <div className="text-center max-w-2xl mx-auto">
                 <span
                   className="text-xs font-semibold tracking-wider"
                   style={{ color: theme.mainColor }}
                 >
-                  STEP 1 / FREE EXPERIENCE
+                  STEP 1 / 30秒お悩み整理
                 </span>
-                <h2 className="font-serif-jp text-2xl font-semibold mt-1 text-[#23201E]">
-                  {config.freeOfferTitle}
-                </h2>
-                <p className="text-xs sm:text-sm text-[#6E655F] mt-2">{config.freeOfferDesc}</p>
+                <h3 className="font-serif-jp text-xl font-semibold mt-1 text-[#23201E]">
+                  まずは今の状況を3つ選んでください
+                </h3>
               </div>
 
               <div className="space-y-4">
