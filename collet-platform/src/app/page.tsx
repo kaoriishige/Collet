@@ -3,9 +3,8 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { DemoTopBar } from '@/components/DemoTopBar';
+import { OFFICIAL_MENUS, OFFICIAL_SITE_CONTENT, SALON_INFO } from '@/data/seedData';
 import { INTEREST_LP_LIST } from '@/data/lpData';
-import { OFFICIAL_AI_FAQ } from '@/data/becauseMatrix';
-import { OFFICIAL_MENUS, SALON_INFO } from '@/data/seedData';
 import { useColletStore } from '@/context/ColletStoreContext';
 import { ReservationFlowView } from '@/components/customer/ReservationFlowView';
 import {
@@ -20,6 +19,10 @@ import {
   MapPin,
   Menu,
   X,
+  CheckCircle2,
+  ExternalLink,
+  Shield,
+  FileText,
 } from 'lucide-react';
 
 type PublicTab = 'home' | 'menu' | 'booking';
@@ -36,6 +39,7 @@ export default function SalonHomePage() {
   const [selectedMenuId, setSelectedMenuId] = useState<string | undefined>();
   const [menuCategory, setMenuCategory] = useState<string>('すべて');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [legalModal, setLegalModal] = useState<'privacy' | 'tokushoho' | null>(null);
 
   const openBookingWithMenu = (menuId: string) => {
     setSelectedMenuId(menuId);
@@ -43,7 +47,7 @@ export default function SalonHomePage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const categories = ['すべて', '診断メニュー', 'アフターメニュー', 'ウェディング', 'メンズ'];
+  const categories = ['すべて', '診断メニュー', 'アフターメニュー', 'ウェディング', 'メンズ', 'グループ・出張'];
   const filteredMenus =
     menuCategory === 'すべて'
       ? OFFICIAL_MENUS
@@ -54,7 +58,7 @@ export default function SalonHomePage() {
       <DemoTopBar />
 
       {/* サロンヘッダー */}
-      <header className="bg-white/90 backdrop-blur-md border-b border-[#E8E1DA] sticky top-[41px] z-40">
+      <header className="bg-white/95 backdrop-blur-md border-b border-[#E8E1DA] sticky top-[41px] z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <button
             type="button"
@@ -65,11 +69,11 @@ export default function SalonHomePage() {
               Styling Salon Collet
             </div>
             <div className="text-[10px] tracking-widest text-[#8C827A] mt-0.5">
-              NASUSHIOBARA IMAGE CONSULTING &amp; STYLE PARTNER
+              栃木・那須塩原 パーソナルカラー診断® / 顔タイプ診断® / 骨格診断
             </div>
           </button>
 
-          {/* PCナビ（公式HP専用＋会員マイページリンク） */}
+          {/* PCナビ */}
           <nav className="hidden md:flex items-center gap-1.5">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -149,67 +153,116 @@ export default function SalonHomePage() {
       {/* メインコンテンツ */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
         {activeTab === 'home' && (
-          <div className="space-y-10">
-            {/* ヒーロー */}
-            <section className="rounded-[2rem] bg-gradient-to-br from-[#FFFFFF] via-[#F9F2FC] to-[#EFE6DC] border border-[#E8E1DA] p-7 sm:p-12 shadow-sm relative overflow-hidden">
-              <div className="max-w-3xl relative z-10">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#DFC6EC] text-[11px] font-medium text-[#7B4B94] mb-5">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  栃木・那須塩原｜16タイプパーソナルカラー・顔タイプ®・骨格診断
-                </span>
-                <h1 className="font-serif-jp text-3xl sm:text-4xl lg:text-[2.6rem] font-semibold leading-[1.4] text-[#23201E]">
-                  自分の「似合う軸」を知り、<br />
-                  毎日をウキウキと輝かせる。
-                </h1>
-                <p className="text-sm sm:text-base text-[#5E5650] mt-4 leading-relaxed max-w-2xl">
-                  診断で終わらない、新しいスタイルパートナー体験へ。対面での精密なイメージコンサルティングと、専用デジタルカルテ＆AIスタイリストで、お買い物・婚活・ウェディング・毎日の装いをずっと支えます。
-                </p>
-
-                <div className="flex flex-wrap gap-3 mt-7">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('booking')}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#23201E] text-white text-xs sm:text-sm font-medium hover:bg-[#3A3430] transition-colors cursor-pointer"
-                  >
-                    対面診断を予約する
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <Link
-                    href="/lp"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#B485C9] text-white text-xs sm:text-sm font-medium hover:bg-[#9D6DB3] transition-colors"
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    お悩み別ページ（LINE特典）
-                  </Link>
-                  <Link
-                    href="/mypage"
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-[#D8CEC4] text-[#23201E] text-xs sm:text-sm font-medium hover:bg-[#F3EDE7] transition-colors"
-                  >
-                    診断済み会員マイページ
-                  </Link>
+          <div className="space-y-12">
+            {/* 1. 公式実写真ヒーロー */}
+            <section className="rounded-[2rem] overflow-hidden border border-[#E8E1DA] shadow-md relative bg-[#23201E]">
+              <img
+                src={OFFICIAL_SITE_CONTENT.heroImage}
+                alt="Styling Salon Collet"
+                className="w-full h-[420px] sm:h-[480px] object-cover opacity-75"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    'linear-gradient(95deg, rgba(35,32,30,0.88) 0%, rgba(35,32,30,0.62) 55%, rgba(35,32,30,0.2) 100%)',
+                }}
+              />
+              <div className="absolute inset-0 flex items-center p-7 sm:p-12">
+                <div className="max-w-2xl space-y-5 text-white">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur border border-white/25 text-xs text-[#F4E6FA]">
+                    <Sparkles className="w-3.5 h-3.5 text-[#DFC6EC]" />
+                    栃木・那須塩原｜LINEお問い合わせ受付 {SALON_INFO.lineHours}
+                  </span>
+                  <h1 className="font-serif-jp text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.35]">
+                    パーソナルカラーや顔タイプ・骨格診断で<br />
+                    あなたの魅力を見つけませんか？
+                  </h1>
+                  <p className="text-sm sm:text-base text-white/90 leading-relaxed">
+                    年齢や性別に関係なくオシャレを楽しんでほしい。今よりもっと輝きたいあなたを、対面診断＋専用デジタルカルテ＆AIスタイリストで応援します。
+                  </p>
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('booking')}
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#B485C9] text-white text-xs sm:text-sm font-semibold hover:bg-[#9D6DB3] transition-colors cursor-pointer shadow-lg"
+                    >
+                      Web予約へ進む
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <a
+                      href={SALON_INFO.lineUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-[#06C755] text-white text-xs sm:text-sm font-semibold hover:bg-[#05B34C] transition-colors"
+                    >
+                      公式LINEで問い合わせ（{SALON_INFO.lineId}）
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('menu')}
+                      className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/15 backdrop-blur border border-white/30 text-white text-xs sm:text-sm font-medium hover:bg-white/25 cursor-pointer"
+                    >
+                      全メニュー・料金を見る
+                    </button>
+                  </div>
                 </div>
               </div>
             </section>
 
-            {/* お悩み・興味別LP（無料体験→有料自動ファネル入口） */}
+            {/* 2. ABOUT US（公式サイト実写真＋コンセプト＋こんな方におすすめ♡10項目） */}
+            <section className="bg-white rounded-3xl border border-[#E8E1DA] overflow-hidden shadow-sm">
+              <div className="grid lg:grid-cols-12">
+                <div className="lg:col-span-5 relative min-h-[280px]">
+                  <img
+                    src={OFFICIAL_SITE_CONTENT.aboutImage}
+                    alt="Styling Salon Collet について"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="lg:col-span-7 p-7 sm:p-10 space-y-6">
+                  <div>
+                    <p className="font-display text-xs tracking-[0.22em] text-[#B485C9] uppercase">
+                      ABOUT US
+                    </p>
+                    <h2 className="font-serif-jp text-2xl font-semibold mt-1 text-[#23201E]">
+                      何気ない毎日を、ウキウキした気持ちで過ごしてほしい
+                    </h2>
+                    <div className="mt-3 space-y-2.5 text-sm text-[#4D4640] leading-relaxed">
+                      {OFFICIAL_SITE_CONTENT.aboutText.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2]">
+                    <div className="text-xs font-bold text-[#B485C9] mb-3">こんな方におすすめ♡</div>
+                    <div className="grid sm:grid-cols-2 gap-2 text-xs text-[#352F2B]">
+                      {OFFICIAL_SITE_CONTENT.recommendedFor.map((item) => (
+                        <div key={item} className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#B485C9] shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 3. お悩み別ランディングページ（LINE限定ガイド付） */}
             <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm space-y-4">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <p className="font-display text-xs tracking-[0.2em] text-[#B485C9] uppercase">
-                    Free Trial Funnel by Interest
+                    Special Guide by Interest
                   </p>
                   <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
-                    お悩み・目的別の無料体験ページから始める
+                    お悩み・目的別の専用ページ（公式LINE限定ガイド付）
                   </h2>
-                  <p className="text-xs text-[#6E655F] mt-1">
-                    30秒セルフチェック → 無料カルテ会員登録 → AIスタイリスト無料体験 → 有料プラン・診断予約へスムーズにご案内します。
-                  </p>
                 </div>
-                <Link
-                  href="/lp"
-                  className="text-xs font-medium text-[#B485C9] hover:underline"
-                >
-                  LP一覧を見る →
+                <Link href="/lp" className="text-xs font-medium text-[#B485C9] hover:underline">
+                  全5種を見る →
                 </Link>
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
@@ -219,7 +272,7 @@ export default function SalonHomePage() {
                     href={`/lp/${lp.slug}`}
                     className="group rounded-2xl border border-black/5 bg-white overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col justify-between"
                   >
-                    <div className="relative h-36 overflow-hidden">
+                    <div className="relative h-32 overflow-hidden">
                       <img
                         src={lp.theme.heroImage}
                         alt={lp.shortTitle}
@@ -231,25 +284,17 @@ export default function SalonHomePage() {
                           background: `linear-gradient(180deg, transparent 20%, ${lp.theme.darkSurface}DD 100%)`,
                         }}
                       />
-                      <div className="absolute bottom-2.5 left-3 right-3 text-white">
-                        <span
-                          className="text-[10px] font-semibold block"
-                          style={{ color: lp.theme.goldAccent }}
-                        >
-                          {lp.badge}
-                        </span>
+                      <div className="absolute bottom-2 left-3 right-3 text-white">
                         <div className="font-serif-jp font-semibold text-sm">{lp.shortTitle}</div>
                       </div>
                     </div>
-                    <div className="p-3.5 flex flex-col justify-between flex-1">
-                      <p className="text-[11px] text-[#5E5650] leading-relaxed">
-                        {lp.freeOfferTitle}
-                      </p>
+                    <div className="p-3 flex flex-col justify-between flex-1">
+                      <p className="text-[11px] text-[#5E5650] leading-relaxed">{lp.badge}</p>
                       <span
-                        className="inline-flex items-center gap-1 text-[11px] font-bold mt-2.5"
+                        className="inline-flex items-center gap-1 text-[11px] font-bold mt-2"
                         style={{ color: lp.theme.accentCta }}
                       >
-                        無料体験を開く <ArrowRight className="w-3.5 h-3.5" />
+                        詳しく見る <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
                   </Link>
@@ -257,141 +302,205 @@ export default function SalonHomePage() {
               </div>
             </section>
 
-            {/* クイック体験カード */}
-            <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {[
-                {
-                  title: '人気No.1 トータル診断',
-                  sub: '約4時間 ¥35,000（公式確認済）',
-                  desc: '16タイプPC・骨格・顔タイプ®を1日で網羅。',
-                  action: () => openBookingWithMenu('total-diagnosis'),
-                },
-                {
-                  title: '新郎新婦ペア診断',
-                  sub: '約2時間半 ¥27,500（公式確認済）',
-                  desc: '元プランナー14年がドレス・タキシード軸を診断。',
-                  action: () => openBookingWithMenu('wedding-pair'),
-                },
-                {
-                  title: 'ショッピング同行申込',
-                  sub: '那須アウトレット / 宇都宮',
-                  desc: '下見有り¥25,000〜。婚活・仕事・私服をプロと選ぶ。',
-                  action: () => openBookingWithMenu('shopping-preview'),
-                },
-                {
-                  title: '診断済み 会員マイページ',
-                  sub: 'デジタルカルテ＆AIスタイリスト',
-                  desc: '診断後のお客様専用。カルテ確認やAI相談はこちら。',
-                  action: () => {
-                    window.location.href = '/mypage';
-                  },
-                },
-              ].map((card) => (
+            {/* 4. 人気・主要メニューダイジェスト（公式実写真付き） */}
+            <section className="space-y-4">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <p className="font-display text-xs tracking-[0.2em] text-[#B485C9] uppercase">
+                    PICKUP MENU
+                  </p>
+                  <h2 className="font-serif-jp text-2xl font-semibold mt-1">
+                    人気メニュー（全19メニューはメニュー一覧へ）
+                  </h2>
+                </div>
                 <button
-                  key={card.title}
                   type="button"
-                  onClick={card.action}
-                  className="text-left bg-white rounded-2xl border border-[#E8E1DA] p-5 hover:border-[#B485C9] hover:shadow-md transition-all cursor-pointer group"
+                  onClick={() => setActiveTab('menu')}
+                  className="text-xs font-semibold text-[#B485C9] hover:underline cursor-pointer"
                 >
-                  <div className="text-[11px] font-semibold text-[#B485C9] mb-1">{card.sub}</div>
-                  <div className="font-serif-jp font-semibold text-base text-[#23201E] group-hover:text-[#7B4B94] transition-colors">
-                    {card.title}
-                  </div>
-                  <p className="text-xs text-[#6E655F] mt-2 leading-relaxed">{card.desc}</p>
+                  すべてのメニュー・料金（ペア割・出張・グループ含む）を見る →
                 </button>
-              ))}
-            </section>
-
-            {/* AI検索・お客様向け 公式一次情報FAQ */}
-            <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm space-y-4">
-              <div>
-                <p className="font-display text-xs tracking-[0.2em] text-[#BFA074] uppercase">
-                  Official FAQ（AI Search Ready）
-                </p>
-                <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
-                  よくあるご質問（公式一次情報）
-                </h2>
               </div>
-              <div className="grid md:grid-cols-2 gap-3.5">
-                {OFFICIAL_AI_FAQ.map((item) => (
-                  <div key={item.q} className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1.5">
-                    <div className="text-xs font-semibold text-[#23201E]">Q. {item.q}</div>
-                    <p className="text-xs text-[#5E5650] leading-relaxed">A. {item.a}</p>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {OFFICIAL_MENUS.filter((m) =>
+                  ['total-diagnosis', 'wedding-pair', 'shopping-preview', 'mens-16'].includes(m.id)
+                ).map((m) => (
+                  <div
+                    key={m.id}
+                    className="bg-white rounded-3xl border border-[#E8E1DA] overflow-hidden shadow-sm flex flex-col justify-between"
+                  >
+                    <div>
+                      {m.image && (
+                        <div className="h-44 overflow-hidden relative">
+                          <img
+                            src={m.image}
+                            alt={m.name}
+                            className="w-full h-full object-cover"
+                          />
+                          {m.popular && (
+                            <span className="absolute top-3 left-3 text-[10px] px-2.5 py-0.5 rounded-full bg-[#B485C9] text-white font-semibold">
+                              人気メニュー
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      <div className="p-5 space-y-2">
+                        <div className="text-[11px] text-[#8C827A]">{m.category}</div>
+                        <h3 className="font-serif-jp text-sm font-semibold text-[#23201E] leading-snug">
+                          {m.name}
+                        </h3>
+                        <div className="font-display text-xl font-semibold text-[#23201E]">
+                          {m.priceLabel}
+                          <span className="text-[11px] font-sans text-[#8C827A] ml-1">/ {m.duration}</span>
+                        </div>
+                        <p className="text-xs text-[#6E655F] leading-relaxed">{m.description}</p>
+                      </div>
+                    </div>
+                    <div className="px-5 pb-5">
+                      <button
+                        type="button"
+                        onClick={() => openBookingWithMenu(m.id)}
+                        className="w-full py-2.5 rounded-full bg-[#23201E] text-white text-xs font-medium hover:bg-[#3A3430] cursor-pointer"
+                      >
+                        このメニューを予約する
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* 大平氏プロフィール＆お知らせ */}
-            <section className="grid lg:grid-cols-5 gap-6">
-              <div className="lg:col-span-3 bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm">
-                <p className="font-display text-xs tracking-[0.2em] text-[#B485C9] uppercase">
-                  Image Consultant
-                </p>
-                <h2 className="font-serif-jp text-2xl font-semibold mt-1">
-                  {SALON_INFO.owner} <span className="font-display text-base text-[#8C827A] ml-1">{SALON_INFO.ownerEn}</span>
-                </h2>
-                <p className="text-xs text-[#6E655F] mt-1">
-                  {SALON_INFO.ownerProfile.pc} ／ 顔タイプ：{SALON_INFO.ownerProfile.faceType} ／ 骨格：{SALON_INFO.ownerProfile.skeleton}
-                </p>
-
-                <div className="mt-4 space-y-3 text-xs sm:text-sm text-[#4D4640] leading-relaxed">
-                  <div className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2]">
-                    <div className="font-semibold text-[#23201E] mb-1.5">経歴（ブライダル現場 計14年）</div>
-                    <ul className="space-y-1">
-                      {SALON_INFO.ownerProfile.career.map((c) => (
-                        <li key={c}>・{c}</li>
-                      ))}
-                    </ul>
+            {/* 5. STAFF 大平めぐみ氏（公式実プロフィール写真）＆アクセス・お知らせ */}
+            <section className="grid lg:grid-cols-12 gap-6">
+              <div className="lg:col-span-7 bg-white rounded-3xl border border-[#E8E1DA] overflow-hidden shadow-sm">
+                <div className="grid sm:grid-cols-5 h-full">
+                  <div className="sm:col-span-2 relative min-h-[280px]">
+                    <img
+                      src={OFFICIAL_SITE_CONTENT.ownerImage}
+                      alt="代表 大平めぐみ"
+                      className="w-full h-full object-cover object-top"
+                    />
                   </div>
-                  <div>
-                    <div className="font-semibold text-[#23201E] mb-1.5">保有資格</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {SALON_INFO.ownerProfile.qualifications.map((q) => (
-                        <span
-                          key={q}
-                          className="text-[11px] px-2.5 py-1 rounded-full bg-[#FAF8F6] border border-[#E8E1DA]"
-                        >
-                          {q}
+                  <div className="sm:col-span-3 p-6 sm:p-7 space-y-4">
+                    <div>
+                      <p className="font-display text-xs tracking-[0.2em] text-[#B485C9] uppercase">
+                        STAFF / IMAGE CONSULTANT
+                      </p>
+                      <h2 className="font-serif-jp text-2xl font-semibold mt-1">
+                        {SALON_INFO.owner}{' '}
+                        <span className="font-display text-sm text-[#8C827A]">
+                          - {SALON_INFO.ownerEn} -
                         </span>
+                      </h2>
+                      <p className="text-xs text-[#6E655F] mt-1">
+                        {SALON_INFO.ownerProfile.pc} ／ 顔タイプ：{SALON_INFO.ownerProfile.faceType} ／ 骨格：{SALON_INFO.ownerProfile.skeleton}
+                      </p>
+                      <p className="text-xs text-[#6E655F] mt-1">
+                        那須塩原在住 ／ 趣味：{OFFICIAL_SITE_CONTENT.ownerHobby}
+                      </p>
+                    </div>
+
+                    <div className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] text-xs space-y-1">
+                      <div className="font-semibold text-[#23201E]">経歴</div>
+                      {SALON_INFO.ownerProfile.career.map((c) => (
+                        <div key={c} className="text-[#4D4640]">・{c}</div>
                       ))}
+                    </div>
+
+                    <div>
+                      <div className="text-xs font-semibold text-[#23201E] mb-1.5">資格</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {SALON_INFO.ownerProfile.qualifications.map((q) => (
+                          <span
+                            key={q}
+                            className="text-[11px] px-2.5 py-1 rounded-full bg-[#FAF8F6] border border-[#E8E1DA]"
+                          >
+                            {q}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="lg:col-span-2 bg-white rounded-3xl border border-[#E8E1DA] p-6 shadow-sm flex flex-col justify-between">
+              <div className="lg:col-span-5 bg-white rounded-3xl border border-[#E8E1DA] p-6 shadow-sm flex flex-col justify-between space-y-5">
                 <div>
-                  <h3 className="font-serif-jp text-lg font-semibold mb-4 flex items-center gap-2">
-                    <Bell className="w-4 h-4 text-[#B485C9]" />
-                    サロンからのお知らせ
+                  <h3 className="font-serif-jp text-lg font-semibold mb-3 flex items-center gap-2">
+                    <MapPin className="w-4 h-4 text-[#B485C9]" />
+                    ACCESS / お問い合わせ
                   </h3>
-                  <div className="space-y-3">
-                    {announcements.map((a) => (
-                      <div key={a.id} className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] text-xs">
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F6EFFA] text-[#7B4B94] font-medium">
-                            {a.tag}
-                          </span>
-                          <span className="text-[#8C827A]">{a.date}</span>
-                        </div>
-                        <div className="font-semibold text-[#23201E] mb-1">{a.title}</div>
-                        <p className="text-[#6E655F] leading-relaxed">{a.body}</p>
+                  <div className="space-y-2 text-xs text-[#4D4640] leading-relaxed">
+                    <div><strong>店舗名：</strong>{SALON_INFO.name}</div>
+                    <div><strong>所在地：</strong>{SALON_INFO.address}</div>
+                    <div><strong>営業時間：</strong>{SALON_INFO.hours}</div>
+                    <div><strong>定休日：</strong>{SALON_INFO.holiday}</div>
+                    <div><strong>公式LINE：</strong>{SALON_INFO.lineId}（受付 {SALON_INFO.lineHours}）</div>
+                    <div><strong>メール：</strong>{SALON_INFO.email}</div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    <a
+                      href={SALON_INFO.lineUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#06C755] text-white text-xs font-semibold"
+                    >
+                      公式LINE <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <a
+                      href={OFFICIAL_SITE_CONTENT.instagramUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#FAF8F6] border border-[#E8E1DA] text-xs font-medium hover:bg-[#F3EDE7]"
+                    >
+                      Instagram ({SALON_INFO.instagram}) <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <a
+                      href={OFFICIAL_SITE_CONTENT.amebloUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#FAF8F6] border border-[#E8E1DA] text-xs font-medium hover:bg-[#F3EDE7]"
+                    >
+                      Amebloブログ <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#EFE9E2]">
+                  <div className="text-xs font-semibold mb-2 flex items-center gap-1.5">
+                    <Bell className="w-3.5 h-3.5 text-[#B485C9]" /> お知らせ
+                  </div>
+                  <div className="space-y-2">
+                    {announcements.slice(0, 2).map((a) => (
+                      <div key={a.id} className="text-xs text-[#5E5650]">
+                        <span className="text-[10px] text-[#8C827A] mr-2">{a.date}</span>
+                        <span className="font-medium text-[#23201E]">{a.title}</span>
                       </div>
                     ))}
                   </div>
                 </div>
+              </div>
+            </section>
 
-                <div className="mt-4 pt-4 border-t border-[#EFE9E2] text-[11px] text-[#6E655F] space-y-1">
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#BFA074]" />
-                    営業時間：{SALON_INFO.hours}
+            {/* 6. よくあるご質問（公式サイト準拠） */}
+            <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm space-y-4">
+              <div>
+                <p className="font-display text-xs tracking-[0.2em] text-[#BFA074] uppercase">
+                  FAQ
+                </p>
+                <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
+                  よくあるご質問
+                </h2>
+              </div>
+              <div className="grid md:grid-cols-2 gap-4">
+                {OFFICIAL_SITE_CONTENT.officialFaq.map((item) => (
+                  <div key={item.q} className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1.5">
+                    <div className="text-xs font-semibold text-[#23201E]">Q. {item.q}</div>
+                    <p className="text-xs text-[#5E5650] leading-relaxed">A. {item.a}</p>
                   </div>
-                  <div className="flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#BFA074]" />
-                    那須塩原市（レンタルサロンにて完全予約制）
-                  </div>
-                </div>
+                ))}
               </div>
             </section>
           </div>
@@ -405,10 +514,10 @@ export default function SalonHomePage() {
                   Official Menu &amp; Price
                 </p>
                 <h2 className="font-serif-jp text-2xl sm:text-3xl font-semibold mt-1">
-                  診断メニュー・料金一覧
+                  全診断メニュー・アフター・出張・グループ・ウェディング・メンズ
                 </h2>
                 <p className="text-xs text-[#6E655F] mt-1">
-                  Styling Salon Collet 公式サイト掲載の正規メニュー・料金を反映しています（ペア割の詳細等は要確認）。
+                  Styling Salon Collet 公式サイト掲載のすべてのメニュー・写真・料金を網羅しています。
                 </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -429,49 +538,76 @@ export default function SalonHomePage() {
               </div>
             </div>
 
+            {/* ペア割案内バナー（公式サイト掲載リンク） */}
+            <div className="p-4 rounded-2xl bg-[#F6EFFA] border border-[#DFC6EC] flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="text-[#4D2E5C]">
+                <strong>ペアでご来店の方に割引特典あります！</strong>
+                （詳細はサロン公式ブログにてご確認いただけます）
+              </div>
+              <a
+                href={OFFICIAL_SITE_CONTENT.pairDiscountBlogUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-[#B485C9] text-white font-semibold hover:bg-[#9D6DB3]"
+              >
+                ペア割を確認する <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {filteredMenus.map((m) => (
                 <div
                   key={m.id}
-                  className={`bg-white rounded-3xl p-6 flex flex-col justify-between border shadow-sm ${
+                  className={`bg-white rounded-3xl overflow-hidden flex flex-col justify-between border shadow-sm ${
                     m.popular ? 'border-2 border-[#B485C9]' : 'border-[#E8E1DA]'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FAF8F6] border border-[#E8E1DA] text-[#6E655F]">
-                        {m.category}
-                      </span>
-                      {m.popular && (
-                        <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#B485C9] text-white font-medium">
-                          人気メニュー
+                    {m.image && (
+                      <div className="h-44 overflow-hidden relative">
+                        <img
+                          src={m.image}
+                          alt={m.name}
+                          className="w-full h-full object-cover"
+                        />
+                        <span className="absolute top-3 left-3 text-[10px] px-2.5 py-0.5 rounded-full bg-white/90 text-[#57504A] font-medium">
+                          {m.category}
                         </span>
-                      )}
+                        {m.popular && (
+                          <span className="absolute top-3 right-3 text-[10px] px-2.5 py-0.5 rounded-full bg-[#B485C9] text-white font-semibold">
+                            人気メニュー
+                          </span>
+                        )}
+                      </div>
+                    )}
+                    <div className="p-6">
+                      <h3 className="font-serif-jp text-base font-semibold text-[#23201E] leading-snug">
+                        {m.name}
+                      </h3>
+                      <div className="flex items-baseline gap-2 mt-2">
+                        <span className="font-display text-2xl font-semibold text-[#23201E]">
+                          {m.priceLabel}
+                        </span>
+                        <span className="text-xs text-[#8C827A]">／ {m.duration}</span>
+                      </div>
+                      <p className="text-xs text-[#6E655F] mt-3 leading-relaxed">{m.description}</p>
+                      <ul className="mt-3 space-y-1 text-xs text-[#4D4640]">
+                        {m.details.map((d) => (
+                          <li key={d}>・{d}</li>
+                        ))}
+                      </ul>
                     </div>
-                    <h3 className="font-serif-jp text-base font-semibold text-[#23201E] leading-snug">
-                      {m.name}
-                    </h3>
-                    <div className="flex items-baseline gap-2 mt-2">
-                      <span className="font-display text-2xl font-semibold text-[#23201E]">
-                        {m.priceLabel}
-                      </span>
-                      <span className="text-xs text-[#8C827A]">／ {m.duration}</span>
-                    </div>
-                    <p className="text-xs text-[#6E655F] mt-3 leading-relaxed">{m.description}</p>
-                    <ul className="mt-3 space-y-1 text-xs text-[#4D4640]">
-                      {m.details.map((d) => (
-                        <li key={d}>・{d}</li>
-                      ))}
-                    </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() => openBookingWithMenu(m.id)}
-                    className="mt-5 w-full py-2.5 rounded-full bg-[#23201E] text-white text-xs font-medium hover:bg-[#3A3430] transition-colors cursor-pointer"
-                  >
-                    このメニューを予約する
-                  </button>
+                  <div className="px-6 pb-6">
+                    <button
+                      type="button"
+                      onClick={() => openBookingWithMenu(m.id)}
+                      className="w-full py-2.5 rounded-full bg-[#23201E] text-white text-xs font-medium hover:bg-[#3A3430] transition-colors cursor-pointer"
+                    >
+                      このメニューを予約する
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -481,17 +617,83 @@ export default function SalonHomePage() {
         {activeTab === 'booking' && <ReservationFlowView initialMenuId={selectedMenuId} />}
       </main>
 
-      <footer className="border-t border-[#E8E1DA] bg-white py-8 px-4 text-center text-xs text-[#8C827A]">
-        <div className="font-display text-base tracking-[0.15em] text-[#23201E] mb-1">
+      {/* フッター（特商法・プライバシーポリシー全文モーダル付） */}
+      <footer className="border-t border-[#E8E1DA] bg-white py-8 px-4 text-center text-xs text-[#8C827A] space-y-3">
+        <div className="font-display text-base tracking-[0.15em] text-[#23201E]">
           Styling Salon Collet
         </div>
         <p>
           〒325-0026 栃木県那須塩原市上厚崎419（レンタルサロン営業） ／ 公式LINE：{SALON_INFO.lineId} ／ {SALON_INFO.email}
         </p>
-        <p className="mt-2 text-[11px] text-[#A89F97]">
-          COLLET STYLE PLATFORM（プレゼンテーション用DEMO版）
+        <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
+          <button
+            type="button"
+            onClick={() => setLegalModal('privacy')}
+            className="inline-flex items-center gap-1 hover:text-[#23201E] underline cursor-pointer"
+          >
+            <Shield className="w-3.5 h-3.5" />
+            プライバシーポリシー
+          </button>
+          <button
+            type="button"
+            onClick={() => setLegalModal('tokushoho')}
+            className="inline-flex items-center gap-1 hover:text-[#23201E] underline cursor-pointer"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            特定商取引法に基づく表記・キャンセル規定
+          </button>
+        </div>
+        <p className="text-[11px] text-[#A89F97]">
+          © Styling Salon Collet / COLLET STYLE PLATFORM（プレゼンテーション用DEMO版）
         </p>
       </footer>
+
+      {/* 特商法・プライバシーポリシーモーダル */}
+      {legalModal && (
+        <div className="fixed inset-0 z-[100] bg-black/55 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E8E1DA]">
+              <h3 className="font-serif-jp text-lg font-semibold">
+                {legalModal === 'privacy'
+                  ? 'プライバシーポリシー'
+                  : '特定商取引法に基づく表記・キャンセル規定'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                className="p-1.5 rounded-full hover:bg-[#FAF8F6] cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {legalModal === 'privacy' ? (
+              <p className="text-xs sm:text-sm text-[#4D4640] leading-relaxed">
+                {OFFICIAL_SITE_CONTENT.privacyPolicySummary}
+              </p>
+            ) : (
+              <div className="space-y-2.5 text-xs">
+                {OFFICIAL_SITE_CONTENT.tokushoho.map((row) => (
+                  <div key={row.label} className="grid sm:grid-cols-3 gap-1 pb-2 border-b border-[#EFE9E2]">
+                    <div className="font-semibold text-[#23201E]">{row.label}</div>
+                    <div className="sm:col-span-2 text-[#4D4640] leading-relaxed">{row.value}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="flex justify-end pt-2">
+              <button
+                type="button"
+                onClick={() => setLegalModal(null)}
+                className="px-5 py-2 rounded-full bg-[#23201E] text-white text-xs font-medium cursor-pointer"
+              >
+                閉じる
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

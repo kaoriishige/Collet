@@ -100,6 +100,77 @@ export const MEMBERSHIP_PLANS = [
   },
 ];
 
+export const OFFICIAL_SITE_CONTENT = {
+  heroImage: '/images/official/hero.jpg',
+  aboutImage: '/images/official/about.jpg',
+  ownerImage: '/images/official/owner-megumi.jpg',
+  pairDiscountBlogUrl: 'https://ameblo.jp/megu-collet/entry-12854518286.html',
+  instagramUrl: 'https://www.instagram.com/megu_color',
+  amebloUrl: 'https://ameblo.jp/megu-collet',
+  aboutText: [
+    'パーソナルカラーや顔タイプ診断、骨格診断であなたの魅力を見つけませんか？',
+    '自分の似合う軸が分かる診断で、今まで取り入れたことのなかったお洋服やメイクにチャレンジしたり、自分の魅力を知ることで自信にも繋がりますよね。',
+    '日常の中に少しでも自分の好きや似合うを取り入れて、何気ない毎日をウキウキした気持ちで過ごしてほしい。年齢や性別に関係なくオシャレを楽しんでほしい。今よりもっと輝きたいあなたを応援します！',
+  ],
+  recommendedFor: [
+    '自分に似合う色やお洋服のデザインが知りたい',
+    'スタイルアップしたい！',
+    '元気で若々しく見られたい',
+    '昔似合っていた色が似合わなくなった',
+    '無難な色ばかり選んでしまう',
+    '営業職なので印象アップを図りたい',
+    '婚活中なのでイメージ良くしたい',
+    'お買い物で失敗したくない',
+    '結婚式のドレス選びに役立てたい',
+    '成人式の振袖選びに失敗したくない',
+  ],
+  ownerHobby: '美味しいものを食べること、お酒を飲むこと、運動、読書、旅行etc.',
+  officialFaq: [
+    {
+      q: 'メイクはどうしたらいいですか？',
+      a: 'パーソナルカラーはノーメイクで診断します。メイクをした状態でご来店の場合は、当サロンで「拭き取りリムーバー」をご用意しておりますのでご利用ください。顔タイプ診断はメイクした状態で診断いたしますので、普段通りのメイクをしてご来店ください。',
+    },
+    {
+      q: 'コンタクトはつけたままで診断できますか？',
+      a: 'カラーコンタクトを利用している方は、パーソナルカラーを受ける際に診断時のみ外して頂きます。ケア用品をご持参ください。通常のコンタクトでしたら問題ございません。',
+    },
+    {
+      q: '予約はキャンセルできますか？',
+      a: '予約日の8日前まではキャンセル料無料・日程変更可能です。7日前以降は所定のキャンセル料（7日〜3日前 30% / 前日 50% / 当日 100%）またはレンタルサロン使用料等の実費が発生します。',
+    },
+    {
+      q: '支払いに関しては？',
+      a: '事前の銀行振込（前払い）、またはクレジットカード決済（Square決済）となります。事前入金をもって予約確定となります。',
+    },
+  ],
+  tokushoho: [
+    { label: '販売業者名', value: 'Styling Salon Collet' },
+    { label: '代表', value: '大平 めぐみ' },
+    { label: '所在地', value: '〒325-0026 栃木県那須塩原市上厚崎419（現在レンタルサロンにて営業中）' },
+    { label: '電話番号', value: 'ご請求いただければ、遅滞なく開示いたします。' },
+    { label: 'メールアドレス', value: 'collet.color@gmail.com' },
+    { label: '販売URL', value: 'https://collet.hp.peraichi.com/home' },
+    {
+      label: '商品代金以外の必要料金',
+      value: '振込手数料はお客様ご負担。日程変更・キャンセル時に発生する実費（サロン使用料など）をご負担いただく場合があります。',
+    },
+    {
+      label: 'サービス提供時期',
+      value: '対面サービス：事前入金をもって予約確定、ご予約日当日に提供 ／ オンラインサービス：ご入金確認後、日程調整のうえ提供',
+    },
+    {
+      label: 'お支払い方法',
+      value: '銀行振込（前払い）／ クレジットカード決済（Square決済）※詳細はお申し込み後にご案内',
+    },
+    {
+      label: '変更・キャンセル規定',
+      value: '日程変更は8日前まで無料（7日を切った場合はレンタルサロン使用料等の実費負担）。キャンセル料：7日〜3日前 30% ／ 前日 50% ／ 当日 100%（無断キャンセル不可）。遅刻による延長不可。返金時は所定のキャンセル料・手数料を差し引いて返金。',
+    },
+  ],
+  privacyPolicySummary:
+    'Styling Salon Colletは、氏名・住所・電話番号・メールアドレスおよびご予約・ご相談時にご提供いただいた個人情報を、サービス提供（資料送付・診断・コンサルティング・予約管理）、お問い合わせ回答、アンケート、新サービスのご案内、サービス向上の分析のみに利用します。法令に基づく場合等を除きご本人の同意なく第三者提供は行いません。開示・訂正・削除等のご請求は collet.color@gmail.com（代表：大平めぐみ）までご連絡ください。',
+};
+
 export const OFFICIAL_MENUS: MenuItem[] = [
   {
     id: 'total-diagnosis',
@@ -116,6 +187,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
       '顔タイプ診断®（テイスト・素材・小物・ヘア）',
       'デジタル診断カルテ発行（新システム特典）',
     ],
+    image: '/images/official/total.jpg',
     confirmed: true,
   },
   {
@@ -127,6 +199,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '約3時間',
     description: 'お顔映りの良い色と、お顔の印象に調和するファッションテイスト・メイク・髪型をまとめて知ることができます。',
     details: ['16タイプパーソナルカラー診断®', '顔タイプ診断®', 'デジタル診断カルテ発行'],
+    image: '/images/official/pc16.jpg',
     confirmed: true,
   },
   {
@@ -138,6 +211,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '約3時間',
     description: '似合う色味と、着痩せ・スタイルアップが叶う素材やシルエットを同時に診断します。',
     details: ['16タイプパーソナルカラー診断®', '骨格診断', 'デジタル診断カルテ発行'],
+    image: '/images/official/skeleton.jpg',
     confirmed: true,
   },
   {
@@ -149,6 +223,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '約3時間',
     description: '似合う洋服の形・素材・テイストを総合的に知りたい方におすすめのセットです。',
     details: ['骨格診断', '顔タイプ診断®', 'デジタル診断カルテ発行'],
+    image: '/images/official/total.jpg',
     confirmed: true,
   },
   {
@@ -160,6 +235,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '要確認（目安約2時間）',
     description: '1番目に似合うシーズンと2番目に似合うシーズンを診断。色物のお洋服やコスメ選びがぐっと楽になります。',
     details: ['4シーズン診断', '16タイプパーソナルカラー診断®', '得意な色の特徴解説'],
+    image: '/images/official/pc16.jpg',
     confirmed: true,
   },
   {
@@ -171,6 +247,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '要確認（目安約1.5時間）',
     description: '似合う洋服のテイスト、素材、アクセサリーやバッグ、靴、ヘアスタイルまで明確になります。',
     details: ['顔タイプ分析', '似合うブランド・テイスト提案', '小物・ヘアスタイルアドバイス'],
+    image: '/images/official/total.jpg',
     confirmed: true,
   },
   {
@@ -182,6 +259,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '要確認（目安約1.5時間）',
     description: 'ボディバランスを軸にスタイルアップの法則を導き出し、流行に左右されない洋服の軸を作ります。',
     details: ['骨格タイプ分析', '似合う素材・ネックライン・丈感', '着痩せバランス解説'],
+    image: '/images/official/skeleton.jpg',
     confirmed: true,
   },
   {
@@ -199,6 +277,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
       'ドレス・タキシード・ブーケ色調アドバイス',
       'アフター資料データプレゼント',
     ],
+    image: '/images/official/wedding-pair.jpg',
     confirmed: true,
   },
   {
@@ -210,6 +289,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '約1時間半',
     description: '運命のウェディングドレス・カラードレスを迷わず選ぶための16タイプパーソナルカラー診断。',
     details: ['4シーズン＋16タイプPC＋ベストカラー', 'アフター資料データ渡し'],
+    image: '/images/official/wedding-bride.jpg',
     confirmed: true,
   },
   {
@@ -221,6 +301,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '約2〜最大3時間',
     description: '事前にご希望を伺い下見を行った上で、那須アウトレットまたは宇都宮モールにて似合うお洋服をご提案。',
     details: ['事前ヒアリング・店舗下見', '婚活・仕事・プライベート対応', '那須アウトレット／宇都宮モール'],
+    image: '/images/official/shopping.jpg',
     confirmed: true,
   },
   {
@@ -232,6 +313,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '2時間',
     description: '当日ショップを一緒に回りながら、アドバイザー視点でお似合いのアイテムをご提案します。',
     details: ['当日同行ショッピング', '那須アウトレット／宇都宮モール'],
+    image: '/images/official/shopping.jpg',
     confirmed: true,
   },
   {
@@ -243,6 +325,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '1時間',
     description: 'お客様がよく行くショップへ同行し、お似合いになりそうなアイテムを的確にご提案します。',
     details: ['1時間のお気軽同行', '※交通費別途・要お問い合わせ'],
+    image: '/images/official/shopping.jpg',
     confirmed: true,
   },
   {
@@ -254,6 +337,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '2時間',
     description: 'お手持ちのお洋服を活かして、日常に取り入れやすい似合わせコーディネートを実践的に見つけます。',
     details: ['お手持ちアイテムの組み合わせ提案', '着回しパターン作成'],
+    image: '/images/official/coord.jpg',
     confirmed: true,
   },
   {
@@ -265,6 +349,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '2時間',
     description: 'ご自宅のクローゼットを拝見し、定番アイテムを活かしながら今のあなたに似合うスタイルへアップデートします。',
     details: ['クローゼット診断・仕分け', '手持ち服でのコーデ構築', '※那須塩原市・那須町以外は交通費別途'],
+    image: '/images/official/wardrobe.jpg',
     confirmed: true,
   },
   {
@@ -276,6 +361,7 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '約2時間',
     description: 'ビジネススーツ・婚活・私服の好印象を作る、男性向けの本格16タイプカラー診断です。',
     details: ['4シーズン＋16タイプPC＋ベストカラー', 'コーディネート提案', 'アフター資料データ渡し'],
+    image: '/images/official/mens16.jpg',
     confirmed: true,
   },
   {
@@ -287,6 +373,47 @@ export const OFFICIAL_MENUS: MenuItem[] = [
     duration: '要確認',
     description: 'まずは似合う色の基本を知りたい男性向けの4シーズンカラー診断です。',
     details: ['4シーズン診断＋ベストカラー', 'コーディネート提案', 'アフター資料データ渡し'],
+    image: '/images/official/mens4.jpg',
+    confirmed: true,
+  },
+  {
+    id: 'home-visit',
+    category: 'グループ・出張',
+    name: '出張メニュー（ご自宅訪問診断・ワードローブ組合せ可）',
+    price: 12000,
+    priceLabel: '¥12,000〜（交通費別途）',
+    duration: 'メニューにより変動',
+    description: '小さなお子様がいて外出が難しい方や、お友達を招いてのグループ診断に。顔タイプ・骨格・ワードローブ整理の組合せも対応。',
+    details: [
+      '顔タイプ診断 / 骨格診断 / 顔タイプ＋骨格セット',
+      '顔タイプ＋ワードローブ整理 / 骨格＋ワードローブ整理',
+      '※出張エリアによって別途交通費がかかります',
+    ],
+    image: '/images/official/visit.jpg',
+    confirmed: true,
+  },
+  {
+    id: 'group-pc',
+    category: 'グループ・出張',
+    name: 'グループレッスン（3名〜）パーソナルカラー4シーズン',
+    price: 7700,
+    priceLabel: 'お1人様 ¥7,700',
+    duration: '3時間',
+    description: '3名様向けのお得なレッスン（出張可）。他の人との違いを体感でき、より自分ごととして結果を取り入れられます。',
+    details: ['4シーズン診断（ベストカラー診断無し）', 'コーディネートレッスン付', '代表者の方がご予約ください'],
+    image: '/images/official/group.jpg',
+    confirmed: true,
+  },
+  {
+    id: 'group-face-skel',
+    category: 'グループ・出張',
+    name: 'グループレッスン（3名〜）顔タイプ® / 骨格診断',
+    price: 8800,
+    priceLabel: '顔タイプ ¥9,900 / 骨格 ¥8,800',
+    duration: '各3時間',
+    description: '3名様向けのコラージュ作成付きグループレッスン（出張可）。お友達や母娘で楽しくファッションを学べます。',
+    details: ['顔タイプ診断（顔タイプ別コラージュ作成）：お1人様 ¥9,900', '骨格診断（骨格別コラージュ作成）：お1人様 ¥8,800'],
+    image: '/images/official/group.jpg',
     confirmed: true,
   },
 ];

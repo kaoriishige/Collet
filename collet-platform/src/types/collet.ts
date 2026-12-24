@@ -28,6 +28,7 @@ export interface MenuItem {
   popular?: boolean;
   description: string;
   details: string[];
+  image?: string;
   confirmed: boolean;
 }
 
