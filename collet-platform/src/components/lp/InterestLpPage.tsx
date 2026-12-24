@@ -405,7 +405,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
         </section>
 
         {/* =====================================================
-            5. おすすめ診断メニュー・明確な料金と安心のFAQ
+            5. はじめての方も安心のFAQ＆サロン案内（高額オファーはLINE登録後にのみ案内）
         ===================================================== */}
         <section className="grid lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5 bg-white rounded-3xl border border-black/5 p-6 sm:p-7 shadow-sm flex flex-col justify-between space-y-4">
@@ -414,16 +414,16 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 className="inline-block text-[11px] font-bold px-3 py-1 rounded-full text-white"
                 style={{ backgroundColor: theme.mainColor }}
               >
-                おすすめ対面診断メニュー
+                まずは無料でお試しください
               </span>
               <h3 className="font-serif-jp text-lg sm:text-xl font-semibold text-[#23201E]">
-                {config.recommendedMenuLabel}
+                いきなり予約する必要はありません
               </h3>
-              <div className="font-display text-2xl sm:text-3xl font-semibold text-[#23201E]">
-                {config.recommendedMenuPrice}
-              </div>
+              <p className="text-xs sm:text-sm text-[#5E5650] leading-relaxed">
+                まずは公式LINEで無料保存版ガイドをお読みいただき、「参考になった」「一度相談してみたい」と感じたタイミングでご連絡いただければ大丈夫です。
+              </p>
               <p className="text-xs text-[#5E5650] leading-relaxed">
-                無理な勧誘や追加料金は一切ありません。まずは下の公式LINE限定ガイドを読んでから、納得されたタイミングでご予約いただけます。
+                強引な勧誘や不要な売り込みは一切行っておりません。
               </p>
             </div>
             <div className="pt-3 border-t border-black/5 text-xs text-[#5E5650] space-y-1.5">
@@ -444,20 +444,28 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
               よくあるご質問（はじめての方もご安心ください）
             </h3>
             <div className="space-y-3 text-xs">
-              {OFFICIAL_SITE_CONTENT.officialFaq.map((item) => (
+              <div className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1">
+                <div className="font-semibold text-[#23201E]">
+                  Q. 公式LINEに登録すると費用はかかりますか？
+                </div>
+                <p className="text-[#5E5650] leading-relaxed">
+                  A. いいえ、公式LINEのご登録および限定ガイドのお受け取りは完全無料です。不要であればいつでもブロック可能です。
+                </p>
+              </div>
+              <div className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1">
+                <div className="font-semibold text-[#23201E]">
+                  Q. しつこい営業メッセージが来ませんか？
+                </div>
+                <p className="text-[#5E5650] leading-relaxed">
+                  A. 強引な勧誘は一切行いません。お役に立つ着こなしのヒントや空き枠のご案内のみをお届けします。
+                </p>
+              </div>
+              {OFFICIAL_SITE_CONTENT.officialFaq.slice(0, 2).map((item) => (
                 <div key={item.q} className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1">
                   <div className="font-semibold text-[#23201E]">Q. {item.q}</div>
                   <p className="text-[#5E5650] leading-relaxed">A. {item.a}</p>
                 </div>
               ))}
-              <div className="p-3.5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1">
-                <div className="font-semibold text-[#23201E]">
-                  Q. 公式LINEに登録したらしつこい営業メッセージが来ませんか？
-                </div>
-                <p className="text-[#5E5650] leading-relaxed">
-                  A. 強引な勧誘は一切行いません。限定ガイドをお受け取りいただいた後、不要であればいつでもブロック可能ですのでご安心ください。
-                </p>
-              </div>
             </div>
           </div>
         </section>

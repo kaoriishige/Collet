@@ -71,14 +71,14 @@ export default function SceneFeatureHubPage() {
                 <p className="text-xs text-[#5E5650] leading-relaxed">{lp.subheadline}</p>
 
                 <div
-                  className="p-3.5 rounded-xl text-xs space-y-1.5"
+                  className="p-3.5 rounded-xl text-xs space-y-1"
                   style={{ backgroundColor: lp.theme.mainSoft }}
                 >
                   <div className="font-bold text-[#23201E]">
-                    LINE限定ガイド：『{EXCLUSIVE_GUIDES[lp.slug].title}』
+                    公式LINE無料プレゼント
                   </div>
-                  <div className="text-[#5E5650]">
-                    おすすめ診断：{lp.recommendedMenuLabel}（{lp.recommendedMenuPrice}）
+                  <div className="text-[#4D4640]">
+                    『{EXCLUSIVE_GUIDES[lp.slug].title}』
                   </div>
                 </div>
 

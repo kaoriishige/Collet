@@ -202,7 +202,7 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     metrics: [
       { num: '14年', label: '那須高原ブライダル現場経験' },
       { num: '7年+7年', label: '装花×プランナー両視点' },
-      { num: '¥27,500', label: '新郎新婦ペア診断（公式）' },
+      { num: '無料', label: '試着前の保存版ガイド進呈' },
     ],
     painPoints: [
       '白ドレスの「純白・オフホワイト・アイボリー」の違いが分からない',
@@ -436,9 +436,9 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
       ],
     },
     metrics: [
-      { num: '男女対応', label: 'メンズ専用メニュー完備' },
-      { num: '¥14,000', label: 'メンズ16タイプPC（公式）' },
-      { num: '法人対応', label: '企業向け印象アップ研修' },
+      { num: '男女対応', label: 'メンズ専用診断完備' },
+      { num: '3秒', label: '商談の第一印象を設計' },
+      { num: '無料', label: '配色バイブル進呈中' },
     ],
     painPoints: [
       '営業職・接客業なので、第一印象で信頼感を与えたい',
