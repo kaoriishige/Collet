@@ -17,12 +17,17 @@ import {
   ShieldCheck,
   AlertCircle,
   Lock,
+  Quote,
+  XCircle,
+  Star,
 } from 'lucide-react';
 
 export function InterestLpPage({ config }: { config: InterestLpConfig }) {
   const router = useRouter();
   const { registerCustomer, updateCustomerFunnelStage, changeMembershipPlan, addAiConsultation } =
     useColletStore();
+
+  const { theme } = config;
 
   // 自動ファネルの4段階状態
   const [step, setStep] = useState<'check' | 'register' | 'trial' | 'converted'>('check');
@@ -60,7 +65,6 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
     setRegisteredCustomerId(newCustomer.id);
     setStep('trial');
 
-    // 無料登録完了と同時に、AIスタイリスト1回無料体験を自動実行！
     setTrialLoading(true);
     try {
       const res = await fetch('/api/ai-stylist', {
@@ -95,103 +99,282 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F6]">
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: theme.pageBg }}>
       <DemoTopBar />
 
-      {/* LP専用ミニヘッダー（離脱を防ぐシンプル構成＋他LP切替） */}
-      <header className="bg-white/95 backdrop-blur border-b border-[#E8E1DA] sticky top-[41px] z-40">
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-          <Link href="/" className="font-display text-lg tracking-[0.14em] text-[#23201E]">
-            Styling Salon Collet
+      {/* エディトリアルLP専用ヘッダー */}
+      <header className="bg-white/90 backdrop-blur-md border-b border-black/5 sticky top-[41px] z-40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+          <Link href="/" className="flex items-center gap-2">
+            <span
+              className="w-2.5 h-2.5 rounded-full"
+              style={{ backgroundColor: theme.mainColor }}
+            />
+            <span className="font-display text-lg sm:text-xl tracking-[0.16em] text-[#23201E]">
+              Styling Salon Collet
+            </span>
           </Link>
+
           <div className="flex items-center gap-1.5 overflow-x-auto">
-            {INTEREST_LP_LIST.map((lp) => (
-              <Link
-                key={lp.slug}
-                href={`/lp/${lp.slug}`}
-                className={`text-[11px] px-3 py-1 rounded-full whitespace-nowrap transition-colors ${
-                  lp.slug === config.slug
-                    ? 'bg-[#23201E] text-white font-medium'
-                    : 'bg-[#FAF8F6] text-[#6E655F] hover:bg-[#EFE9E2]'
-                }`}
-              >
-                {lp.shortTitle}
-              </Link>
-            ))}
+            {INTEREST_LP_LIST.map((lp) => {
+              const active = lp.slug === config.slug;
+              return (
+                <Link
+                  key={lp.slug}
+                  href={`/lp/${lp.slug}`}
+                  className="text-[11px] px-3 py-1.5 rounded-full whitespace-nowrap transition-all"
+                  style={
+                    active
+                      ? { backgroundColor: theme.mainColor, color: '#fff', fontWeight: 600 }
+                      : { backgroundColor: '#F4F0EC', color: '#5E5650' }
+                  }
+                >
+                  {lp.shortTitle}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </header>
 
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 py-8 sm:py-12 space-y-10">
-        {/* 1. 興味別ヒーロー */}
-        <section
-          className="rounded-[2rem] border border-[#E8E1DA] p-7 sm:p-12 shadow-sm"
-          style={{ background: `linear-gradient(135deg, ${config.accentFrom} 0%, ${config.accentTo} 100%)` }}
-        >
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-[#DFC6EC] text-[11px] font-medium text-[#7B4B94] mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            {config.badge}
-          </span>
-          <h1 className="font-serif-jp text-2xl sm:text-4xl font-semibold leading-[1.45] text-[#23201E] whitespace-pre-line">
-            {config.headline}
-          </h1>
-          <p className="text-sm sm:text-base text-[#57504A] mt-4 leading-relaxed max-w-2xl">
-            {config.subheadline}
-          </p>
+      {/* =====================================================
+          1. FULL-BLEED 雑誌表紙風 ファーストビュー（FV）
+      ===================================================== */}
+      <section className="relative overflow-hidden" style={{ backgroundColor: theme.darkSurface }}>
+        {/* 背景エディトリアル写真 */}
+        <div className="absolute inset-0">
+          <img
+            src={theme.heroImage}
+            alt={config.shortTitle}
+            className="w-full h-full object-cover object-center opacity-85"
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background: `linear-gradient(100deg, ${theme.darkSurface}F2 0%, ${theme.darkSurface}CC 42%, ${theme.darkSurface}40 78%, ${theme.darkSurface}20 100%)`,
+            }}
+          />
+        </div>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href="#free-funnel"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#23201E] text-white text-xs sm:text-sm font-medium hover:bg-[#3A3430] transition-colors"
+        <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 lg:py-28">
+          <div className="max-w-2xl space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs text-white tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" style={{ color: theme.goldAccent }} />
+              <span>{config.badge}</span>
+            </div>
+
+            <div
+              className="font-display text-xs sm:text-sm tracking-[0.28em] uppercase"
+              style={{ color: theme.goldAccent }}
             >
-              無料で30秒セルフチェック＆AI体験を始める
-              <ArrowRight className="w-4 h-4" />
-            </a>
-            <span className="text-xs text-[#6E655F]">※登録無料・クレカ不要・30秒で完了</span>
+              {theme.enTagline}
+            </div>
+
+            <h1 className="font-serif-jp text-3xl sm:text-5xl font-semibold leading-[1.35] text-white whitespace-pre-line drop-shadow-sm">
+              {config.headline}
+            </h1>
+
+            <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
+              {config.subheadline}
+            </p>
+
+            {/* 強いコントラストのCTAボタン */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#free-funnel"
+                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full text-white text-sm font-semibold shadow-xl transition-transform hover:-translate-y-0.5"
+                style={{
+                  background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
+                  boxShadow: `0 12px 30px ${theme.accentCta}66`,
+                }}
+              >
+                <Sparkles className="w-4 h-4" />
+                無料で30秒セルフチェック＆AI体験
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <span className="text-xs text-white/80">
+                ※登録無料・クレカ不要・その場でAI提案が届く
+              </span>
+            </div>
+
+            {/* 実績・ベネフィット KPI バー */}
+            <div className="grid grid-cols-3 gap-3 sm:gap-5 pt-6 border-t border-white/20 max-w-lg">
+              {config.metrics.map((m) => (
+                <div key={m.label}>
+                  <div
+                    className="font-display text-2xl sm:text-3xl font-semibold"
+                    style={{ color: theme.goldAccent }}
+                  >
+                    {m.num}
+                  </div>
+                  <div className="text-[11px] text-white/80 mt-0.5">{m.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* シグネチャーカラー・パレットリボン */}
+      <div className="bg-white border-b border-black/5 py-4 px-4">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+          <span className="font-display text-xs tracking-[0.22em] text-[#7A716A] uppercase">
+            Signature Color Direction — Styling Salon Collet
+          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            {theme.swatches.map((sw) => (
+              <div key={sw.name} className="flex items-center gap-1.5">
+                <span
+                  className="w-5 h-5 rounded-full border border-black/10 shadow-sm"
+                  style={{ backgroundColor: sw.hex }}
+                />
+                <span className="text-[11px] text-[#57504A]">{sw.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-14">
+        {/* =====================================================
+            2. 共感セクション（エディトリアル番号カード）
+        ===================================================== */}
+        <section className="space-y-6">
+          <div className="text-center space-y-2">
+            <span
+              className="font-display text-xs tracking-[0.26em] uppercase font-semibold"
+              style={{ color: theme.mainColor }}
+            >
+              DO YOU HAVE THESE CONCERNS?
+            </span>
+            <h2 className="font-serif-jp text-2xl sm:text-3xl font-semibold text-[#23201E]">
+              こんなお悩みはありませんか？
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            {config.painPoints.map((p, idx) => (
+              <div
+                key={p}
+                className="bg-white rounded-2xl p-5 sm:p-6 border border-black/5 shadow-sm flex items-start gap-4 hover:shadow-md transition-shadow"
+              >
+                <span
+                  className="font-display text-2xl font-semibold leading-none shrink-0"
+                  style={{ color: theme.mainColor }}
+                >
+                  0{idx + 1}
+                </span>
+                <p className="text-sm text-[#352F2B] leading-relaxed">{p}</p>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* 2. 共感＆Colletが選ばれる理由 */}
-        <section className="grid md:grid-cols-2 gap-5">
-          <div className="bg-white rounded-3xl border border-[#E8E1DA] p-6">
-            <div className="text-[11px] font-semibold text-[#B485C9] tracking-wider mb-2">
-              CHECK LIST
-            </div>
-            <h2 className="font-serif-jp text-lg font-semibold mb-3">こんなお悩みはありませんか？</h2>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#4D4640]">
-              {config.painPoints.map((p) => (
-                <li key={p} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#B485C9] shrink-0 mt-0.5" />
-                  <span>{p}</span>
+        {/* =====================================================
+            3. BEFORE / AFTER 変化ストーリー
+        ===================================================== */}
+        <section className="grid md:grid-cols-2 gap-6">
+          <div className="rounded-3xl bg-[#EFECE9] border border-[#DFD8D0] p-6 sm:p-8 space-y-4">
+            <span className="inline-block text-[11px] font-semibold tracking-wider px-3 py-1 rounded-full bg-white text-[#7A716A]">
+              BEFORE
+            </span>
+            <h3 className="font-serif-jp text-lg font-semibold text-[#4A433E]">
+              {config.beforeAfter.beforeTitle}
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-[#635B55]">
+              {config.beforeAfter.beforePoints.map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5">
+                  <XCircle className="w-4 h-4 text-[#A89F97] shrink-0 mt-0.5" />
+                  <span>{pt}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="bg-[#23201E] text-[#FAF8F6] rounded-3xl p-6 flex flex-col justify-between">
-            <div>
-              <div className="text-[11px] font-semibold text-[#DFC6EC] tracking-wider mb-2">
-                WHY COLLET
+          <div
+            className="rounded-3xl p-6 sm:p-8 space-y-4 text-white shadow-lg relative overflow-hidden"
+            style={{
+              background: `linear-gradient(140deg, ${theme.darkSurface} 0%, ${theme.mainColor} 145%)`,
+            }}
+          >
+            <span
+              className="inline-block text-[11px] font-semibold tracking-wider px-3 py-1 rounded-full text-[#23201E]"
+              style={{ backgroundColor: theme.goldAccent }}
+            >
+              AFTER WITH COLLET
+            </span>
+            <h3 className="font-serif-jp text-lg font-semibold text-white">
+              {config.beforeAfter.afterTitle}
+            </h3>
+            <ul className="space-y-3 text-xs sm:text-sm text-white/90">
+              {config.beforeAfter.afterPoints.map((pt) => (
+                <li key={pt} className="flex items-start gap-2.5">
+                  <CheckCircle2
+                    className="w-4 h-4 shrink-0 mt-0.5"
+                    style={{ color: theme.goldAccent }}
+                  />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* =====================================================
+            4. 専門家の信頼＆イメージ事例（お客様の声）
+        ===================================================== */}
+        <section
+          className="rounded-[2rem] p-7 sm:p-10 border border-black/5 space-y-6"
+          style={{ backgroundColor: theme.mainSoft }}
+        >
+          <div className="grid lg:grid-cols-5 gap-6 items-center">
+            <div className="lg:col-span-3 space-y-3">
+              <div
+                className="font-display text-xs tracking-[0.24em] uppercase font-semibold"
+                style={{ color: theme.mainColor }}
+              >
+                EXPERT CREDIBILITY
               </div>
-              <h2 className="font-serif-jp text-lg font-semibold mb-3">
+              <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold text-[#23201E]">
                 Styling Salon Collet が選ばれる理由
               </h2>
-              <p className="text-xs sm:text-sm text-[#E2D9D1] leading-relaxed">
-                {config.colletStrength}
-              </p>
+              <p className="text-sm text-[#433C38] leading-relaxed">{config.colletStrength}</p>
             </div>
-            <div className="mt-5 pt-4 border-t border-white/15 text-[11px] text-[#DFC6EC]">
-              無料体験 → 無料カルテ会員 → AIスタイリスト → 有料会員 / 対面診断までシームレスにご案内
+            <div className="lg:col-span-2 grid gap-3">
+              {config.voices.map((v, i) => (
+                <div key={i} className="bg-white rounded-2xl p-4 shadow-sm border border-black/5 space-y-1.5">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-semibold" style={{ color: theme.mainColor }}>
+                      {v.tag}
+                    </span>
+                    <span className="flex items-center gap-0.5" style={{ color: theme.goldAccent }}>
+                      <Star className="w-3 h-3 fill-current" />
+                      <Star className="w-3 h-3 fill-current" />
+                      <Star className="w-3 h-3 fill-current" />
+                      <Star className="w-3 h-3 fill-current" />
+                      <Star className="w-3 h-3 fill-current" />
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#3E3834] leading-relaxed flex items-start gap-1.5">
+                    <Quote className="w-3.5 h-3.5 shrink-0 opacity-40 mt-0.5" />
+                    <span>{v.comment}</span>
+                  </p>
+                  <div className="text-[10px] text-[#8C827A] text-right">{v.profile}</div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 3. 自動ファネル本体（STEP 1〜4） */}
+        {/* =====================================================
+            5. 無料体験 → 無料会員登録 → AI体験 → 有料転換 自動ファネル
+        ===================================================== */}
         <section
           id="free-funnel"
-          className="bg-white rounded-[2rem] border-2 border-[#DFC6EC] p-6 sm:p-9 shadow-md space-y-6"
+          className="bg-white rounded-[2rem] p-6 sm:p-10 shadow-xl space-y-6 border-2"
+          style={{ borderColor: theme.mainColor }}
         >
-          {/* ファネル進捗バー */}
+          {/* ファネル進捗ステップバー */}
           <div className="grid grid-cols-4 gap-2 text-[11px] text-center">
             {[
               { id: 'check', label: '1. 無料チェック' },
@@ -205,11 +388,12 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
               return (
                 <div
                   key={s.id}
-                  className={`py-2 px-1 rounded-xl font-medium transition-colors ${
+                  className="py-2.5 px-1 rounded-xl font-semibold transition-all"
+                  style={
                     active
-                      ? 'bg-[#23201E] text-white'
-                      : 'bg-[#FAF8F6] text-[#968D86] border border-[#EFE9E2]'
-                  }`}
+                      ? { backgroundColor: theme.mainColor, color: '#fff' }
+                      : { backgroundColor: theme.mainSoft, color: '#8C827A' }
+                  }
                 >
                   {s.label}
                 </div>
@@ -220,20 +404,36 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
           {/* STEP 1: 30秒セルフチェック */}
           {step === 'check' && (
             <div className="space-y-6">
-              <div>
-                <span className="text-[11px] font-semibold text-[#B485C9]">STEP 1 / 無料体験</span>
-                <h2 className="font-serif-jp text-xl sm:text-2xl font-semibold mt-1">
+              <div className="text-center max-w-2xl mx-auto">
+                <span
+                  className="text-xs font-semibold tracking-wider"
+                  style={{ color: theme.mainColor }}
+                >
+                  STEP 1 / FREE EXPERIENCE
+                </span>
+                <h2 className="font-serif-jp text-2xl font-semibold mt-1 text-[#23201E]">
                   {config.freeOfferTitle}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#6E655F] mt-1">{config.freeOfferDesc}</p>
+                <p className="text-xs sm:text-sm text-[#6E655F] mt-2">{config.freeOfferDesc}</p>
               </div>
 
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {config.questions.map((q, qIdx) => (
-                  <div key={q.id} className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2]">
-                    <div className="text-xs font-semibold text-[#B485C9] mb-1">Q{qIdx + 1}</div>
-                    <div className="font-medium text-sm text-[#23201E] mb-3">{q.question}</div>
-                    <div className="space-y-2">
+                  <div
+                    key={q.id}
+                    className="p-5 rounded-2xl border border-black/5"
+                    style={{ backgroundColor: theme.pageBg }}
+                  >
+                    <div
+                      className="text-xs font-bold mb-1"
+                      style={{ color: theme.mainColor }}
+                    >
+                      QUESTION 0{qIdx + 1}
+                    </div>
+                    <div className="font-medium text-sm sm:text-base text-[#23201E] mb-3">
+                      {q.question}
+                    </div>
+                    <div className="grid gap-2">
                       {q.options.map((opt) => {
                         const selected = answers[q.id]?.label === opt.label;
                         return (
@@ -241,13 +441,24 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                             key={opt.label}
                             type="button"
                             onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt }))}
-                            className={`w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer ${
+                            className="w-full text-left px-4 py-3.5 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer flex items-center justify-between gap-2"
+                            style={
                               selected
-                                ? 'bg-[#23201E] text-white border-[#23201E] font-medium'
-                                : 'bg-white border-[#E8E1DA] text-[#3E3834] hover:border-[#B485C9]'
-                            }`}
+                                ? {
+                                    backgroundColor: theme.darkSurface,
+                                    color: '#fff',
+                                    borderColor: theme.darkSurface,
+                                    fontWeight: 600,
+                                  }
+                                : {
+                                    backgroundColor: '#fff',
+                                    color: '#352F2B',
+                                    borderColor: '#E5DDD5',
+                                  }
+                            }
                           >
-                            {opt.label}
+                            <span>{opt.label}</span>
+                            {selected && <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: theme.goldAccent }} />}
                           </button>
                         );
                       })}
@@ -267,39 +478,45 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 type="button"
                 disabled={!allAnswered}
                 onClick={() => setStep('register')}
-                className="w-full py-4 rounded-full bg-[#B485C9] text-white text-sm font-semibold hover:bg-[#9D6DB3] disabled:opacity-40 transition-colors cursor-pointer"
+                className="w-full py-4 rounded-full text-white text-sm font-semibold shadow-lg disabled:opacity-40 transition-all cursor-pointer"
+                style={{
+                  background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
+                }}
               >
                 診断結果を見て、AIスタイリストを無料体験する →
               </button>
             </div>
           )}
 
-          {/* STEP 2: 無料カルテ会員登録（リード獲得） */}
+          {/* STEP 2: 無料カルテ会員登録 */}
           {step === 'register' && (
             <form onSubmit={handleRegisterAndStartTrial} className="space-y-5">
-              <div className="p-5 rounded-2xl bg-[#FAF3FD] border border-[#DFC6EC] space-y-2">
-                <div className="text-xs font-semibold text-[#7B4B94]">
+              <div
+                className="p-5 rounded-2xl border space-y-2.5"
+                style={{ backgroundColor: theme.mainSoft, borderColor: `${theme.mainColor}44` }}
+              >
+                <div className="text-xs font-bold" style={{ color: theme.mainColor }}>
                   セルフチェック分析完了（改善ポテンシャル：{totalScore >= 7 ? '非常に高い ★' : '高い'}）
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedTags.map((t) => (
                     <span
                       key={t}
-                      className="text-[11px] px-2.5 py-1 rounded-full bg-white text-[#23201E] border border-[#DFC6EC]"
+                      className="text-[11px] px-3 py-1 rounded-full bg-white text-[#23201E] font-medium shadow-xs"
                     >
                       #{t}
                     </span>
                   ))}
                 </div>
-                <p className="text-xs text-[#4D4640] leading-relaxed pt-1">
+                <p className="text-xs text-[#433C38] leading-relaxed pt-1">
                   お名前とメールアドレスを登録（無料カルテ会員）すると、<strong>あなた専用のAIスタイリスト無料お試し提案</strong>が今すぐ表示されます。
                 </p>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-3 text-sm">
+              <div className="grid sm:grid-cols-2 gap-3.5 text-sm">
                 <div>
                   <label className="block text-xs font-medium text-[#6E655F] mb-1">
-                    お名前 <span className="text-[#B485C9]">*</span>
+                    お名前 <span style={{ color: theme.accentCta }}>*</span>
                   </label>
                   <input
                     type="text"
@@ -307,12 +524,12 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                     placeholder="例：山田 花子"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E1DA] bg-[#FAF8F6]"
+                    className="w-full px-4 py-3 rounded-xl border border-[#E5DDD5] bg-[#FAF8F6]"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-medium text-[#6E655F] mb-1">
-                    メールアドレス <span className="text-[#B485C9]">*</span>
+                    メールアドレス <span style={{ color: theme.accentCta }}>*</span>
                   </label>
                   <input
                     type="email"
@@ -320,7 +537,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                     placeholder="example@email.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E1DA] bg-[#FAF8F6]"
+                    className="w-full px-4 py-3 rounded-xl border border-[#E5DDD5] bg-[#FAF8F6]"
                   />
                 </div>
                 <div>
@@ -332,7 +549,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                     placeholder="090-1234-5678"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E1DA] bg-[#FAF8F6]"
+                    className="w-full px-4 py-3 rounded-xl border border-[#E5DDD5] bg-[#FAF8F6]"
                   />
                 </div>
                 <div>
@@ -344,14 +561,17 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                     placeholder="例：MARRIAGE-NASU-01"
                     value={referralCode}
                     onChange={(e) => setReferralCode(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E1DA] bg-[#FAF8F6]"
+                    className="w-full px-4 py-3 rounded-xl border border-[#E5DDD5] bg-[#FAF8F6]"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-4 rounded-full bg-[#23201E] text-white text-sm font-semibold hover:bg-[#3A3430] transition-colors cursor-pointer"
+                className="w-full py-4 rounded-full text-white text-sm font-semibold shadow-lg transition-all cursor-pointer"
+                style={{
+                  background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
+                }}
               >
                 無料カルテ会員に登録してAI提案を受け取る（¥0）
               </button>
@@ -362,7 +582,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
             </form>
           )}
 
-          {/* STEP 3: AIスタイリスト無料体験 → 有料プラン＆対面診断へ自動オファー */}
+          {/* STEP 3: AIスタイリスト無料体験 → 有料オファー */}
           {step === 'trial' && (
             <div className="space-y-6">
               <div className="p-4 rounded-2xl bg-[#F2FAF4] border border-[#C3E5CC] text-xs text-[#235733] flex items-center gap-2">
@@ -372,13 +592,19 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 </span>
               </div>
 
-              <div className="rounded-2xl bg-[#FAF8F6] border border-[#E8E1DA] p-5 space-y-3">
+              <div
+                className="rounded-2xl p-5 sm:p-6 space-y-3 border"
+                style={{ backgroundColor: theme.pageBg, borderColor: `${theme.mainColor}33` }}
+              >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#B485C9] flex items-center gap-1.5">
+                  <span
+                    className="text-xs font-bold flex items-center gap-1.5"
+                    style={{ color: theme.mainColor }}
+                  >
                     <Sparkles className="w-4 h-4" />
                     AIスタイリスト 無料お試し提案（1回分）
                   </span>
-                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white border border-[#E8E1DA] text-[#6E655F]">
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-[#6E655F]">
                     無料体験結果
                   </span>
                 </div>
@@ -391,16 +617,20 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                   <div className="space-y-3 text-xs sm:text-sm text-[#3E3834]">
                     <p className="font-medium text-[#23201E] leading-relaxed">{trialReply.summary}</p>
                     <div className="grid sm:grid-cols-2 gap-3 text-xs">
-                      <div className="p-3 rounded-xl bg-white border border-[#EFE9E2]">
-                        <strong className="text-[#B485C9] block mb-1">色のポイント</strong>
+                      <div className="p-3.5 rounded-xl bg-white border border-black/5">
+                        <strong className="block mb-1" style={{ color: theme.mainColor }}>
+                          色のポイント
+                        </strong>
                         {trialReply.colorMatch}
                       </div>
-                      <div className="p-3 rounded-xl bg-white border border-[#EFE9E2]">
-                        <strong className="text-[#BFA074] block mb-1">シルエットのポイント</strong>
+                      <div className="p-3.5 rounded-xl bg-white border border-black/5">
+                        <strong className="block mb-1" style={{ color: theme.goldAccent }}>
+                          シルエットのポイント
+                        </strong>
                         {trialReply.silhouetteAdvice}
                       </div>
                     </div>
-                    <div className="p-3 rounded-xl bg-white border border-[#EFE9E2] text-xs">
+                    <div className="p-3.5 rounded-xl bg-white border border-black/5 text-xs">
                       <strong className="block mb-1">おすすめコーディネート例</strong>
                       {trialReply.coordExamples.map((ex, i) => (
                         <div key={i}>・{ex}</div>
@@ -410,55 +640,76 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 )}
               </div>
 
-              {/* 有料化への自動オファー2択 */}
-              <div className="pt-2 space-y-3">
+              {/* 有料オファー2択 */}
+              <div className="pt-2 space-y-4">
                 <div className="text-center">
-                  <span className="text-[11px] font-semibold text-[#B485C9]">NEXT STEP / 有料プランご案内</span>
-                  <h3 className="font-serif-jp text-lg sm:text-xl font-semibold mt-0.5">
-                    次のステップをお選びください
+                  <span
+                    className="text-xs font-bold tracking-wider"
+                    style={{ color: theme.mainColor }}
+                  >
+                    NEXT STEP / SPECIAL OFFER
+                  </span>
+                  <h3 className="font-serif-jp text-xl font-semibold mt-0.5">
+                    あなたに最適な次のステップをお選びください
                   </h3>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-4">
-                  {/* 有料ルートA：月額AIスタイル会員 */}
-                  <div className="rounded-2xl border-2 border-[#B485C9] bg-gradient-to-b from-[#FCF7FF] to-white p-5 flex flex-col justify-between space-y-4">
+                  <div
+                    className="rounded-2xl border-2 p-6 flex flex-col justify-between space-y-4 shadow-md"
+                    style={{ borderColor: theme.mainColor, backgroundColor: theme.mainSoft }}
+                  >
                     <div>
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#B485C9] text-white font-semibold">
+                      <span
+                        className="text-[10px] px-2.5 py-1 rounded-full text-white font-semibold"
+                        style={{ backgroundColor: theme.accentCta }}
+                      >
                         まず気軽に続ける（全国オンライン対応）
                       </span>
-                      <h4 className="font-serif-jp text-lg font-semibold mt-2">
+                      <h4 className="font-serif-jp text-xl font-semibold mt-3 text-[#23201E]">
                         AIスタイル会員
                       </h4>
-                      <div className="font-display text-2xl font-semibold mt-1">
+                      <div className="font-display text-3xl font-semibold mt-1 text-[#23201E]">
                         ¥1,980 <span className="text-xs font-sans text-[#6E655F]">/ 月（仮料金・デモ）</span>
                       </div>
-                      <p className="text-xs text-[#6E655F] mt-2 leading-relaxed">
+                      <p className="text-xs text-[#4D4640] mt-2 leading-relaxed">
                         洋服の写真をアップロードして「これ似合う？」を毎日相談可能。いつでも解約OK。
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleUpgradeToPaid('ai_style')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-[#B485C9] text-white text-xs font-semibold hover:bg-[#9D6DB3] cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-3.5 rounded-full text-white text-xs font-semibold shadow-md cursor-pointer"
+                      style={{
+                        background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
+                      }}
                     >
                       <Crown className="w-4 h-4" />
                       AIスタイル会員に申し込む（デモ）
                     </button>
                   </div>
 
-                  {/* 有料ルートB：プロによる対面診断 */}
-                  <div className="rounded-2xl border border-[#E8E1DA] bg-[#FAF8F6] p-5 flex flex-col justify-between space-y-4">
+                  <div
+                    className="rounded-2xl p-6 flex flex-col justify-between space-y-4 text-white shadow-md"
+                    style={{ backgroundColor: theme.darkSurface }}
+                  >
                     <div>
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#23201E] text-white font-semibold">
+                      <span
+                        className="text-[10px] px-2.5 py-1 rounded-full text-[#23201E] font-semibold"
+                        style={{ backgroundColor: theme.goldAccent }}
+                      >
                         大平めぐみ氏が直接正確に診断
                       </span>
-                      <h4 className="font-serif-jp text-lg font-semibold mt-2">
+                      <h4 className="font-serif-jp text-lg font-semibold mt-3 text-white">
                         {config.recommendedMenuLabel}
                       </h4>
-                      <div className="font-display text-xl font-semibold mt-1">
+                      <div
+                        className="font-display text-2xl font-semibold mt-1"
+                        style={{ color: theme.goldAccent }}
+                      >
                         {config.recommendedMenuPrice}
                       </div>
-                      <p className="text-xs text-[#6E655F] mt-2 leading-relaxed">
+                      <p className="text-xs text-white/80 mt-2 leading-relaxed">
                         プロによる正確な診断＋専用デジタルカルテ発行で、AIスタイリストの精度も最高レベルに。
                       </p>
                     </div>
@@ -470,7 +721,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                         }
                         router.push('/');
                       }}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-3 rounded-full bg-[#23201E] text-white text-xs font-semibold hover:bg-[#3A3430] cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 py-3.5 rounded-full bg-white text-[#23201E] text-xs font-semibold hover:bg-white/90 cursor-pointer"
                     >
                       <Calendar className="w-4 h-4" />
                       対面診断の予約画面へ進む
@@ -484,8 +735,8 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
           {/* STEP 4: 有料転換完了 */}
           {step === 'converted' && (
             <div className="text-center py-6 space-y-4">
-              <div className="w-14 h-14 rounded-full bg-[#EAF6EE] text-[#2A683E] flex items-center justify-center mx-auto">
-                <ShieldCheck className="w-8 h-8" />
+              <div className="w-16 h-16 rounded-full bg-[#EAF6EE] text-[#2A683E] flex items-center justify-center mx-auto">
+                <ShieldCheck className="w-9 h-9" />
               </div>
               <h3 className="font-serif-jp text-2xl font-semibold">
                 {convertedType === 'ai_style' ? 'AIスタイル会員' : '専門家サポート会員'}へのご登録が完了しました（デモ）
@@ -496,13 +747,15 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <Link
                   href="/"
-                  className="px-6 py-3 rounded-full bg-[#23201E] text-white text-xs font-medium hover:bg-[#3A3430]"
+                  className="px-6 py-3 rounded-full text-white text-xs font-semibold"
+                  style={{ backgroundColor: theme.darkSurface }}
                 >
                   マイページ・AIスタイリストを使う
                 </Link>
                 <Link
                   href="/admin"
-                  className="px-6 py-3 rounded-full bg-[#B485C9] text-white text-xs font-medium hover:bg-[#9D6DB3]"
+                  className="px-6 py-3 rounded-full text-white text-xs font-semibold"
+                  style={{ backgroundColor: theme.mainColor }}
                 >
                   店舗管理画面で反映を確認する
                 </Link>
@@ -511,28 +764,39 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
           )}
         </section>
 
-        {/* 4. 大平氏向け解説：裏側で回る自動ステップ配信（LINE / メール） */}
-        <section className="bg-white rounded-3xl border border-[#E8E1DA] p-6 sm:p-8 shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        {/* =====================================================
+            6. 自動ステップ配信（LINE / メール）設計パネル
+        ===================================================== */}
+        <section className="bg-white rounded-3xl border border-black/5 p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
             <div>
-              <div className="text-[11px] font-semibold text-[#BFA074] flex items-center gap-1">
+              <div
+                className="text-xs font-semibold flex items-center gap-1.5"
+                style={{ color: theme.mainColor }}
+              >
                 <Mail className="w-3.5 h-3.5" />
-                AUTO FOLLOW-UP SCENARIO（システム自動化イメージ）
+                AUTO FOLLOW-UP SCENARIO（システム自動化）
               </div>
               <h3 className="font-serif-jp text-lg font-semibold mt-0.5">
                 無料登録後、即決しなかったお客様も自動で有料へ導くステップ配信
               </h3>
             </div>
-            <span className="text-[10px] px-2.5 py-1 rounded-full bg-[#FAF8F6] border border-[#E8E1DA] text-[#6E655F]">
+            <span className="text-[10px] px-3 py-1 rounded-full bg-[#FAF8F6] border border-[#E8E1DA] text-[#6E655F]">
               LINE Messaging API 連携設計
             </span>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            {config.stepEmails.map((st) => (
-              <div key={st.day} className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] space-y-1.5">
-                <div className="font-semibold text-[#B485C9]">{st.day}</div>
-                <div className="font-medium text-[#23201E] leading-snug">{st.title}</div>
-                <div className="text-[11px] text-[#8C827A]">目的：{st.goal}</div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+            {config.stepEmails.map((st, idx) => (
+              <div
+                key={st.day}
+                className="p-4 rounded-2xl border border-black/5 space-y-1.5"
+                style={{ backgroundColor: idx % 2 === 0 ? theme.mainSoft : '#FAF8F6' }}
+              >
+                <div className="font-bold" style={{ color: theme.mainColor }}>
+                  {st.day}
+                </div>
+                <div className="font-semibold text-[#23201E] leading-snug">{st.title}</div>
+                <div className="text-[11px] text-[#6E655F]">目的：{st.goal}</div>
               </div>
             ))}
           </div>

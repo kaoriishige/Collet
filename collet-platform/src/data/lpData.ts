@@ -6,6 +6,19 @@ export interface LpQuestion {
   options: { label: string; tag: string; score: number }[];
 }
 
+export interface LpTheme {
+  heroImage: string;
+  pageBg: string;
+  mainColor: string;      // 25% メイン世界観カラー
+  mainSoft: string;       // セクション背景のニュアンスカラー
+  accentCta: string;      // 5% 強いCTAアクセントカラー
+  accentCtaHover: string;
+  darkSurface: string;    // 高級感を引き締めるディープカラー
+  goldAccent: string;     // 上品なゴールド系
+  swatches: { name: string; hex: string }[];
+  enTagline: string;
+}
+
 export interface InterestLpConfig {
   slug: LpSlug;
   badge: string;
@@ -14,8 +27,17 @@ export interface InterestLpConfig {
   subheadline: string;
   accentFrom: string;
   accentTo: string;
+  theme: LpTheme;
+  metrics: { num: string; label: string }[];
   painPoints: string[];
+  beforeAfter: {
+    beforeTitle: string;
+    beforePoints: string[];
+    afterTitle: string;
+    afterPoints: string[];
+  };
   colletStrength: string;
+  voices: { profile: string; comment: string; tag: string }[];
   freeOfferTitle: string;
   freeOfferDesc: string;
   questions: LpQuestion[];
@@ -34,17 +56,68 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     shortTitle: '婚活ファッションLP',
     headline: '第一印象3秒で選ばれる、\n「あなたらしい婚活スタイル」へ。',
     subheadline:
-      'プロフィール写真やお見合いで無難な服を選んでいませんか？婚活アドバイザー資格を持つイメージコンサルタントが、清潔感と好印象を最大化する装いを導きます。',
-    accentFrom: '#FCF3F8',
-    accentTo: '#F5ECFA',
+      'プロフィール写真やお見合いで無難な服を選んでいませんか？婚活アドバイザー資格を持つイメージコンサルタントが、清潔感と愛され印象を最大化する装いを導きます。',
+    accentFrom: '#FCEAF0',
+    accentTo: '#F3E3F5',
+    theme: {
+      heroImage: '/images/lp/konkatsu-hero.jpg',
+      pageBg: '#FDF9FA',
+      mainColor: '#B85D78',
+      mainSoft: '#F9ECF0',
+      accentCta: '#C44D71',
+      accentCtaHover: '#A93D5E',
+      darkSurface: '#311D27',
+      goldAccent: '#C69F6B',
+      enTagline: 'BRIDAL & KONKATSU IMPRESSION STYLING',
+      swatches: [
+        { name: 'ダスティローズ', hex: '#C87D93' },
+        { name: 'ピーチブロッサム', hex: '#F2C0B8' },
+        { name: 'シャンパン', hex: '#DEC197' },
+        { name: 'プラムベリー', hex: '#6E3650' },
+        { name: 'パールホワイト', hex: '#FAF6F4' },
+      ],
+    },
+    metrics: [
+      { num: '3秒', label: '第一印象が決まる時間' },
+      { num: '16タイプ', label: '精密パーソナルカラー' },
+      { num: '30秒', label: '無料セルフチェック' },
+    ],
     painPoints: [
       '婚活プロフィール写真に何を着ていけばいいか分からない',
       'お見合いで「無難だけど印象に残らない」と感じている',
       '自分の年齢や雰囲気に合う上品なデート服が選べない',
       '結婚相談所の担当者から服装のアドバイスを求められた',
     ],
+    beforeAfter: {
+      beforeTitle: 'BEFORE｜自己流の婚活ファッション',
+      beforePoints: [
+        '無難な黒・ベージュばかりで写真写りが暗い',
+        'ネットの「婚活ワンピ」を着ても顔立ちと浮く',
+        'デートのたびに服選びで悩み、自信が持てない',
+      ],
+      afterTitle: 'AFTER｜Collet診断＋AIスタイリスト',
+      afterPoints: [
+        'お肌の透明感を引き立てる色でお見合い写真が輝く',
+        '顔タイプ×骨格に合う「無理のない上品さ」が完成',
+        'デート前にAIへ写真相談でき、毎回の服選びが楽しみに',
+      ],
+    },
     colletStrength:
       '大平めぐみ氏は「婚活アドバイザー」「印象力アップアドバイザー」資格に加え、16タイプパーソナルカラー・顔タイプ®・骨格診断の専門資格を保有。婚活の現場目線で「選ばれる印象」を設計します。',
+    voices: [
+      {
+        profile: '30代前半・女性（イメージ事例・デモ）',
+        tag: 'プロフィール撮影',
+        comment:
+          '無難なネイビーから、診断で似合うと分かったピーチアイボリーに変えただけで写真の明るさが別人のように変わりました。',
+      },
+      {
+        profile: '20代後半・女性（イメージ事例・デモ）',
+        tag: 'お見合い・デート',
+        comment:
+          '買い物前にAIスタイリストへ試着写真を送れるので、もうデート服で失敗することがなくなりました。',
+      },
+    ],
     freeOfferTitle: '30秒・婚活第一印象セルフチェック（無料）',
     freeOfferDesc:
       '3つの質問に答えるだけで、今の婚活ファッションの伸びしろと改善ポイントが分かります。結果保存＋AIスタイリスト1回無料体験付き。',
@@ -93,19 +166,70 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     slug: 'wedding',
     badge: 'ウェディング・ドレス＆タキシード選び',
     shortTitle: 'ウェディングLP',
-    headline: '元ウェディングプランナー7年×花7年が導く、\n運命のドレス＆タキシード選び。',
+    headline: '元プランナー7年×花7年が導く、\n運命のドレス＆タキシード選び。',
     subheadline:
-      '試着を繰り返しても決めきれないドレス迷子・タキシード迷子を卒業。ブライダル現場14年のプロが、会場の雰囲気・ブーケ・お二人の肌映りまで踏まえてご提案します。',
-    accentFrom: '#FBF7F0',
-    accentTo: '#F6EFFA',
+      '試着を繰り返しても決めきれないドレス迷子・タキシード迷子を卒業。那須高原のブライダル現場14年のプロが、会場の空気感・ブーケ・お二人の肌映りまで踏まえてご提案します。',
+    accentFrom: '#F9F3EC',
+    accentTo: '#F1E6F7',
+    theme: {
+      heroImage: '/images/lp/wedding-hero.jpg',
+      pageBg: '#FCF9F6',
+      mainColor: '#8B5FA0',
+      mainSoft: '#F4EBF8',
+      accentCta: '#9A64B2',
+      accentCtaHover: '#7E4D94',
+      darkSurface: '#271E2B',
+      goldAccent: '#C9A36A',
+      enTagline: 'RESORT WEDDING & DRESS COLOR CONSULTING',
+      swatches: [
+        { name: 'ロイヤルモーヴ', hex: '#9D71B3' },
+        { name: 'シャンパンゴールド', hex: '#D6B27C' },
+        { name: 'ブルームライラック', hex: '#D8B9E8' },
+        { name: 'ピュアシルク', hex: '#FAF7F2' },
+        { name: 'ディーププラム', hex: '#3D2944' },
+      ],
+    },
+    metrics: [
+      { num: '14年', label: '那須高原ブライダル現場経験' },
+      { num: '7年+7年', label: '装花×プランナー両視点' },
+      { num: '¥27,500', label: '新郎新婦ペア診断（公式）' },
+    ],
     painPoints: [
       '白ドレスの「純白・オフホワイト・アイボリー」の違いが分からない',
       'カラードレスの色選びで何着試着してもピンとこない',
       '新郎のタキシードと新婦のドレスのバランスを揃えたい',
       'ブーケや会場装花も含めてトータルで美しく見える軸を知りたい',
     ],
+    beforeAfter: {
+      beforeTitle: 'BEFORE｜試着迷子のプレ花嫁・新郎新婦',
+      beforePoints: [
+        '何十着試着しても「本当に似合う白・色」が分からない',
+        '新郎のタキシードが後回しになり二人の統一感が出ない',
+        'SNSで素敵なドレスを選んだのに写真で顔がくすむ',
+      ],
+      afterTitle: 'AFTER｜ブライダル14年のプロ診断',
+      afterPoints: [
+        '肌が最も輝く白・カラードレスとブーケ色調が明確に',
+        '新郎新婦ペアで並んだときの美しさがプロ目線で整う',
+        'ドレス試着の写真もAIスタイリストへすぐ相談できる',
+      ],
+    },
     colletStrength:
       '那須高原の結婚式場にてフラワーコーディネーター7年、ウェディングプランナー7年（計14年）の現場経験を持つ大平めぐみ氏だからこそできる、実践的なブライダル診断です。',
+    voices: [
+      {
+        profile: '30代・新郎新婦様（イメージ事例・デモ）',
+        tag: '新郎新婦ペア診断',
+        comment:
+          'ドレスの色だけでなくブーケやタキシードの組み合わせまで教えていただき、衣装合わせが一気に楽しくなりました！',
+      },
+      {
+        profile: '20代・花嫁様（イメージ事例・デモ）',
+        tag: 'カラードレス選び',
+        comment:
+          '自分では選ばなかったラベンダー系のドレスが1番顔映りが良いと分かり、ゲストからも大好評でした。',
+      },
+    ],
     freeOfferTitle: '30秒・ドレス＆タキシード迷子チェック（無料）',
     freeOfferDesc:
       '挙式準備の現在地から、試着前に押さえるべきポイントと優先すべき診断を無料レポート。AIスタイリストお試し相談付き。',
@@ -154,19 +278,70 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     slug: 'style',
     badge: '垢抜け・お洋服迷子卒業・30代〜50代',
     shortTitle: '垢抜け・トータル診断LP',
-    headline: '「昔似合っていた服が似合わない」を卒業。\n毎日の服選びが楽しくなる、一生モノの軸。',
+    headline: '「昔似合っていた服が似合わない」を卒業。\n毎日がときめく、一生モノの似合う軸。',
     subheadline:
-      'クローゼットに服はあるのに着る服がない…。16タイプパーソナルカラー・顔タイプ®・骨格診断とAIスタイリストで、もう買い物で失敗しない毎日へ。',
-    accentFrom: '#FAF5FD',
-    accentTo: '#F3EDE7',
+      'クローゼットに服はあるのに着る服がない…。16タイプパーソナルカラー・顔タイプ®・骨格診断とAIスタイリストで、もう買い物で失敗しない洗練ワードローブへ。',
+    accentFrom: '#F6EBF9',
+    accentTo: '#F2E7DC',
+    theme: {
+      heroImage: '/images/lp/style-hero.jpg',
+      pageBg: '#FBF8F5',
+      mainColor: '#9E68B8',
+      mainSoft: '#F4EAF8',
+      accentCta: '#8C4FA8',
+      accentCtaHover: '#733D8C',
+      darkSurface: '#1F1B20',
+      goldAccent: '#BFA074',
+      enTagline: '16-TYPE PERSONAL COLOR × FACE × SKELETON',
+      swatches: [
+        { name: 'コレットライラック', hex: '#B485C9' },
+        { name: 'フレンチトープ', hex: '#9E8E82' },
+        { name: 'スカイミスト', hex: '#9EC5E8' },
+        { name: 'ローズベージュ', hex: '#DFB6B2' },
+        { name: 'エスプレッソ', hex: '#2B2523' },
+      ],
+    },
+    metrics: [
+      { num: 'No.1', label: '人気トータル診断' },
+      { num: '24時間', label: 'AIスタイリスト相談' },
+      { num: '0円', label: 'まずは無料体験から' },
+    ],
     painPoints: [
       '昔似合っていた服やメイクが急に似合わなくなった',
       '結局いつも黒・グレー・ベージュの無難な服ばかり買ってしまう',
       'ネット通販や店頭で買っても、家で着ると違和感がある',
       '年齢に関係なく、自然体で若々しくオシャレを楽しみたい',
     ],
+    beforeAfter: {
+      beforeTitle: 'BEFORE｜お洋服迷子のクローゼット',
+      beforePoints: [
+        'セールや通販で買ったのに着ない服が毎年増えていく',
+        '無難な色ばかりになり、鏡を見るのが楽しくない',
+        '他サロンで診断を受けても日常の買い方で迷う',
+      ],
+      afterTitle: 'AFTER｜デジタルカルテ×AIスタイリスト',
+      afterPoints: [
+        'スマホのデジタルカルテで似合う色・形がいつでも分かる',
+        'お店や通販で迷ったら写真を送るだけでAIが相性判定',
+        '少ない服で褒められる洗練コーディネートが完成',
+      ],
+    },
     colletStrength:
       '診断だけで終わらせず、スマホで見返せる「デジタル診断カルテ」と、買い物前に写真で相談できる「AIスタイリスト」で、診断後の毎朝まで寄り添います。',
+    voices: [
+      {
+        profile: '30代後半・女性（イメージ事例・デモ）',
+        tag: 'トータル診断＋AI会員',
+        comment:
+          '似合う軸が分かったことでムダ買いが激減。毎朝クローゼットの前で迷う時間が半分以下になりました！',
+      },
+      {
+        profile: '40代・女性（イメージ事例・デモ）',
+        tag: 'ショッピング同行',
+        comment:
+          '年齢を重ねて似合う色が分からなくなっていましたが、顔映りの良い色を着ると周りの反応まで変わりました。',
+      },
+    ],
     freeOfferTitle: '30秒・お洋服迷子度セルフチェック（無料）',
     freeOfferDesc:
       'あなたの買い物の失敗パターンを分析し、何から整えるべきかを無料診断。登録後すぐにAIスタイリストのお試し相談ができます。',
@@ -217,17 +392,68 @@ export const INTEREST_LPS: Record<LpSlug, InterestLpConfig> = {
     shortTitle: 'ビジネス・メンズLP',
     headline: '信頼感と清潔感を一瞬で伝える、\n戦略的ビジネス・スタイリング。',
     subheadline:
-      '営業職・接客業・経営者の方へ。スーツ・シャツ・ネクタイ・オフィスカジュアルの色とシルエットを理論で整え、商談や人前での印象力を高めます。',
-    accentFrom: '#F3F4F6',
-    accentTo: '#F3EDE7',
+      '営業職・接客業・経営者の方へ。スーツ・シャツ・ネクタイ・オフィスカジュアルの色とシルエットを理論で整え、商談や人前での印象力を一段引き上げます。',
+    accentFrom: '#EBF0F7',
+    accentTo: '#F1ECE4',
+    theme: {
+      heroImage: '/images/lp/business-hero.jpg',
+      pageBg: '#F6F7FA',
+      mainColor: '#253B5E',
+      mainSoft: '#EBF0F7',
+      accentCta: '#B8894B',
+      accentCtaHover: '#9D7138',
+      darkSurface: '#131D2E',
+      goldAccent: '#C89E62',
+      enTagline: 'EXECUTIVE & BUSINESS IMPRESSION STRATEGY',
+      swatches: [
+        { name: 'ミッドナイトネイビー', hex: '#1B2A4A' },
+        { name: 'アンバーゴールド', hex: '#C49B62' },
+        { name: 'チャコールスレート', hex: '#3F4A5C' },
+        { name: 'ボルドーワイン', hex: '#6E2639' },
+        { name: 'クリスプホワイト', hex: '#F9FAFB' },
+      ],
+    },
+    metrics: [
+      { num: '男女対応', label: 'メンズ専用メニュー完備' },
+      { num: '¥14,000', label: 'メンズ16タイプPC（公式）' },
+      { num: '法人対応', label: '企業向け印象アップ研修' },
+    ],
     painPoints: [
       '営業職・接客業なので、第一印象で信頼感を与えたい',
       'スーツやジャケットの色選びがいつも同じになってしまう',
       'オフィスカジュアルの「きれいめ」と「ラフ」の加減が難しい',
       '男性でも気軽に相談できる専門サロンを探している',
     ],
+    beforeAfter: {
+      beforeTitle: 'BEFORE｜感覚任せの仕事服',
+      beforePoints: [
+        'スーツ・シャツ・ネクタイの色合わせに自信がない',
+        'オフィスカジュアルが野暮ったく見えてしまう',
+        '商談や登壇前に服装選びで余計な時間を使う',
+      ],
+      afterTitle: 'AFTER｜理論で整えるビジネス戦略',
+      afterPoints: [
+        '肌映りと信頼感を高める「勝ちスーツ・シャツ色」が確定',
+        '毎朝の服選びが仕組み化され、迷わず洗練された装いに',
+        'AIスタイリストで買い替えやネクタイ選びも即解決',
+      ],
+    },
     colletStrength:
       'Colletは男女問わず大歓迎。印象力アップアドバイザー資格とメンズ専用16タイプパーソナルカラー診断（¥14,000〜）で、ビジネスで成果につながる外見戦略をご提案します。',
+    voices: [
+      {
+        profile: '30代・営業職男性（イメージ事例・デモ）',
+        tag: 'メンズ16タイプ診断',
+        comment:
+          '似合うネイビーとネクタイのトーンが明確になり、お客様から「清潔感があって頼もしい」と褒められる機会が増えました。',
+      },
+      {
+        profile: '40代・管理職女性（イメージ事例・デモ）',
+        tag: 'オフィス印象改善',
+        comment:
+          'ジャケットとインナーの配色が理論で分かり、商談やプレゼン前の服装選びに迷わなくなりました。',
+      },
+    ],
     freeOfferTitle: '30秒・ビジネス印象力セルフチェック（無料）',
     freeOfferDesc:
       '仕事服の現状を3問でチェック。無料登録後、AIスタイリストによるビジネス好印象コーデの無料お試し提案を受け取れます。',

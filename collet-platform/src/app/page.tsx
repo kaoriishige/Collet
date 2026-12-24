@@ -211,26 +211,46 @@ export default function CustomerPlatformPage() {
                   LP一覧を見る →
                 </Link>
               </div>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {INTEREST_LP_LIST.map((lp) => (
                   <Link
                     key={lp.slug}
                     href={`/lp/${lp.slug}`}
-                    className="rounded-2xl border border-[#E8E1DA] p-4 hover:border-[#B485C9] hover:shadow-md transition-all flex flex-col justify-between"
-                    style={{ background: `linear-gradient(135deg, ${lp.accentFrom} 0%, #FFFFFF 100%)` }}
+                    className="group rounded-2xl border border-black/5 bg-white overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col justify-between"
                   >
-                    <div>
-                      <span className="text-[10px] font-semibold text-[#7B4B94]">{lp.badge}</span>
-                      <div className="font-serif-jp font-semibold text-sm text-[#23201E] mt-1">
-                        {lp.shortTitle}
+                    <div className="relative h-36 overflow-hidden">
+                      <img
+                        src={lp.theme.heroImage}
+                        alt={lp.shortTitle}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div
+                        className="absolute inset-0"
+                        style={{
+                          background: `linear-gradient(180deg, transparent 20%, ${lp.theme.darkSurface}DD 100%)`,
+                        }}
+                      />
+                      <div className="absolute bottom-2.5 left-3 right-3 text-white">
+                        <span
+                          className="text-[10px] font-semibold block"
+                          style={{ color: lp.theme.goldAccent }}
+                        >
+                          {lp.badge}
+                        </span>
+                        <div className="font-serif-jp font-semibold text-sm">{lp.shortTitle}</div>
                       </div>
-                      <p className="text-[11px] text-[#6E655F] mt-1.5 leading-relaxed">
+                    </div>
+                    <div className="p-3.5 flex flex-col justify-between flex-1">
+                      <p className="text-[11px] text-[#5E5650] leading-relaxed">
                         {lp.freeOfferTitle}
                       </p>
+                      <span
+                        className="inline-flex items-center gap-1 text-[11px] font-bold mt-2.5"
+                        style={{ color: lp.theme.accentCta }}
+                      >
+                        無料体験を開く <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B485C9] mt-3">
-                      無料体験を開く <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
                   </Link>
                 ))}
               </div>
