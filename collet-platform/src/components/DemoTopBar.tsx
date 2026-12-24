@@ -19,7 +19,9 @@ import {
 export function DemoTopBar() {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
-  const isLp = pathname?.startsWith('/lp');
+  const isLp = pathname?.startsWith('/lp') || pathname?.startsWith('/guides');
+  const isMyPage = pathname?.startsWith('/mypage');
+  const isHome = !isAdmin && !isLp && !isMyPage;
   const { customers, activeCustomer, setActiveCustomerId, resetDemoData } = useColletStore();
   const [showGuide, setShowGuide] = useState(false);
 
@@ -38,7 +40,7 @@ export function DemoTopBar() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            {/* 興味別LP ⇔ 顧客画面 ⇔ 管理画面 切替 */}
+            {/* 興味別LP ⇔ 公式HP ⇔ 会員マイページ ⇔ 店舗管理 */}
             <div className="inline-flex rounded-full bg-[#332E2B] p-0.5 border border-[#47403B]">
               <Link
                 href="/lp"
@@ -49,18 +51,28 @@ export function DemoTopBar() {
                 }`}
               >
                 <Magnet className="w-3.5 h-3.5" />
-                興味別LP(集客)
+                興味別LP
               </Link>
               <Link
                 href="/"
                 className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-colors ${
-                  !isAdmin && !isLp
+                  isHome
                     ? 'bg-[#FAF8F6] text-[#23201E] font-medium'
                     : 'text-[#C9C0B8] hover:text-white'
                 }`}
               >
+                公式HP・予約
+              </Link>
+              <Link
+                href="/mypage"
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full transition-colors ${
+                  isMyPage
+                    ? 'bg-[#D2A1E6] text-[#23201E] font-semibold'
+                    : 'text-[#C9C0B8] hover:text-white'
+                }`}
+              >
                 <UserCheck className="w-3.5 h-3.5" />
-                顧客画面
+                会員マイページ
               </Link>
               <Link
                 href="/admin"
@@ -71,16 +83,16 @@ export function DemoTopBar() {
                 }`}
               >
                 <LayoutDashboard className="w-3.5 h-3.5" />
-                店舗管理画面
+                店舗管理
               </Link>
             </div>
 
-            {/* デモ顧客切替 */}
-            {!isAdmin && (
+            {/* 会員マイページ表示中のみ、テスト会員切替を表示 */}
+            {isMyPage && (
               <div className="flex items-center gap-1.5 bg-[#332E2B] border border-[#47403B] rounded-full px-2.5 py-1">
-                <span className="text-[#A89F97] hidden sm:inline">表示顧客:</span>
+                <span className="text-[#A89F97] hidden sm:inline">会員切替:</span>
                 <select
-                  aria-label="デモ顧客切替"
+                  aria-label="デモ会員切替"
                   value={activeCustomer.id}
                   onChange={(e) => setActiveCustomerId(e.target.value)}
                   className="bg-transparent text-[#FAF8F6] outline-none cursor-pointer text-xs"

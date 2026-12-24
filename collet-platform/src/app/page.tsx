@@ -7,17 +7,10 @@ import { INTEREST_LP_LIST } from '@/data/lpData';
 import { OFFICIAL_AI_FAQ } from '@/data/becauseMatrix';
 import { OFFICIAL_MENUS, SALON_INFO } from '@/data/seedData';
 import { useColletStore } from '@/context/ColletStoreContext';
-import { DigitalKarteView } from '@/components/customer/DigitalKarteView';
-import { AiStylistView } from '@/components/customer/AiStylistView';
 import { ReservationFlowView } from '@/components/customer/ReservationFlowView';
-import { MembershipView, ShopSelectView } from '@/components/customer/MembershipAndShopView';
-import { MyPageView } from '@/components/customer/MyPageView';
 import {
   Sparkles,
   Calendar,
-  Palette,
-  Crown,
-  ShoppingBag,
   User,
   Home,
   Award,
@@ -29,22 +22,17 @@ import {
   X,
 } from 'lucide-react';
 
-type CustomerTab = 'home' | 'menu' | 'booking' | 'karte' | 'ai' | 'plans' | 'shop' | 'mypage';
+type PublicTab = 'home' | 'menu' | 'booking';
 
-const NAV_ITEMS: { id: CustomerTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: 'home', label: 'トップ', icon: Home },
+const NAV_ITEMS: { id: PublicTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: 'home', label: 'サロントップ', icon: Home },
   { id: 'menu', label: '診断メニュー・料金', icon: Award },
-  { id: 'booking', label: '予約・事前決済', icon: Calendar },
-  { id: 'karte', label: 'デジタルカルテ', icon: Palette },
-  { id: 'ai', label: 'AIスタイリスト', icon: Sparkles },
-  { id: 'plans', label: '月額プラン', icon: Crown },
-  { id: 'shop', label: 'おすすめ商品', icon: ShoppingBag },
-  { id: 'mypage', label: 'マイページ', icon: User },
+  { id: 'booking', label: 'Web予約・事前決済', icon: Calendar },
 ];
 
-export default function CustomerPlatformPage() {
+export default function SalonHomePage() {
   const { announcements } = useColletStore();
-  const [activeTab, setActiveTab] = useState<CustomerTab>('home');
+  const [activeTab, setActiveTab] = useState<PublicTab>('home');
   const [selectedMenuId, setSelectedMenuId] = useState<string | undefined>();
   const [menuCategory, setMenuCategory] = useState<string>('すべて');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -81,8 +69,8 @@ export default function CustomerPlatformPage() {
             </div>
           </button>
 
-          {/* PCナビ */}
-          <nav className="hidden xl:flex items-center gap-1">
+          {/* PCナビ（公式HP専用＋会員マイページリンク） */}
+          <nav className="hidden md:flex items-center gap-1.5">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -91,7 +79,7 @@ export default function CustomerPlatformPage() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#23201E] text-white font-medium'
                       : 'text-[#57504A] hover:bg-[#F3EDE7]'
@@ -102,13 +90,20 @@ export default function CustomerPlatformPage() {
                 </button>
               );
             })}
+            <Link
+              href="/mypage"
+              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#B485C9] text-[#7B4B94] hover:bg-[#F6EFFA] text-xs font-semibold transition-colors"
+            >
+              <User className="w-3.5 h-3.5" />
+              会員マイページ
+            </Link>
           </nav>
 
           {/* モバイルメニューボタン */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="xl:hidden p-2 rounded-xl border border-[#E8E1DA] text-[#23201E] cursor-pointer"
+            className="md:hidden p-2 rounded-xl border border-[#E8E1DA] text-[#23201E] cursor-pointer"
             aria-label="メニューを開く"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -117,7 +112,7 @@ export default function CustomerPlatformPage() {
 
         {/* モバイルドロワー */}
         {mobileMenuOpen && (
-          <div className="xl:hidden border-t border-[#E8E1DA] bg-white px-4 py-3 grid grid-cols-2 gap-2">
+          <div className="md:hidden border-t border-[#E8E1DA] bg-white px-4 py-3 grid grid-cols-2 gap-2">
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
@@ -140,6 +135,13 @@ export default function CustomerPlatformPage() {
                 </button>
               );
             })}
+            <Link
+              href="/mypage"
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs bg-[#F6EFFA] text-[#7B4B94] font-semibold"
+            >
+              <User className="w-4 h-4" />
+              会員マイページ
+            </Link>
           </div>
         )}
       </header>
@@ -169,24 +171,22 @@ export default function CustomerPlatformPage() {
                     onClick={() => setActiveTab('booking')}
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#23201E] text-white text-xs sm:text-sm font-medium hover:bg-[#3A3430] transition-colors cursor-pointer"
                   >
-                    診断を予約する
+                    対面診断を予約する
                     <ArrowRight className="w-4 h-4" />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('ai')}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#B485C9] text-white text-xs sm:text-sm font-medium hover:bg-[#9D6DB3] transition-colors cursor-pointer"
+                  <Link
+                    href="/lp"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#B485C9] text-white text-xs sm:text-sm font-medium hover:bg-[#9D6DB3] transition-colors"
                   >
                     <Sparkles className="w-4 h-4" />
-                    AIスタイリストを体験
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('karte')}
-                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-[#D8CEC4] text-[#23201E] text-xs sm:text-sm font-medium hover:bg-[#F3EDE7] transition-colors cursor-pointer"
+                    お悩み別ページ（LINE特典）
+                  </Link>
+                  <Link
+                    href="/mypage"
+                    className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white border border-[#D8CEC4] text-[#23201E] text-xs sm:text-sm font-medium hover:bg-[#F3EDE7] transition-colors"
                   >
-                    デジタルカルテを見る
-                  </button>
+                    診断済み会員マイページ
+                  </Link>
                 </div>
               </div>
             </section>
@@ -267,22 +267,24 @@ export default function CustomerPlatformPage() {
                   action: () => openBookingWithMenu('total-diagnosis'),
                 },
                 {
-                  title: 'デジタル診断カルテ',
-                  sub: 'スマホでいつでも確認',
-                  desc: '似合う色見本・素材・専門家コメントを常時閲覧。',
-                  action: () => setActiveTab('karte'),
-                },
-                {
-                  title: 'AIスタイリスト相談',
-                  sub: '写真アップロード対応',
-                  desc: '診断データをもとに洋服の相性やコーデを24時間提案。',
-                  action: () => setActiveTab('ai'),
+                  title: '新郎新婦ペア診断',
+                  sub: '約2時間半 ¥27,500（公式確認済）',
+                  desc: '元プランナー14年がドレス・タキシード軸を診断。',
+                  action: () => openBookingWithMenu('wedding-pair'),
                 },
                 {
                   title: 'ショッピング同行申込',
                   sub: '那須アウトレット / 宇都宮',
                   desc: '下見有り¥25,000〜。婚活・仕事・私服をプロと選ぶ。',
                   action: () => openBookingWithMenu('shopping-preview'),
+                },
+                {
+                  title: '診断済み 会員マイページ',
+                  sub: 'デジタルカルテ＆AIスタイリスト',
+                  desc: '診断後のお客様専用。カルテ確認やAI相談はこちら。',
+                  action: () => {
+                    window.location.href = '/mypage';
+                  },
                 },
               ].map((card) => (
                 <button
@@ -477,22 +479,6 @@ export default function CustomerPlatformPage() {
         )}
 
         {activeTab === 'booking' && <ReservationFlowView initialMenuId={selectedMenuId} />}
-        {activeTab === 'karte' && (
-          <DigitalKarteView
-            onGoAi={() => setActiveTab('ai')}
-            onGoBooking={() => setActiveTab('booking')}
-          />
-        )}
-        {activeTab === 'ai' && <AiStylistView onGoPlans={() => setActiveTab('plans')} />}
-        {activeTab === 'plans' && <MembershipView />}
-        {activeTab === 'shop' && <ShopSelectView />}
-        {activeTab === 'mypage' && (
-          <MyPageView
-            onGoKarte={() => setActiveTab('karte')}
-            onGoAi={() => setActiveTab('ai')}
-            onGoPlans={() => setActiveTab('plans')}
-          />
-        )}
       </main>
 
       <footer className="border-t border-[#E8E1DA] bg-white py-8 px-4 text-center text-xs text-[#8C827A]">
