@@ -73,6 +73,12 @@ interface ColletContextValue extends ColletState {
     monthlyFee: number;
     serviceMenu: string;
   }) => CorporatePartner;
+  deleteCustomer: (customerId: string) => void;
+  deleteReservation: (reservationId: string) => void;
+  deleteKarte: (customerId: string) => void;
+  deleteConsultation: (consultationId: string) => void;
+  deleteCorporatePartner: (partnerId: string) => void;
+  clearNotifications: () => void;
   resetDemoData: () => void;
 }
 
@@ -469,6 +475,57 @@ export function ColletStoreProvider({ children }: { children: React.ReactNode })
     return newPartner;
   };
 
+  const deleteCustomer = (customerId: string) => {
+    setState((prev) => {
+      const nextCustomers = prev.customers.filter((c) => c.id !== customerId);
+      const nextKartes = { ...prev.kartes };
+      delete nextKartes[customerId];
+      const nextActiveId =
+        prev.activeCustomerId === customerId
+          ? nextCustomers[0]?.id || ''
+          : prev.activeCustomerId;
+      return {
+        ...prev,
+        customers: nextCustomers,
+        kartes: nextKartes,
+        activeCustomerId: nextActiveId,
+      };
+    });
+  };
+
+  const deleteReservation = (reservationId: string) => {
+    setState((prev) => ({
+      ...prev,
+      reservations: prev.reservations.filter((r) => r.id !== reservationId),
+    }));
+  };
+
+  const deleteKarte = (customerId: string) => {
+    setState((prev) => {
+      const nextKartes = { ...prev.kartes };
+      delete nextKartes[customerId];
+      return { ...prev, kartes: nextKartes };
+    });
+  };
+
+  const deleteConsultation = (consultationId: string) => {
+    setState((prev) => ({
+      ...prev,
+      consultations: prev.consultations.filter((c) => c.id !== consultationId),
+    }));
+  };
+
+  const deleteCorporatePartner = (partnerId: string) => {
+    setState((prev) => ({
+      ...prev,
+      partners: prev.partners.filter((p) => p.id !== partnerId),
+    }));
+  };
+
+  const clearNotifications = () => {
+    setState((prev) => ({ ...prev, notifications: [] }));
+  };
+
   const resetDemoData = () => {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -495,6 +552,12 @@ export function ColletStoreProvider({ children }: { children: React.ReactNode })
         addExpertNote,
         changeMembershipPlan,
         addCorporatePartner,
+        deleteCustomer,
+        deleteReservation,
+        deleteKarte,
+        deleteConsultation,
+        deleteCorporatePartner,
+        clearNotifications,
         resetDemoData,
       }}
     >

@@ -22,6 +22,7 @@ import {
   CheckCircle2,
   CreditCard,
   Bell,
+  Trash2,
 } from 'lucide-react';
 
 type AdminTab = 'dashboard' | 'reservations' | 'customers' | 'karte' | 'ai' | 'partners' | 'analytics';
@@ -45,6 +46,9 @@ export default function AdminDashboardPage() {
     notifications,
     updateReservation,
     completeDemoPayment,
+    deleteReservation,
+    deleteCustomer,
+    clearNotifications,
   } = useColletStore();
 
   const [tab, setTab] = useState<AdminTab>('dashboard');
@@ -236,10 +240,24 @@ export default function AdminDashboardPage() {
 
               {/* 自動通知ログ */}
               <div className="lg:col-span-2 bg-white rounded-3xl border border-[#E8E1DA] p-6 shadow-sm">
-                <h2 className="font-serif-jp text-lg font-semibold mb-4 flex items-center gap-2">
-                  <Bell className="w-4 h-4 text-[#B485C9]" />
-                  自動通知・業務ログ（デモ）
-                </h2>
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-serif-jp text-lg font-semibold flex items-center gap-2">
+                    <Bell className="w-4 h-4 text-[#B485C9]" />
+                    自動通知・業務ログ（デモ）
+                  </h2>
+                  {notifications.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (window.confirm('通知ログをすべて削除しますか？')) clearNotifications();
+                      }}
+                      className="inline-flex items-center gap-1 text-[11px] text-[#A83232] hover:underline cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      履歴クリア
+                    </button>
+                  )}
+                </div>
                 <div className="space-y-2.5 max-h-80 overflow-y-auto">
                   {notifications.map((n) => (
                     <div key={n.id} className="p-3 rounded-xl bg-[#FAF8F6] text-xs space-y-1">
@@ -331,6 +349,18 @@ export default function AdminDashboardPage() {
                           決済完了（デモ再現）
                         </button>
                       )}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (window.confirm(`予約「${r.customerName} 様（${r.menuName}）」を削除しますか？`)) {
+                            deleteReservation(r.id);
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#E8C5C5] text-[#A83232] hover:bg-[#FDECEC] font-medium cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        削除
+                      </button>
                     </div>
                   </div>
 
@@ -414,13 +444,30 @@ export default function AdminDashboardPage() {
             <div className="lg:col-span-7 bg-white rounded-3xl border border-[#E8E1DA] p-6 shadow-sm space-y-5">
               {detailCustomer ? (
                 <>
-                  <div className="pb-4 border-b border-[#EFE9E2]">
-                    <h3 className="font-serif-jp text-xl font-semibold">
-                      {detailCustomer.name} 様（{detailCustomer.kana}）
-                    </h3>
-                    <p className="text-xs text-[#6E655F] mt-1">
-                      {detailCustomer.email} ／ {detailCustomer.phone} ／ 登録日：{detailCustomer.createdAt}
-                    </p>
+                  <div className="pb-4 border-b border-[#EFE9E2] flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="font-serif-jp text-xl font-semibold">
+                        {detailCustomer.name} 様（{detailCustomer.kana}）
+                      </h3>
+                      <p className="text-xs text-[#6E655F] mt-1">
+                        {detailCustomer.email} ／ {detailCustomer.phone} ／ 登録日：{detailCustomer.createdAt}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={customers.length <= 1}
+                      onClick={() => {
+                        if (window.confirm(`顧客「${detailCustomer.name} 様」および紐づくカルテを削除しますか？`)) {
+                          deleteCustomer(detailCustomer.id);
+                          setSelectedCustomerId(null);
+                        }
+                      }}
+                      title={customers.length <= 1 ? '最後の1名は削除できません' : 'この顧客を削除'}
+                      className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full border border-[#E8C5C5] text-[#A83232] hover:bg-[#FDECEC] text-xs font-medium disabled:opacity-40 cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      この顧客を削除
+                    </button>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-[#FAF8F6] border border-[#EFE9E2] text-xs space-y-1">

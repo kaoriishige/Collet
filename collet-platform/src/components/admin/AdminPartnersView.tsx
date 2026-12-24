@@ -3,10 +3,10 @@
 import React, { useState } from 'react';
 import { useColletStore } from '@/context/ColletStoreContext';
 import { ContractType, PartnerCategory } from '@/types/collet';
-import { Building2, Plus, Copy, Check } from 'lucide-react';
+import { Building2, Plus, Copy, Check, Trash2 } from 'lucide-react';
 
 export function AdminPartnersView() {
-  const { partners, addCorporatePartner } = useColletStore();
+  const { partners, addCorporatePartner, deleteCorporatePartner } = useColletStore();
   const [showForm, setShowForm] = useState(false);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
@@ -182,6 +182,7 @@ export function AdminPartnersView() {
                 <th className="py-3 px-3">仮条件</th>
                 <th className="py-3 px-3 text-right">紹介数</th>
                 <th className="py-3 px-3 text-right">法人経由売上（デモ）</th>
+                <th className="py-3 px-3 text-right">操作</th>
               </tr>
             </thead>
             <tbody>
@@ -221,6 +222,20 @@ export function AdminPartnersView() {
                   <td className="py-3.5 px-3 text-right font-semibold">{p.referredCount}名</td>
                   <td className="py-3.5 px-3 text-right font-semibold text-[#23201E]">
                     ¥{p.revenueGenerated.toLocaleString()}
+                  </td>
+                  <td className="py-3.5 px-3 text-right">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (window.confirm(`法人「${p.name}」を削除しますか？`)) {
+                          deleteCorporatePartner(p.id);
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[#E8C5C5] text-[#A83232] hover:bg-[#FDECEC] text-[11px] cursor-pointer"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                      削除
+                    </button>
                   </td>
                 </tr>
               ))}

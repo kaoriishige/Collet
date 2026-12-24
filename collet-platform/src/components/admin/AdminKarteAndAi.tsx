@@ -3,10 +3,10 @@
 import React, { useState } from 'react';
 import { useColletStore } from '@/context/ColletStoreContext';
 import { DigitalKarte } from '@/types/collet';
-import { Palette, Save, CheckCircle2, Sparkles, Upload } from 'lucide-react';
+import { Palette, Save, CheckCircle2, Sparkles, Upload, Trash2 } from 'lucide-react';
 
 export function AdminKarteManager() {
-  const { customers, kartes, upsertKarte } = useColletStore();
+  const { customers, kartes, upsertKarte, deleteKarte } = useColletStore();
   const [selectedId, setSelectedId] = useState(customers[0]?.id || '');
 
   const currentKarte = kartes[selectedId];
@@ -252,13 +252,31 @@ export function AdminKarteManager() {
             <input type="file" accept="image/*" onChange={handlePhotoUpload} className="hidden" />
           </label>
 
-          <button
-            type="submit"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#23201E] text-white font-medium hover:bg-[#3A3430] cursor-pointer"
-          >
-            <Save className="w-4 h-4" />
-            カルテを保存・発行する
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {kartes[selectedId] && (
+              <button
+                type="button"
+                onClick={() => {
+                  const target = customers.find((c) => c.id === selectedId);
+                  if (window.confirm(`${target?.name || 'この顧客'}様の診断カルテを削除しますか？`)) {
+                    deleteKarte(selectedId);
+                    setSavedNotice(false);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#E8C5C5] text-[#A83232] hover:bg-[#FDECEC] font-medium cursor-pointer"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                カルテを削除
+              </button>
+            )}
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#23201E] text-white font-medium hover:bg-[#3A3430] cursor-pointer"
+            >
+              <Save className="w-4 h-4" />
+              カルテを保存・発行する
+            </button>
+          </div>
         </div>
       </form>
     </div>
@@ -266,7 +284,7 @@ export function AdminKarteManager() {
 }
 
 export function AdminAiConsultationManager() {
-  const { consultations, addExpertNote } = useColletStore();
+  const { consultations, addExpertNote, deleteConsultation } = useColletStore();
   const [drafts, setDrafts] = useState<Record<string, string>>({});
 
   return (
@@ -288,9 +306,23 @@ export function AdminAiConsultationManager() {
               <div className="font-semibold text-sm text-[#23201E]">
                 {c.customerName} 様 <span className="text-[#8C827A] font-normal text-xs ml-2">{c.createdAt}</span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F6EFFA] text-[#7B4B94]">
-                {c.expertNote ? '専門家補足済' : 'AI回答のみ'}
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 rounded-full bg-[#F6EFFA] text-[#7B4B94]">
+                  {c.expertNote ? '専門家補足済' : 'AI回答のみ'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm(`「${c.customerName} 様」の相談履歴を削除しますか？`)) {
+                      deleteConsultation(c.id);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-[#E8C5C5] text-[#A83232] hover:bg-[#FDECEC] text-[11px] cursor-pointer"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  削除
+                </button>
+              </div>
             </div>
             <div className="font-medium text-[#23201E]">相談内容：{c.question}</div>
             <div className="p-3 rounded-xl bg-white border border-[#EFE9E2] text-[#4D4640]">
