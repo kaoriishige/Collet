@@ -12,10 +12,11 @@ interface RequestBody {
 
 function buildDemoReply(body: RequestBody): AiStylistReply {
   const { question, budget, scene, imageName, karte } = body;
-  const pc1 = karte?.firstSeason || 'Bright-Summer（サマー）';
-  const pc2 = karte?.secondSeason || 'Clear-Winter（ウィンター）';
-  const face = karte?.faceType || 'ソフトエレガント';
-  const skel = karte?.skeletonType || 'ウェーブ';
+  const hasKarte = Boolean(karte && karte.firstSeason);
+  const pc1 = karte?.firstSeason || '';
+  const pc2 = karte?.secondSeason || '';
+  const face = karte?.faceType || '';
+  const skel = karte?.skeletonType || '';
   const q = question || '';
 
   const isWedding = /結婚式|ドレス|お呼ばれ|パーティ/.test(q + (scene || ''));
@@ -27,30 +28,39 @@ function buildDemoReply(body: RequestBody): AiStylistReply {
     ? `アップロードいただいたお写真（${imageName}）と、`
     : '';
 
-  const summary = `${photoPrefix}ご登録済みの診断結果（1st: ${pc1} / 2nd: ${pc2} / 顔タイプ: ${face} / 骨格: ${skel}）${
-    budget ? `・ご予算（${budget}）` : ''
-  }を踏まえたスタイリング提案です。${
-    isWedding
-      ? '結婚式・フォーマルシーンでは、華やかさと上品さのバランスを意識するとお顔立ちが一層引き立ちます。'
-      : isKonkatsu
-      ? '婚活・プロフィール撮影では、第一印象の「清潔感・親しみやすさ・透明感」を最大化する色とシルエットが鍵になります。'
-      : isWork
-      ? 'お仕事シーンでは、信頼感と洗練された柔らかさを両立する配色と素材選びが効果的です。'
-      : isCoat
-      ? '冬のアウターは面積が大きいため、得意な明度・色味と骨格に合う丈感・重心を合わせることで失敗を防げます。'
-      : '日々のコーディネートに「似合う軸」を1〜2点取り入れるだけで、ぐっと垢抜けた印象に仕上がります。'
-  }`;
+  const summary = hasKarte
+    ? `${photoPrefix}ご登録済みの診断結果（1st: ${pc1} / 2nd: ${pc2} / 顔タイプ: ${face} / 骨格: ${skel}）${
+        budget ? `・ご予算（${budget}）` : ''
+      }を踏まえたパーソナライズ提案です。${
+        isWedding
+          ? '結婚式・フォーマルシーンでは、華やかさと上品さのバランスを意識するとお顔立ちが一層引き立ちます。'
+          : isKonkatsu
+          ? '婚活・プロフィール撮影では、第一印象の「清潔感・親しみやすさ・透明感」を最大化する色とシルエットが鍵になります。'
+          : isWork
+          ? 'お仕事シーンでは、信頼感と洗練された柔らかさを両立する配色と素材選びが効果的です。'
+          : isCoat
+          ? '冬のアウターは面積が大きいため、得意な明度・色味と骨格に合う丈感・重心を合わせることで失敗を防げます。'
+          : '日々のコーディネートに「似合う軸」を1〜2点取り入れるだけで、ぐっと垢抜けた印象に仕上がります。'
+      }`
+    : `${photoPrefix}ご入力いただいたご相談内容・着用シーン（${scene || '日常'}）${
+        budget ? `・ご予算（${budget}）` : ''
+      }をもとにした、一般的なスタイリングの方向性アドバイスです。※まだ対面診断カルテ（16タイプPC・顔タイプ・骨格）が未登録のため、特定の診断タイプを断定せずにお伝えしています。`;
 
-  const bestColorNames = karte?.bestColors?.slice(0, 3).map((c) => c.name).join('・') || 'ラベンダー・アイスグレー・オフホワイト';
+  const bestColorNames = hasKarte && karte?.bestColors?.length
+    ? karte.bestColors.slice(0, 3).map((c) => c.name).join('・')
+    : 'オフホワイト・ソフトネイビー・肌馴染みの良い明るめトーン';
 
-  const colorMatch = `1st「${pc1}」の得意なトーン（${bestColorNames}など）をお顔周りに配置すると、血色感と透明感が自然にアップします。ベーシックカラーを使う場合も、重すぎる黒一色よりソフトネイビーや明るいグレージュ系を軸にすると洗練されます。`;
+  const colorMatch = hasKarte
+    ? `1st「${pc1}」の得意なトーン（${bestColorNames}など）をお顔周りに配置すると、血色感と透明感が自然にアップします。ベーシックカラーを使う場合も、重すぎる黒一色よりソフトネイビーや明るいグレージュ系を軸にすると洗練されます。`
+    : `お顔周りに明るさと清潔感が出る色（オフホワイト・淡いニュアンスカラー等）を置くと、レフ板効果で第一印象が整いやすくなります。なお、黄み寄り（イエベ）か青み寄り（ブルベ）か、最適な明度・彩度は対面での16タイプパーソナルカラー診断で正確に特定できます。`;
 
-  const silhouetteAdvice =
-    skel.includes('ウェーブ')
-      ? `骨格ウェーブ × 顔タイプ${face}の強みを活かすため、ウエスト位置を高めにマークしたXラインや、首元がすっきり開いたノーカラー・緩やかなラウンドネックが好相性です。`
-      : skel.includes('ストレート')
-      ? `骨格ストレート × 顔タイプ${face}の魅力を引き出すため、ジャストサイズのIラインや縦長を強調するVネック・きれいめテーラード設計がスタイルアップに直結します。`
-      : `骨格${skel} × 顔タイプ${face}に合わせ、程よいゆとりと上品な落ち感のあるバランスを意識すると洗練された印象にまとまります。`;
+  const silhouetteAdvice = !hasKarte
+    ? `着用シーン（${scene || '日常'}）では、①肩のラインが合っているか ②ウエスト位置が下がりすぎていないか ③首元に程よい抜け感があるか、の3点を押さえると失敗しにくくなります。より精密な丈感・ネックラインは骨格診断＆顔タイプ診断で明確になります。`
+    : skel.includes('ウェーブ')
+    ? `骨格ウェーブ × 顔タイプ${face}の強みを活かすため、ウエスト位置を高めにマークしたXラインや、首元がすっきり開いたノーカラー・緩やかなラウンドネックが好相性です。`
+    : skel.includes('ストレート')
+    ? `骨格ストレート × 顔タイプ${face}の魅力を引き出すため、ジャストサイズのIラインや縦長を強調するVネック・きれいめテーラード設計がスタイルアップに直結します。`
+    : `骨格${skel} × 顔タイプ${face}に合わせ、程よいゆとりと上品な落ち感のあるバランスを意識すると洗練された印象にまとまります。`;
 
   const materialAdvice =
     karte?.bestMaterials?.length

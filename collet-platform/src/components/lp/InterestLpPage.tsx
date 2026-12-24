@@ -20,6 +20,9 @@ import {
   Quote,
   XCircle,
   Star,
+  Upload,
+  Image as ImageIcon,
+  Send,
 } from 'lucide-react';
 
 export function InterestLpPage({ config }: { config: InterestLpConfig }) {
@@ -38,7 +41,11 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
   const [referralCode, setReferralCode] = useState('');
   const [registeredCustomerId, setRegisteredCustomerId] = useState<string | null>(null);
 
-  // AI無料お試し体験
+  // AI無料お試し体験（LINE連携後に写真＆相談内容を入力して実行）
+  const [trialQuestion, setTrialQuestion] = useState(config.aiTrialPrompt);
+  const [trialBudget, setTrialBudget] = useState('2〜3万円以内');
+  const [trialImageDataUrl, setTrialImageDataUrl] = useState<string | undefined>();
+  const [trialImageName, setTrialImageName] = useState<string | undefined>();
   const [trialLoading, setTrialLoading] = useState(false);
   const [trialReply, setTrialReply] = useState<AiStylistReply | null>(null);
   const [convertedType, setConvertedType] = useState<'ai_style' | 'expert_support' | null>(null);
@@ -47,7 +54,20 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
   const totalScore = Object.values(answers).reduce((s, a) => s + a.score, 0);
   const selectedTags = Object.values(answers).map((a) => a.tag);
 
-  const handleRegisterAndStartTrial = async (e: React.FormEvent) => {
+  const handleTrialImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setTrialImageName(file.name);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setTrialImageDataUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleLineConnect = (e: React.FormEvent) => {
     e.preventDefault();
     const displayName = lineName.trim() || 'LINEゲスト';
 
@@ -62,28 +82,38 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
     });
     setRegisteredCustomerId(newCustomer.id);
     setStep('trial');
+  };
 
+  const handleRunAiTrial = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!trialQuestion.trim() || trialLoading) return;
     setTrialLoading(true);
     try {
       const res = await fetch('/api/ai-stylist', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          question: `${config.aiTrialPrompt}（セルフチェック傾向：${selectedTags.join('・')}）`,
+          question: `${trialQuestion}（お悩み傾向：${selectedTags.join('・')}）`,
           scene: config.aiTrialScene,
-          budget: 'ご予算に合わせて提案',
+          budget: trialBudget,
+          imageName: trialImageName,
         }),
       });
       const reply = (await res.json()) as AiStylistReply;
       setTrialReply(reply);
-      addAiConsultation({
-        customerId: newCustomer.id,
-        customerName: newCustomer.name,
-        question: `【${config.shortTitle} LINE無料体験】${config.aiTrialPrompt}`,
-        scene: config.aiTrialScene,
-        reply,
-      });
-      updateCustomerFunnelStage(newCustomer.id, 'AI体験済');
+      if (registeredCustomerId) {
+        addAiConsultation({
+          customerId: registeredCustomerId,
+          customerName: lineName.trim() || 'LINEゲスト',
+          question: `【${config.shortTitle} LINE無料体験】${trialQuestion}`,
+          budget: trialBudget,
+          scene: config.aiTrialScene,
+          imageDataUrl: trialImageDataUrl,
+          imageName: trialImageName,
+          reply,
+        });
+        updateCustomerFunnelStage(registeredCustomerId, 'AI体験済');
+      }
     } finally {
       setTrialLoading(false);
     }
@@ -486,15 +516,15 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
             </div>
           )}
 
-          {/* STEP 2: 公式LINE友だち追加＆1タップ連携（メール不要） */}
+          {/* STEP 2: 公式LINE友だち追加＆1タップ連携（無料AI体験チケット解放） */}
           {step === 'register' && (
-            <form onSubmit={handleRegisterAndStartTrial} className="space-y-5">
+            <form onSubmit={handleLineConnect} className="space-y-5">
               <div
                 className="p-5 rounded-2xl border space-y-2.5"
                 style={{ backgroundColor: theme.mainSoft, borderColor: `${theme.mainColor}44` }}
               >
                 <div className="text-xs font-bold" style={{ color: theme.mainColor }}>
-                  セルフチェック分析完了（改善ポテンシャル：{totalScore >= 7 ? '非常に高い ★' : '高い'}）
+                  お悩み整理完了（改善ポテンシャル：{totalScore >= 7 ? '非常に高い ★' : '高い'}）
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedTags.map((t) => (
@@ -507,7 +537,7 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                   ))}
                 </div>
                 <p className="text-xs text-[#433C38] leading-relaxed pt-1">
-                  面倒なメール入力は不要です。<strong>Styling Salon Collet 公式LINE（@664oqite）</strong>と連携（無料）するだけで、診断結果と<strong>あなた専用のAIスタイリスト無料お試し提案</strong>が今すぐ届きます。
+                  <strong>Styling Salon Collet 公式LINE（@664oqite）</strong>と連携すると、次の画面で<strong>相談したい洋服の写真や希望条件を送って「AIスタイリスト1回無料体験」</strong>をご利用いただけます。
                 </p>
               </div>
 
@@ -546,47 +576,158 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                 <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-[#06C755] text-[10px] font-extrabold">
                   LINE
                 </span>
-                公式LINEで結果を受け取り、AIを無料体験する（¥0・デモ）
+                公式LINEを連携して「AI無料体験（写真相談）」へ進む（¥0）
               </button>
               <p className="text-center text-[11px] text-[#8C827A] flex items-center justify-center gap-1">
                 <Lock className="w-3 h-3" />
-                本番ではLINEログイン（LIFF）で1タップ自動登録＆公式LINE（@664oqite）から結果と自動フォローが届きます。
+                ※まだお写真や診断データがないため、次のステップでお洋服の写真とご相談内容をお送りいただきます。
               </p>
             </form>
           )}
 
-          {/* STEP 3: AIスタイリスト無料体験 → 有料オファー */}
+          {/* STEP 3: 写真アップロード＆相談内容入力 → AIスタイリスト無料体験 → 有料オファー */}
           {step === 'trial' && (
             <div className="space-y-6">
               <div className="p-4 rounded-2xl bg-[#EBF9F0] border border-[#AEE5C1] text-xs text-[#195E32] flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[#06C755]" />
                 <span>
-                  <strong>{lineName || 'LINEゲスト'} 様、公式LINE連携＆無料カルテ会員登録が完了しました！</strong>（流入元：{config.shortTitle} ／ LINE自動ステップ配信セット済）
+                  <strong>{lineName || 'LINEゲスト'} 様、公式LINE連携が完了しました！</strong>（流入元：{config.shortTitle} ／ LINEステップ配信セット済）
                 </span>
               </div>
 
-              <div
-                className="rounded-2xl p-5 sm:p-6 space-y-3 border"
-                style={{ backgroundColor: theme.pageBg, borderColor: `${theme.mainColor}33` }}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className="text-xs font-bold flex items-center gap-1.5"
-                    style={{ color: theme.mainColor }}
-                  >
-                    <Sparkles className="w-4 h-4" />
-                    AIスタイリスト 無料お試し提案（1回分）
-                  </span>
-                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-[#6E655F]">
-                    無料体験結果
-                  </span>
-                </div>
+              {/* まだAI回答前：お客様から写真と相談内容を受け取るフォーム */}
+              {!trialReply ? (
+                <form
+                  onSubmit={handleRunAiTrial}
+                  className="rounded-2xl p-5 sm:p-6 space-y-4 border"
+                  style={{ backgroundColor: theme.pageBg, borderColor: `${theme.mainColor}44` }}
+                >
+                  <div>
+                    <span
+                      className="text-xs font-bold flex items-center gap-1.5"
+                      style={{ color: theme.mainColor }}
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      AIスタイリスト 1回無料体験（洋服の写真＆ご相談を入力）
+                    </span>
+                    <p className="text-xs text-[#5E5650] mt-1 leading-relaxed">
+                      試着中の写真や気になる通販アイテムのスクリーンショット、または具体的なお悩みを入力してください。お送りいただいた情報をもとにAIがアドバイスします。
+                    </p>
+                  </div>
 
-                {trialLoading || !trialReply ? (
-                  <p className="text-sm text-[#6E655F] py-6 text-center">
-                    あなたの回答傾向をもとにAIスタイリストが提案を作成しています...
-                  </p>
-                ) : (
+                  {/* 写真アップロード枠 */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-white border border-dashed border-[#D5C9BE]">
+                    <div className="flex items-center gap-3">
+                      {trialImageDataUrl ? (
+                        <img
+                          src={trialImageDataUrl}
+                          alt="相談用写真"
+                          className="w-16 h-16 object-cover rounded-xl border border-black/10"
+                        />
+                      ) : (
+                        <div
+                          className="w-12 h-12 rounded-xl flex items-center justify-center"
+                          style={{ backgroundColor: theme.mainSoft, color: theme.mainColor }}
+                        >
+                          <ImageIcon className="w-5 h-5" />
+                        </div>
+                      )}
+                      <div>
+                        <div className="text-xs font-semibold text-[#23201E]">
+                          洋服・コーディネート写真をアップロード
+                        </div>
+                        <div className="text-[11px] text-[#8C827A]">
+                          {trialImageName
+                            ? `選択済：${trialImageName}`
+                            : '※写真なしでもテキスト条件だけで相談できます'}
+                        </div>
+                      </div>
+                    </div>
+
+                    <label className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#FAF8F6] border border-[#D5C9BE] text-xs font-medium hover:bg-[#EFE9E2] cursor-pointer">
+                      <Upload className="w-3.5 h-3.5" />
+                      写真を選ぶ
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleTrialImageUpload}
+                        className="hidden"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-3 text-xs">
+                    <div>
+                      <label className="block font-medium text-[#6E655F] mb-1">ご予算の目安</label>
+                      <input
+                        type="text"
+                        value={trialBudget}
+                        onChange={(e) => setTrialBudget(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD5] bg-white"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-medium text-[#6E655F] mb-1">着用シーン</label>
+                      <input
+                        type="text"
+                        readOnly
+                        value={config.aiTrialScene}
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD5] bg-[#F5F2EE] text-[#6E655F]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="text-xs">
+                    <label className="block font-medium text-[#6E655F] mb-1">
+                      具体的なご相談内容 <span style={{ color: theme.accentCta }}>*</span>
+                    </label>
+                    <textarea
+                      rows={3}
+                      required
+                      value={trialQuestion}
+                      onChange={(e) => setTrialQuestion(e.target.value)}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DDD5] bg-white text-sm"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={trialLoading || !trialQuestion.trim()}
+                    className="w-full py-3.5 rounded-full text-white text-sm font-semibold shadow-md flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                    style={{
+                      background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
+                    }}
+                  >
+                    <Send className="w-4 h-4" />
+                    {trialLoading ? '入力データ・お写真を分析中...' : 'この内容でAIスタイリストに相談する（無料）'}
+                  </button>
+                </form>
+              ) : (
+                <div
+                  className="rounded-2xl p-5 sm:p-6 space-y-3 border"
+                  style={{ backgroundColor: theme.pageBg, borderColor: `${theme.mainColor}33` }}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className="text-xs font-bold flex items-center gap-1.5"
+                      style={{ color: theme.mainColor }}
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      AIスタイリスト 回答（お送りいただいた内容に基づく提案）
+                    </span>
+                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white border border-black/10 text-[#6E655F]">
+                      対面診断前のお試し回答
+                    </span>
+                  </div>
+
+                  {trialImageDataUrl && (
+                    <img
+                      src={trialImageDataUrl}
+                      alt="相談写真"
+                      className="max-h-40 rounded-xl border border-black/10 object-contain"
+                    />
+                  )}
+
                   <div className="space-y-3 text-xs sm:text-sm text-[#3E3834]">
                     <p className="font-medium text-[#23201E] leading-relaxed">{trialReply.summary}</p>
                     <div className="grid sm:grid-cols-2 gap-3 text-xs">
@@ -609,99 +750,105 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
                         <div key={i}>・{ex}</div>
                       ))}
                     </div>
-                  </div>
-                )}
-              </div>
-
-              {/* 有料オファー2択 */}
-              <div className="pt-2 space-y-4">
-                <div className="text-center">
-                  <span
-                    className="text-xs font-bold tracking-wider"
-                    style={{ color: theme.mainColor }}
-                  >
-                    NEXT STEP / SPECIAL OFFER
-                  </span>
-                  <h3 className="font-serif-jp text-xl font-semibold mt-0.5">
-                    あなたに最適な次のステップをお選びください
-                  </h3>
-                </div>
-
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div
-                    className="rounded-2xl border-2 p-6 flex flex-col justify-between space-y-4 shadow-md"
-                    style={{ borderColor: theme.mainColor, backgroundColor: theme.mainSoft }}
-                  >
-                    <div>
-                      <span
-                        className="text-[10px] px-2.5 py-1 rounded-full text-white font-semibold"
-                        style={{ backgroundColor: theme.accentCta }}
-                      >
-                        まず気軽に続ける（全国オンライン対応）
-                      </span>
-                      <h4 className="font-serif-jp text-xl font-semibold mt-3 text-[#23201E]">
-                        AIスタイル会員
-                      </h4>
-                      <div className="font-display text-3xl font-semibold mt-1 text-[#23201E]">
-                        ¥1,980 <span className="text-xs font-sans text-[#6E655F]">/ 月（仮料金・デモ）</span>
-                      </div>
-                      <p className="text-xs text-[#4D4640] mt-2 leading-relaxed">
-                        洋服の写真をアップロードして「これ似合う？」を毎日相談可能。いつでも解約OK。
-                      </p>
+                    <div className="p-3.5 rounded-xl bg-[#FFFDF8] border border-[#EFE1C6] text-xs text-[#6B5435]">
+                      <strong>さらに精度を高めるには：</strong>
+                      現在はお送りいただいた内容に基づく一般的なご提案です。大平めぐみ氏の対面診断で「16タイプPC・顔タイプ®・骨格」のデジタルカルテを登録すると、あなた専用の精密なAI提案へ進化します。
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleUpgradeToPaid('ai_style')}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-3.5 rounded-full text-white text-xs font-semibold shadow-md cursor-pointer"
-                      style={{
-                        background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
-                      }}
-                    >
-                      <Crown className="w-4 h-4" />
-                      AIスタイル会員に申し込む（デモ）
-                    </button>
-                  </div>
-
-                  <div
-                    className="rounded-2xl p-6 flex flex-col justify-between space-y-4 text-white shadow-md"
-                    style={{ backgroundColor: theme.darkSurface }}
-                  >
-                    <div>
-                      <span
-                        className="text-[10px] px-2.5 py-1 rounded-full text-[#23201E] font-semibold"
-                        style={{ backgroundColor: theme.goldAccent }}
-                      >
-                        大平めぐみ氏が直接正確に診断
-                      </span>
-                      <h4 className="font-serif-jp text-lg font-semibold mt-3 text-white">
-                        {config.recommendedMenuLabel}
-                      </h4>
-                      <div
-                        className="font-display text-2xl font-semibold mt-1"
-                        style={{ color: theme.goldAccent }}
-                      >
-                        {config.recommendedMenuPrice}
-                      </div>
-                      <p className="text-xs text-white/80 mt-2 leading-relaxed">
-                        プロによる正確な診断＋専用デジタルカルテ発行で、AIスタイリストの精度も最高レベルに。
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (registeredCustomerId) {
-                          updateCustomerFunnelStage(registeredCustomerId, '診断予約済');
-                        }
-                        router.push('/');
-                      }}
-                      className="w-full inline-flex items-center justify-center gap-1.5 py-3.5 rounded-full bg-white text-[#23201E] text-xs font-semibold hover:bg-white/90 cursor-pointer"
-                    >
-                      <Calendar className="w-4 h-4" />
-                      対面診断の予約画面へ進む
-                    </button>
                   </div>
                 </div>
-              </div>
+              )}
+
+              {/* 有料オファー2択（AI体験後に表示） */}
+              {trialReply && (
+                <div className="pt-2 space-y-4">
+                  <div className="text-center">
+                    <span
+                      className="text-xs font-bold tracking-wider"
+                      style={{ color: theme.mainColor }}
+                    >
+                      NEXT STEP / SPECIAL OFFER
+                    </span>
+                    <h3 className="font-serif-jp text-xl font-semibold mt-0.5">
+                      あなたに最適な次のステップをお選びください
+                    </h3>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div
+                      className="rounded-2xl border-2 p-6 flex flex-col justify-between space-y-4 shadow-md"
+                      style={{ borderColor: theme.mainColor, backgroundColor: theme.mainSoft }}
+                    >
+                      <div>
+                        <span
+                          className="text-[10px] px-2.5 py-1 rounded-full text-white font-semibold"
+                          style={{ backgroundColor: theme.accentCta }}
+                        >
+                          まず気軽に続ける（全国オンライン対応）
+                        </span>
+                        <h4 className="font-serif-jp text-xl font-semibold mt-3 text-[#23201E]">
+                          AIスタイル会員
+                        </h4>
+                        <div className="font-display text-3xl font-semibold mt-1 text-[#23201E]">
+                          ¥1,980 <span className="text-xs font-sans text-[#6E655F]">/ 月（仮料金・デモ）</span>
+                        </div>
+                        <p className="text-xs text-[#4D4640] mt-2 leading-relaxed">
+                          洋服の写真をアップロードして「これ似合う？」を毎日相談可能。いつでも解約OK。
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleUpgradeToPaid('ai_style')}
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-3.5 rounded-full text-white text-xs font-semibold shadow-md cursor-pointer"
+                        style={{
+                          background: `linear-gradient(135deg, ${theme.accentCta} 0%, ${theme.mainColor} 100%)`,
+                        }}
+                      >
+                        <Crown className="w-4 h-4" />
+                        AIスタイル会員に申し込む（デモ）
+                      </button>
+                    </div>
+
+                    <div
+                      className="rounded-2xl p-6 flex flex-col justify-between space-y-4 text-white shadow-md"
+                      style={{ backgroundColor: theme.darkSurface }}
+                    >
+                      <div>
+                        <span
+                          className="text-[10px] px-2.5 py-1 rounded-full text-[#23201E] font-semibold"
+                          style={{ backgroundColor: theme.goldAccent }}
+                        >
+                          大平めぐみ氏が直接正確に診断
+                        </span>
+                        <h4 className="font-serif-jp text-lg font-semibold mt-3 text-white">
+                          {config.recommendedMenuLabel}
+                        </h4>
+                        <div
+                          className="font-display text-2xl font-semibold mt-1"
+                          style={{ color: theme.goldAccent }}
+                        >
+                          {config.recommendedMenuPrice}
+                        </div>
+                        <p className="text-xs text-white/80 mt-2 leading-relaxed">
+                          プロによる正確な診断＋専用デジタルカルテ発行で、AIスタイリストの精度も最高レベルに。
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (registeredCustomerId) {
+                            updateCustomerFunnelStage(registeredCustomerId, '診断予約済');
+                          }
+                          router.push('/');
+                        }}
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-3.5 rounded-full bg-white text-[#23201E] text-xs font-semibold hover:bg-white/90 cursor-pointer"
+                      >
+                        <Calendar className="w-4 h-4" />
+                        対面診断の予約画面へ進む
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
