@@ -717,9 +717,15 @@ export function InterestLpPage({ config }: { config: InterestLpConfig }) {
         <p>
           代表：{SALON_INFO.owner} ／ {SALON_INFO.address} ／ 公式LINE：{SALON_INFO.lineId}
         </p>
-        <div className="pt-1">
+        <div className="pt-1 flex flex-wrap items-center justify-center gap-4">
           <Link href="/" className="underline hover:text-[#23201E]">
-            サロン公式HP・全メニュー・特商法表記を見る
+            サロン公式HP・全メニュー
+          </Link>
+          <Link href="/privacy" className="underline hover:text-[#23201E]">
+            プライバシーポリシー
+          </Link>
+          <Link href="/tokushoho" className="underline hover:text-[#23201E]">
+            特定商取引法に基づく表記
           </Link>
         </div>
       </footer>

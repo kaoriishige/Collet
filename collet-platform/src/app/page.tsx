@@ -721,22 +721,20 @@ export default function SalonHomePage() {
           〒325-0026 栃木県那須塩原市上厚崎419（レンタルサロン営業） ／ 公式LINE：{SALON_INFO.lineId} ／ {SALON_INFO.email}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
-          <button
-            type="button"
-            onClick={() => setLegalModal('privacy')}
-            className="inline-flex items-center gap-1 hover:text-[#23201E] underline cursor-pointer"
+          <Link
+            href="/privacy"
+            className="inline-flex items-center gap-1 hover:text-[#23201E] underline"
           >
             <Shield className="w-3.5 h-3.5" />
             プライバシーポリシー
-          </button>
-          <button
-            type="button"
-            onClick={() => setLegalModal('tokushoho')}
-            className="inline-flex items-center gap-1 hover:text-[#23201E] underline cursor-pointer"
+          </Link>
+          <Link
+            href="/tokushoho"
+            className="inline-flex items-center gap-1 hover:text-[#23201E] underline"
           >
             <FileText className="w-3.5 h-3.5" />
             特定商取引法に基づく表記・キャンセル規定
-          </button>
+          </Link>
         </div>
         <p className="text-[11px] text-[#A89F97]">
           © Styling Salon Collet / COLLET STYLE PLATFORM（プレゼンテーション用DEMO版）
