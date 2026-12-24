@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Styling Salon Collet｜新ビジネスモデル説明書・経営最適化プラン</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #FAF8F6;
+      --bg-beige: #F3EDE7;
+      --bg-card: #FFFFFF;
+      --text-charcoal: #23201E;
+      --text-muted: #6E655F;
+      --text-light: #968D86;
+      --accent-lilac: #B485C9;
+      --accent-lilac-soft: #F5ECFA;
+      --accent-lilac-border: #DFC6EC;
+      --accent-gold: #BFA074;
+      --accent-gold-soft: #FBF6EE;
+      --border-subtle: #E8E1DA;
+      --shadow-soft: 0 10px 30px rgba(35, 32, 30, 0.05);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .en-accent {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Navigation Bar (Screen Only) */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 248, 246, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .top-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-charcoal);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-lilac), var(--accent-gold));
+    }
+
+    .top-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+    }
+
+    .top-nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .top-nav-links a:hover {
+      color: var(--accent-lilac);
+    }
+
+    .btn-print {
+      background: var(--text-charcoal);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-family: 'Noto Sans JP', sans-serif;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-print:hover {
+      background: #3d3834;
+      transform: translateY(-1px);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    /* Cover Section */
+    .cover {
+      background: linear-gradient(145deg, #FFFFFF 0%, #F9F3FC 55%, #F4ECE4 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 64px 56px;
+      margin-bottom: 48px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(210, 161, 230, 0.22) 0%, rgba(210, 161, 230, 0) 70%);
+      pointer-events: none;
+    }
+
+    .cover-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--accent-lilac);
+      background: #fff;
+      border: 1px solid var(--accent-lilac-border);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .cover h1 {
+      font-size: 2.3rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      color: var(--text-charcoal);
+    }
+
+    .cover-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 36px;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .pillar-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .pillar-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--text-charcoal);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .pillar-badge.lilac { background: var(--accent-lilac); }
+    .pillar-badge.gold { background: var(--accent-gold); }
+
+    .pillar-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .cover-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .cover-meta strong {
+      color: var(--text-charcoal);
+      font-weight: 500;
+    }
+
+    /* Section Styling */
+    .chapter {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 44px 44px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .chapter-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .chapter-num {
+      font-size: 12px;
+      color: var(--accent-lilac);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .chapter-header h2 {
+      font-size: 1.65rem;
+      color: var(--text-charcoal);
+      margin-bottom: 8px;
+    }
+
+    .chapter-lead {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Callouts & Tags */
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .tag-confirmed {
+      background: #EEF6F0;
+      color: #2E6B42;
+      border: 1px solid #C8E3D0;
+    }
+
+    .tag-tbd {
+      background: #FFF6E8;
+      color: #9A5B13;
+      border: 1px solid #F0D5A8;
+    }
+
+    .tag-hypo {
+      background: var(--accent-lilac-soft);
+      color: #794592;
+      border: 1px solid var(--accent-lilac-border);
+    }
+
+    .notice-box {
+      background: var(--accent-gold-soft);
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 0.9rem;
+      color: #4D3F2E;
+    }
+
+    .notice-box.lilac {
+      background: var(--accent-lilac-soft);
+      border-left-color: var(--accent-lilac);
+      color: #462D52;
+    }
+
+    .notice-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 700;
+    }
+
+    /* Flow Diagram */
+    .flow-compare {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin: 24px 0;
+    }
+
+    .flow-box {
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .flow-box.before {
+      background: #F7F5F3;
+    }
+
+    .flow-box.after {
+      background: linear-gradient(135deg, #FCF8FE 0%, #FAF4EC 100%);
+      border-color: var(--accent-lilac-border);
+    }
+
+    .flow-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-node {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .flow-node.highlight {
+      background: var(--text-charcoal);
+      color: #fff;
+      border-color: var(--text-charcoal);
+    }
+
+    .flow-node.lilac {
+      background: var(--accent-lilac);
+      color: #fff;
+      border-color: var(--accent-lilac);
+    }
+
+    .flow-arrow {
+      color: var(--text-light);
+      font-weight: 700;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    .card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .card.white {
+      background: #fff;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: var(--text-charcoal);
+    }
+
+    .card p, .card li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .card li {
+      margin-bottom: 5px;
+    }
+
+    /* Revenue Stream Cards */
+    .revenue-card {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      background: #fff;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .revenue-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--bg-beige);
+      color: var(--text-charcoal);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .revenue-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .revenue-meta-item label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-lilac);
+      margin-bottom: 3px;
+    }
+
+    .revenue-meta-item p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: #fff;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-beige);
+      font-weight: 600;
+      color: var(--text-charcoal);
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-right {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* UI Mockup inside Document */
+    .mockup-frame {
+      background: #1E1C1A;
+      border-radius: 20px;
+      padding: 18px;
+      color: #fff;
+      margin: 24px 0;
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mockup-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #555;
+    }
+
+    .mockup-screen {
+      background: var(--bg-ivory);
+      color: var(--text-charcoal);
+      border-radius: 12px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+
+    .chat-bubble {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      margin-bottom: 10px;
+    }
+
+    .chat-bubble.user {
+      background: var(--accent-lilac-soft);
+      border-color: var(--accent-lilac-border);
+      margin-left: 24px;
+    }
+
+    /* Membership Cards */
+    .plan-card {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--accent-lilac);
+      background: linear-gradient(180deg, #FDF9FF 0%, #FFFFFF 40%);
+      position: relative;
+    }
+
+    .plan-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      margin: 10px 0 4px;
+    }
+
+    .plan-price span {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    /* Simulator */
+    .sim-preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .preset-btn {
+      background: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text-charcoal);
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--text-charcoal);
+      color: #fff;
+      border-color: var(--text-charcoal);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .sim-controls {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .sim-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-lilac);
+      letter-spacing: 0.08em;
+      margin: 14px 0 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sim-group-title:first-child { margin-top: 0; }
+
+    .sim-row {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+
+    .sim-row input[type="number"] {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 0.86rem;
+      text-align: right;
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #fff;
+    }
+
+    .sim-results {
+      background: var(--text-charcoal);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .kpi-main {
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: #C9C0B8;
+      letter-spacing: 0.08em;
+    }
+
+    .kpi-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .kpi-value.profit {
+      color: #E7C6F5;
+    }
+
+    .sim-breakdown {
+      list-style: none;
+      font-size: 0.85rem;
+    }
+
+    .sim-breakdown li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.12);
+      color: #E8E1DA;
+    }
+
+    .sim-breakdown li.total {
+      font-weight: 700;
+      color: #fff;
+      border-bottom: none;
+      padding-top: 10px;
+    }
+
+    /* Roadmap */
+    .roadmap-list {
+      position: relative;
+      padding-left: 28px;
+      margin: 24px 0;
+    }
+
+    .roadmap-list::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent-lilac), var(--accent-gold));
+    }
+
+    .roadmap-item {
+      position: relative;
+      margin-bottom: 18px;
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+
+    .roadmap-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-lilac);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 1px var(--accent-lilac);
+    }
+
+    .vision-banner {
+      background: linear-gradient(135deg, #23201E 0%, #3A2E3F 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-top: 28px;
+    }
+
+    .vision-banner .en-accent {
+      color: #DFC6EC;
+      font-size: 13px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .vision-banner p {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.35rem;
+      line-height: 1.75;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .cover { padding: 36px 24px; }
+      .cover h1 { font-size: 1.7rem; }
+      .chapter { padding: 28px 20px; }
+      .pillars-grid, .grid-2, .grid-3, .revenue-meta, .mockup-screen, .sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .revenue-card { grid-template-columns: 1fr; }
+      .top-nav-links { display: none; }
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm 12mm;
+      }
+      body {
+        background: #fff;
+        font-size: 11.5px;
+        line-height: 1.65;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .top-nav, .no-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .cover {
+        box-shadow: none;
+        padding: 32px 28px;
+        margin-bottom: 20px;
+        page-break-after: always;
+      }
+      .chapter {
+        box-shadow: none;
+        padding: 24px 22px;
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+      }
+      .chapter.allow-break {
+        page-break-inside: auto;
+      }
+      .revenue-card, .card, .plan-card, .roadmap-item, .mockup-frame, .notice-box {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation (Screen Only) -->
+  <nav class="top-nav no-print">
+    <a href="#top" class="top-nav-brand">
+      <span class="brand-dot"></span>
+      <span class="en-accent" style="font-size: 15px; font-weight: 600;">Styling Salon Collet</span>
+    </a>
+    <div class="top-nav-links">
+      <a href="#ch1">1. 現在と将来</a>
+      <a href="#ch2">2. 5つの収益源</a>
+      <a href="#ch3">3. AIスタイリスト</a>
+      <a href="#ch4">4. 月額会員</a>
+      <a href="#ch5">5. 法人事業</a>
+      <a href="#ch6">6. 業務自動化</a>
+      <a href="#ch7">7. 売上試算</a>
+      <a href="#ch8">8. ロードマップ</a>
+    </div>
+    <button class="btn-print" onclick="window.print()">PDF出力 / 印刷</button>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- COVER -->
+    <section class="cover">
+      <div class="cover-kicker en-accent">Business Model &amp; Growth Blueprint</div>
+      <h1>Styling Salon Collet<br />新ビジネスモデル説明書・経営最適化プラン</h1>
+      <p class="cover-subtitle">
+        「診断を一度販売して終わるサロン」から、大平めぐみ氏の14年間のブライダル現場経験とイメージコンサルティングの専門性を軸に、<strong>診断後もお客様との関係が続き、継続収益と法人収益が積み上がる事業</strong>へ進化させるためのご提案書です。
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <span class="pillar-badge">戦略 A</span>
+          <h3>一人で運営できる効率経営</h3>
+          <p>予約・事前決済・デジタルカルテ・顧客フォローを仕組み化し、事務負担を最小化。本来の専門業務に集中できる基盤を作ります。</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-badge lilac">戦略 C</span>
+          <h3>AI×月額会員の全国展開</h3>
+          <p>診断後の「明日なにを着よう？」をAIスタイリストと月額会員で継続サポート。那須塩原から全国へ価値を届けます。</p>
+        </div>
+        <div class="pillar-card">
+          <span class="pillar-badge gold">戦略 D</span>
+          <h3>ブライダル・婚活・企業提携</h3>
+          <p>ウェディングプランナー＆フラワーコーディネーター計14年の経歴を活かし、式場・結婚相談所・写真館・企業との法人契約を育てます。</p>
+        </div>
+      </div>
+
+      <div class="cover-meta">
+        <div><strong>対象サロン：</strong>Styling Salon Collet（栃木県那須塩原市）</div>
+        <div><strong>代表：</strong>大平 めぐみ 様</div>
+        <div><strong>公式サイト：</strong>collet.hp.peraichi.com/home/</div>
+        <div><strong>ステータス：</strong>事業検討用プラン（仮説値・要確認項目を明記）</div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter allow-break" id="ch1">
+      <div class="chapter-header">
+        <span class="chapter-num en-accent">CHAPTER 01</span>
+        <h2>Colletの現在と将来</h2>
+        <p class="chapter-lead">公式サイトの確認内容をもとに、現在の強み・課題と、これからの「継続型モデル」の違いを整理します。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>大平めぐみ氏・Colletの圧倒的な強み <span class="tag tag-confirmed">公式確認済</span></h3>
+          <ul>
+            <li><strong>ブライダル現場14年の実績：</strong>那須高原の結婚式場にてフラワーコーディネーター7年、ウエディングプランナー7年勤務。</li>
+            <li><strong>充実の専門資格：</strong>ラピス認定16タイプパーソナルカラーアナリスト、顔タイプアドバイザー、骨格スタイリングアドバイザー、婚活アドバイザー、印象力アップアドバイザー等。</li>
+            <li><strong>明快なメニュー構成：</strong>トータル診断（¥35,000）を筆頭に、アフターメニュー（ショッピング同行・コーデレッスン・ワードローブ整理）、メンズ・ウエディングメニューまで網羅。</li>
+            <li><strong>那須塩原エリアでの信頼：</strong>「年齢や性別に関係なくオシャレを楽しんでほしい」という温かく親しみやすいブランド姿勢。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>現在の運営で見えている経営課題</h3>
+          <ul>
+            <li><strong>単発売上の構造：</strong>診断後にアフター資料データを渡して完了するケースが多く、その後の買い替えや季節ごとの相談が継続収益につながりにくい。</li>
+            <li><strong>事務作業の属人化：</strong>公式LINE・メールでの日程調整、レンタルサロンの空き確認、事前振込・Square決済案内までをすべて手動対応している。</li>
+            <li><strong>時間の上限：</strong>1対1の対面診断だけでは、月の稼働日数と1日の枠数（トータル診断は約4時間）に売上の天井がある。</li>
+            <li><strong>法人パイプラインの未仕組み化：</strong>ブライダル・婚活領域の強力な経歴を持ちながら、式場や相談所からの継続紹介を受け入れる仕組みが整っていない。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flow-compare">
+        <div class="flow-box before">
+          <div class="flow-title">【現在】単発完結型のビジネスモデル</div>
+          <div class="flow-steps">
+            <div class="flow-node">診断予約（LINE手動）</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">来店（レンタルサロン）</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">診断実施</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">資料データ提供</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">必要に応じて追加サービス</div>
+          </div>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-top:12px;">
+            ※ 診断が終わるとお客様との接点が途切れやすく、毎月ゼロから新規集客を続ける必要があります。
+          </p>
+        </div>
+
+        <div class="flow-box after">
+          <div class="flow-title" style="color:#6A3D82;">【改善後】関係が続き、収益が積み上がるスタイルパートナーモデル</div>
+          <div class="flow-steps">
+            <div class="flow-node">集客（Web/SNS/法人）</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">Web診断予約</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">事前決済自動化</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node highlight">来店・専門診断</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node lilac">デジタルカルテ発行</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node lilac">AIスタイリスト</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">月額継続サポート</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node">商品販売・同行</div>
+            <span class="flow-arrow">→</span>
+            <div class="flow-node highlight">再購入・再相談・紹介</div>
+          </div>
+          <p style="font-size:0.84rem; color:#462D52; margin-top:12px;">
+            ※ 診断は「ゴール」ではなく「スタート」になります。診断結果をデジタルカルテ化することで、季節の変わり目・イベント・買い物のたびにColletが寄り添い続けます。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter allow-break" id="ch2">
+      <div class="chapter-header">
+        <span class="chapter-num en-accent">CHAPTER 02</span>
+        <h2>新しい5つの収益源</h2>
+        <p class="chapter-lead">既存の診断売上を大切にしながら、4つの新しい柱を重ねることで、一人運営でも安定した経営基盤を築きます。</p>
+      </div>
+
+      <div class="revenue-card">
+        <div class="revenue-num">01</div>
+        <div>
+          <h3>既存のイメージコンサルティング診断 <span class="tag tag-confirmed">公式確認済</span></h3>
+          <p style="font-size:0.88rem; color:var(--text-muted);">Colletの信頼の源泉であり、すべての継続サービスの入り口となる高付加価値な対面診断です。</p>
+          <div class="revenue-meta">
+            <div class="revenue-meta-item">
+              <label>収益の仕組み</label>
+              <p>トータル診断（¥35,000）を中心に、セット（¥22,000〜¥24,000）、単体（¥12,000〜¥14,000）、メンズ・ウェディング診断の事前決済。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>販売方法</label>
+              <p>専用Webアプリからの24時間オンライン予約＋事前決済。Instagram・ブログ・法人紹介コードから直接誘導。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>顧客のメリット</label>
+              <p>プロによる正確な「似合う軸」を知り、専用デジタルカルテとしてスマホでいつでも見返せる。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="revenue-card">
+        <div class="revenue-num">02</div>
+        <div>
+          <h3>AIスタイリスト・月額会員 <span class="tag tag-hypo">新設・仮料金</span></h3>
+          <p style="font-size:0.88rem; color:var(--text-muted);">診断後の日常の洋服選び・コーディネート相談を、月額制でいつでもサポートするストック型収益です。</p>
+          <div class="revenue-meta">
+            <div class="revenue-meta-item">
+              <label>収益の仕組み</label>
+              <p>月額¥1,980（AIスタイル会員・仮）／月額¥4,980（専門家サポート会員・仮）の自動課金。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>販売方法</label>
+              <p>診断当日のデジタルカルテ発行時に「初月体験」をご案内。既存のお客様へもLINEから再案内。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>顧客のメリット</label>
+              <p>「この服は自分に似合う？」を店頭や通販の購入前にすぐ確認でき、買い物の失敗が激減する。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="revenue-card">
+        <div class="revenue-num">03</div>
+        <div>
+          <h3>ショッピング同行・コーディネート・ワードローブ整理 <span class="tag tag-confirmed">公式確認済</span></h3>
+          <p style="font-size:0.88rem; color:var(--text-muted);">「理論は分かったけれど実践が難しい」というお客様の声に応える高単価な実践メニューです。</p>
+          <div class="revenue-meta">
+            <div class="revenue-meta-item">
+              <label>収益の仕組み</label>
+              <p>ショッピング同行（¥6,000〜¥25,000）、コーデレッスン（¥16,500）、ワードローブ整理（¥16,500）。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>販売方法</label>
+              <p>季節の変わり目（春・秋）にマイページやAI相談の中から自然な流れで申込導線を提示。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>顧客のメリット</label>
+              <p>那須アウトレットや宇都宮モール、または自宅クローゼットで、プロと一緒に即戦力のワードローブが完成する。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="revenue-card">
+        <div class="revenue-num">04</div>
+        <div>
+          <h3>ファッション・美容関連商品の販売・紹介 <span class="tag tag-hypo">新設</span></h3>
+          <p style="font-size:0.88rem; color:var(--text-muted);">診断タイプ別におすすめのコスメ・アクセサリー・洋服を厳選して紹介し、在庫リスクを抑えて収益化します。</p>
+          <div class="revenue-meta">
+            <div class="revenue-meta-item">
+              <label>収益の仕組み</label>
+              <p>EC紹介手数料（アフィリエイト）、提携アパレル・コスメの紹介料、将来的にはオリジナル小物等の販売。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>販売方法</label>
+              <p>マイページの「あなたにおすすめの商品」欄およびAIスタイリストの提案画面から紹介。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>顧客のメリット</label>
+              <p>自分の1st/2ndシーズンや顔タイプに合うアイテムだけを迷わず選べる安心感。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="revenue-card">
+        <div class="revenue-num">05</div>
+        <div>
+          <h3>ウェディング・婚活・写真館・企業との法人契約 <span class="tag tag-hypo">新設・強化</span></h3>
+          <p style="font-size:0.88rem; color:var(--text-muted);">大平氏のブライダル14年＆婚活アドバイザーの専門性を活かし、安定した法人送客・研修案件を獲得します。</p>
+          <div class="revenue-meta">
+            <div class="revenue-meta-item">
+              <label>収益の仕組み</label>
+              <p>紹介契約、イベント開催費、診断チケット一括購入、法人向け継続契約・印象アップ研修。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>販売方法</label>
+              <p>那須高原・宇都宮周辺の式場・相談所・写真館へ「顧客満足度アップ特典」として提案。</p>
+            </div>
+            <div class="revenue-meta-item">
+              <label>顧客（法人）のメリット</label>
+              <p>ドレス決定率向上、婚活のお見合い成立率アップ、写真仕上がりの満足度向上、社員の接客印象改善。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:28px; margin-bottom:8px; font-size:1.05rem;">参考：公式サイト確認済みの現行メニュー一覧</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>カテゴリ</th>
+              <th>メニュー名</th>
+              <th>所要時間</th>
+              <th class="num-right">公式料金</th>
+              <th>確認状況</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>診断（人気No.1）</td>
+              <td>トータル診断（16タイプPC＋骨格＋顔タイプ）</td>
+              <td>約4時間</td>
+              <td class="num-right">¥35,000</td>
+              <td><span class="tag tag-confirmed">公式確認済</span></td>
+            </tr>
+            <tr>
+              <td>診断セット</td>
+              <td>16タイプPC＋顔タイプ / 16タイプPC＋骨格</td>
+              <td>約3時間</td>
+              <td class="num-right">¥24,000</td>
+              <td><span class="tag tag-confirmed">公式確認済</span></td>
+            </tr>
+            <tr>
+              <td>診断セット</td>
+              <td>骨格診断＋顔タイプ診断</td>
+              <td>約3時間</td>
+              <td class="num-right">¥22,000</td>
+              <td><span class="tag tag-confirmed">公式確認済</span></td>
+            </tr>
+            <tr>
+              <td>単体診断</td>
+              <td>16タイプパーソナルカラー診断 / 顔タイプ® / 骨格</td>
+              <td>要確認</td>
+              <td class="num-right">¥14,000 / ¥12,000</td>
+              <td><span class="tag tag-confirmed">公式確認済</span></td>
+            </tr>
+            <tr>
+              <td>アフター</td>
+              <td>ショッピング同行（下見有 / 下見無 / 同行のみ）</td>
+              <td>1〜3時間</td>
+              <td class="num-right">¥25,000 / ¥15,000 / ¥6,000</td>
+              <td><span class="tag tag-confirmed">公式確認済</span></td>
+            </tr>
+            <tr>
+              <td>アフター</td>
+              <td>コーディネートレッスン / ワードローブ整理</td>
+              <td>2時間</td>
+              <td class="num-right">各 ¥16,500</td>
+              <td><span class="tag tag-confirmed">公式確認済</span></td>
+            </tr>
+            <tr>
+              <td>ウェディング</td>
+              <td>新郎新婦ペア診断 / ご新婦様のみウェディング</td>
+              <td>2.5h / 1.5h</td>
+              <td class="num-right">¥27,500 / ¥17,600</td>
+              <td><span class="tag tag-confirmed">公式確認済</span></td>
+            </tr>
+            <tr>
+              <td>メンズ</td>
+              <td>メンズ16タイプPC / メンズ4シーズン</td>
+              <td>約2時間〜</td>
+              <td class="num-right">¥14,000 / ¥10,000</td>
+              <td><span class="tag tag-confirmed">公式確認済</span></td>
+            </tr>
+            <tr>
+              <td>その他</td>
+              <td>ペア割の割引額・婚活専用パッケージ料金</td>
+              <td>—</td>
+              <td class="num-right">要確認</td>
+              <td><span class="tag tag-tbd">要確認</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter allow-break" id="ch3">
+      <div class="chapter-header">
+        <span class="chapter-num en-accent">CHAPTER 03</span>
+        <h2>AIスタイリストとデジタル診断カルテ</h2>
+        <p class="chapter-lead">診断結果を「見返すだけのPDF」から「毎日使える専属スタイリスト」へ進化させます。</p>
+      </div>
+
+      <p style="font-size:0.93rem; color:var(--text-muted); margin-bottom:18px;">
+        診断を終えたお客様お一人おひとりに、専用の<strong>デジタル診断カルテ</strong>を発行します。カルテに登録された11種類の情報をもとに、AIスタイリストが普段のコーディネートや買い物の悩みを24時間サポートします。
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>デジタルカルテに登録する11項目</h3>
+          <ul>
+            <li>16タイプパーソナルカラー（1st・2ndシーズン）</li>
+            <li>顔タイプ診断® / 骨格タイプ</li>
+            <li>好きなファッション / 苦手なファッション</li>
+            <li>好きな色 / ご予算の目安</li>
+            <li>ライフスタイル（仕事・子育て・婚活など）</li>
+            <li>購入したい商品・アイテム</li>
+            <li>過去の相談履歴・専門家コメント</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>写真アップロードによる相性チェック</h3>
+          <p style="margin-bottom:8px;">お客様が試着室やECサイトで見つけた洋服の写真をアップロードすると、本人の診断結果を参照して以下を分かりやすく提案します。</p>
+          <ul>
+            <li><strong>色の相性：</strong>1st/2ndシーズンとの調和度・顔映り</li>
+            <li><strong>シルエット・素材：</strong>骨格と顔タイプに合うバランス</li>
+            <li><strong>着こなし・小物：</strong>似合わせテクニックとアクセサリー提案</li>
+            <li><strong>購入時の注意点：</strong>サイズ感・丈感・試着時のチェック点</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Visual Screen Mockup -->
+      <div class="mockup-frame">
+        <div class="mockup-bar">
+          <span class="mockup-dot" style="background:#E06C75;"></span>
+          <span class="mockup-dot" style="background:#E5C07B;"></span>
+          <span class="mockup-dot" style="background:#98C379;"></span>
+          <span style="font-size:11px; color:#A8A099; margin-left:8px;">画面イメージ：デジタルカルテ × AIスタイリスト</span>
+        </div>
+        <div class="mockup-screen">
+          <div>
+            <div style="font-size:11px; color:var(--accent-lilac); font-weight:700;">DIGITAL KARTE</div>
+            <h4 class="serif" style="font-size:1.1rem; margin:4px 0 10px;">佐藤 美咲 様（32歳）</h4>
+            <div style="font-size:0.8rem; color:var(--text-muted); line-height:1.8;">
+              <div><strong>1st：</strong>Bright-Summer</div>
+              <div><strong>2nd：</strong>Clear-Winter</div>
+              <div><strong>顔タイプ：</strong>ソフトエレガント</div>
+              <div><strong>骨格：</strong>ウェーブ</div>
+              <div><strong>ご予算：</strong>コート 3万円以内</div>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:10px;">似合うカラーパレット</div>
+            <div class="swatch-row">
+              <div class="swatch" style="background:#D8B4E2;" title="ラベンダー"></div>
+              <div class="swatch" style="background:#9CC3E5;" title="スカイブルー"></div>
+              <div class="swatch" style="background:#F2C6D4;" title="パステルピンク"></div>
+              <div class="swatch" style="background:#E8E4DF;" title="オフホワイト"></div>
+              <div class="swatch" style="background:#4A5568;" title="ソフトネイビー"></div>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px; color:var(--accent-lilac); font-weight:700; margin-bottom:8px;">AI STYLIST CONSULTATION</div>
+            <div class="chat-bubble user">
+              3万円以内で冬用コートを探しています。写真のアイスグレーのノーカラーコートは似合いますか？
+            </div>
+            <div class="chat-bubble">
+              <strong>総合相性：とてもおすすめです</strong><br />
+              ・<strong>色：</strong>Bright-Summerの透明感を引き立てる明るいグレーで好相性です。<br />
+              ・<strong>形・素材：</strong>ソフトエレガント×骨格ウェーブに理想的なノーカラー＆軽めウール。ウエストマークできるベルト付きならさらにスタイルアップします。<br />
+              ・<strong>小物：</strong>シルバーやパールのイヤリングを合わせると上品にまとまります。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice-box lilac">
+        <strong>【重要】AIの役割と専門家による診断の線引き</strong>
+        AIスタイリストは、大平氏による正式なパーソナルカラー診断・骨格診断・顔タイプ診断の代替ではありません。AIが独自に診断を行う機能は設けず、<strong>「大平氏が正確に診断した結果を前提に、日々のコーディネートや買い物を支える補助パートナー」</strong>として位置づけます。これにより、対面診断の価値がむしろ高まります。
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="chapter allow-break" id="ch4">
+      <div class="chapter-header">
+        <span class="chapter-num en-accent">CHAPTER 04</span>
+        <h2>月額会員モデル（継続収益の設計）</h2>
+        <p class="chapter-lead">大平氏の稼働時間を圧迫せず、お客様には「いつでも頼れる安心感」を提供する3段階の会員設計です。</p>
+      </div>
+
+      <div class="notice-box">
+        <strong>料金設定についての前提 <span class="tag tag-hypo">テスト販売用の仮料金</span></strong>
+        以下の料金はすべてテスト販売・収支試算のための「仮設定」です。実際の販売価格・提供範囲は、大平氏のご意見とご承認を経て正式に決定します。
+      </div>
+
+      <div class="grid-3">
+        <div class="plan-card">
+          <div>
+            <span class="tag tag-confirmed">全員対象</span>
+            <h3 style="margin-top:8px;">無料カルテ会員</h3>
+            <div class="plan-price">¥0 <span>/ 月</span></div>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">診断を受けたすべてのお客様に発行する基本アカウント。</p>
+            <ul style="font-size:0.83rem; color:var(--text-muted); padding-left:18px;">
+              <li>デジタル診断カルテの常時閲覧</li>
+              <li>似合う色見本・アドバイス確認</li>
+              <li>アフターメニュー簡単予約</li>
+              <li>サロンからのお知らせ受信</li>
+            </ul>
+          </div>
+          <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-subtle); font-size:0.78rem; color:var(--text-light);">
+            専門家対応：なし / 粗利率：—
+          </div>
+        </div>
+
+        <div class="plan-card featured">
+          <div>
+            <span class="tag tag-hypo">主力プラン・仮</span>
+            <h3 style="margin-top:8px;">AIスタイル会員</h3>
+            <div class="plan-price">¥1,980 <span>/ 月（仮）</span></div>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">毎日の服選びや買い物の迷いをAIが24時間サポート。</p>
+            <ul style="font-size:0.83rem; color:var(--text-muted); padding-left:18px;">
+              <li>無料会員の全機能</li>
+              <li>AIスタイリスト相談（月30回目安）</li>
+              <li>洋服写真の相性チェック機能</li>
+              <li>季節別コーディネート提案</li>
+              <li>おすすめ商品ピックアップ</li>
+            </ul>
+          </div>
+          <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--accent-lilac-border); font-size:0.78rem; color:#6A3D82;">
+            変動費目安：約¥170〜¥270/月（決済手数料3.6%＋AI利用料）<br />
+            <strong>粗利率目安：約86%〜91%（仮定）</strong>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <div>
+            <span class="tag tag-hypo">プレミアム・仮</span>
+            <h3 style="margin-top:8px;">専門家サポート会員</h3>
+            <div class="plan-price">¥4,980 <span>/ 月（仮）</span></div>
+            <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px;">大切な予定の前など、大平氏の目で直接確認してほしい方へ。</p>
+            <ul style="font-size:0.83rem; color:var(--text-muted); padding-left:18px;">
+              <li>AIスタイル会員の全機能</li>
+              <li><strong>月1回の専門家チェック（大平氏による添削・補足）</strong></li>
+              <li>ショッピング同行の優先予約</li>
+              <li>イベント・婚活・式典前の装い相談</li>
+            </ul>
+          </div>
+          <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-subtle); font-size:0.78rem; color:var(--text-muted);">
+            <strong>時間上限設計：</strong>月1回・1テーマ（目安15分以内のテキスト回答）に限定し、無制限対応を防止。
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <h3>一人運営を守るための「対応範囲・回数ルール」</h3>
+        <p>月額会員が増えても大平氏の時間がパンクしないよう、以下の仕組みをあらかじめ設計します。</p>
+        <ul>
+          <li><strong>AIスタイル会員：</strong>完全自動応答のため、会員が50名・100名に増えても大平氏の稼働時間はほぼ増えません。</li>
+          <li><strong>専門家サポート会員：</strong>「月1回・1コーディネート（または1つの買い物相談）」「返信は3営業日以内」と明確なルールを設定。定員制（例：最大20名まで）にすることで品質と稼働を守ります。</li>
+          <li><strong>深いお悩みは単発アフターメニューへ：</strong>全身の買い替えやクローゼット全体のご相談は、ショッピング同行（¥15,000〜¥25,000）やワードローブ整理（¥16,500）へ自然にご案内します。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="chapter allow-break" id="ch5">
+      <div class="chapter-header">
+        <span class="chapter-num en-accent">CHAPTER 05</span>
+        <h2>法人向け事業（BtoB提携モデル）</h2>
+        <p class="chapter-lead">「元ウェディングプランナー7年 × 元フラワーコーディネーター7年 × 婚活アドバイザー」という唯一無二の経歴を法人価値に変えます。</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card white">
+          <h3>結婚式場・ドレスショップ</h3>
+          <p><strong>提供価値：</strong>新郎新婦トータル診断、ウェディングドレス・カラードレス・タキシード選びの軸づくり、ブーケ色調アドバイス。</p>
+          <p style="margin-top:6px;"><strong>法人メリット：</strong>試着迷子の減少、成約率向上、他式場との差別化特典。</p>
+        </div>
+        <div class="card white">
+          <h3>結婚相談所・婚活事業者</h3>
+          <p><strong>提供価値：</strong>婚活プロフィール写真の印象づくり、お見合い・デート用ファッション診断、婚活セミナー開催。</p>
+          <p style="margin-top:6px;"><strong>法人メリット：</strong>お見合い成立率・成婚率アップ、入会時の付加価値向上。</p>
+        </div>
+        <div class="card white">
+          <h3>フォトスタジオ・アパレル・企業</h3>
+          <p><strong>提供価値：</strong>成人式・家族写真・宣材写真の撮影前スタイリング、アパレル店頭イベント、企業・接客業向け印象アップ研修。</p>
+          <p style="margin-top:6px;"><strong>法人メリット：</strong>顧客単価アップ、集客イベントの目玉、社員の第一印象改善。</p>
+        </div>
+      </div>
+
+      <h3 style="margin-top:24px; margin-bottom:10px; font-size:1.05rem;">法人向けの4つの収益方式（すべて金額・条件は仮設定・要協議）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>収益方式</th>
+              <th>仕組み</th>
+              <th>相性の良い業種</th>
+              <th>管理システムでの運用</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 紹介契約</strong></td>
+              <td>提携先からお客様を紹介いただき、予約・成約時に紹介料（例：10%〜15% 仮）または相互送客を行う。</td>
+              <td>結婚相談所・式場・写真館</td>
+              <td>法人ごとの専用「紹介コード」を発行し、売上と紹介件数を自動集計。</td>
+            </tr>
+            <tr>
+              <td><strong>2. イベント開催</strong></td>
+              <td>ブライダルフェア・店頭イベント・婚活パーティーでのミニ診断やセミナーを定額受託（例：半日¥50,000〜 仮）。</td>
+              <td>ドレスショップ・アパレル・式場</td>
+              <td>参加者へデジタルカルテ（簡易版）を配布し、本診断へ誘導。</td>
+            </tr>
+            <tr>
+              <td><strong>3. 一括購入</strong></td>
+              <td>法人が診断チケットをまとめて購入（例：10名分セット）し、成約特典や福利厚生として配布。</td>
+              <td>結婚式場・結婚相談所</td>
+              <td>前払い一括入金でキャッシュフロー安定。利用状況を管理画面で共有。</td>
+            </tr>
+            <tr>
+              <td><strong>4. 継続契約</strong></td>
+              <td>月次での印象アップ研修、撮影スタイリング顧問、会員向け定期相談枠の契約（例：月額¥50,000〜 仮）。</td>
+              <td>企業・接客事業者・大手相談所</td>
+              <td>毎月の固定売上として経営ダッシュボードで管理。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section class="chapter allow-break" id="ch6">
+      <div class="chapter-header">
+        <span class="chapter-num en-accent">CHAPTER 06</span>
+        <h2>業務自動化（一人運営の最適化）</h2>
+        <p class="chapter-lead">「診断以外の事務作業」をシステムに任せることで、大平氏が本来の専門業務と休息の時間を確保します。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>業務プロセス</th>
+              <th>これまでの手動運用</th>
+              <th>システム導入後の自動化</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>予約受付</strong></td>
+              <td>LINEやメールで希望日・メニュー・人数を何度も往復確認</td>
+              <td>Web予約フォームでメニュー・希望日時・注意事項同意まで一括受付</td>
+            </tr>
+            <tr>
+              <td><strong>場所確定</strong></td>
+              <td>レンタルサロンの空きを確認し、手動で案内文を作成・送信</td>
+              <td>管理画面で「仮予約→場所確定」をワンクリック。確定案内を自動通知</td>
+            </tr>
+            <tr>
+              <td><strong>事前決済</strong></td>
+              <td>振込口座やSquareリンクを個別送付し、入金確認を手動突合</td>
+              <td>Stripeオンライン決済で自動確認。入金と同時に「予約確定」へ自動更新</td>
+            </tr>
+            <tr>
+              <td><strong>診断カルテ</strong></td>
+              <td>診断後にPDF資料を作成し、LINEやメールで個別にデータ送付</td>
+              <td>管理画面で診断結果を登録するだけで、顧客マイページに美しいカルテを即時発行</td>
+            </tr>
+            <tr>
+              <td><strong>アフターフォロー</strong></td>
+              <td>個別にLINEで季節の案内を送る手間がかかり、後回しになりがち</td>
+              <td>AIスタイリストが日常相談を受け、季節の変わり目に自動フォロー通知</td>
+            </tr>
+            <tr>
+              <td><strong>月額課金管理</strong></td>
+              <td>未導入（手動請求では継続課金が現実的でない）</td>
+              <td>Stripe Billingで毎月の自動決済・プラン変更・解約を完全自動化</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section class="chapter allow-break" id="ch7">
+      <div class="chapter-header">
+        <span class="chapter-num en-accent">CHAPTER 07</span>
+        <h2>売上・利益シミュレーション <span class="tag tag-hypo">すべて仮定値</span></h2>
+        <p class="chapter-lead">各項目を自由に調整し、売上だけでなく「変動費・固定費・営業利益」までリアルタイムに確認できます。</p>
+      </div>
+
+      <div class="notice-box">
+        <strong>試算上の注意（すべて「仮定」の数値です）</strong>
+        本シミュレーションの数値は実績ではなく、事業モデル検討のための仮定値です。実際の広告費・決済手数料・レンタルサロン費・外注費等に合わせて自由に数値を変更してご検証ください。
+      </div>
+
+      <div class="sim-preset-row no-print">
+        <button class="preset-btn active" onclick="applyPreset('phase1', this)">モデル①：立ち上げ期（現状＋仕組み化）</button>
+        <button class="preset-btn" onclick="applyPreset('phase2', this)">モデル②：安定期（会員30名＋法人1社）</button>
+        <button class="preset-btn" onclick="applyPreset('phase3', this)">モデル③：成長期（会員80名＋法人3社）</button>
+      </div>
+
+      <div class="sim-grid">
+        <div class="sim-controls">
+          <div class="sim-group-title">1. 売上パラメータ（月額・仮定）</div>
+          <div class="sim-row">
+            <label>月間診断人数（人）</label>
+            <input type="number" id="s_diag_count" value="12" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>平均診断単価（円）</label>
+            <input type="number" id="s_diag_price" value="28000" step="1000" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>月額会員数（人）</label>
+            <input type="number" id="s_sub_count" value="30" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>月額会員 平均単価（円）</label>
+            <input type="number" id="s_sub_price" value="2480" step="100" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>ショッピング同行・アフター件数（件）</label>
+            <input type="number" id="s_shop_count" value="4" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>平均アフター単価（円）</label>
+            <input type="number" id="s_shop_price" value="18000" step="1000" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>商品販売・紹介件数（件）</label>
+            <input type="number" id="s_prod_count" value="10" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>商品平均単価（円）</label>
+            <input type="number" id="s_prod_price" value="8000" step="500" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>商品粗利益率（%）</label>
+            <input type="number" id="s_prod_margin" value="25" min="0" max="100" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>法人契約・イベント件数（件）</label>
+            <input type="number" id="s_corp_count" value="1" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>法人契約 平均単価（円）</label>
+            <input type="number" id="s_corp_price" value="60000" step="5000" min="0" oninput="calcSim()" />
+          </div>
+
+          <div class="sim-group-title">2. コスト・経費パラメータ（月額・仮定）</div>
+          <div class="sim-row">
+            <label>決済手数料率（%）</label>
+            <input type="number" id="s_fee_rate" value="3.6" step="0.1" min="0" max="20" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>レンタルサロン・交通費等（1診断あたり円）</label>
+            <input type="number" id="s_salon_cost" value="3500" step="500" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>広告費（月額円）</label>
+            <input type="number" id="s_ad_cost" value="30000" step="5000" min="0" oninput="calcSim()" />
+          </div>
+          <div class="sim-row">
+            <label>システム・AI API・外注費等（月額円）</label>
+            <input type="number" id="s_fixed_cost" value="25000" step="5000" min="0" oninput="calcSim()" />
+          </div>
+        </div>
+
+        <div class="sim-results">
+          <div class="kpi-main">
+            <div class="kpi-label">月間総売上（仮定）</div>
+            <div class="kpi-value" id="r_total_rev">¥0</div>
+            <div style="font-size:12px; color:#C9C0B8; margin-top:4px;">年商換算：<span id="r_annual_rev">¥0</span></div>
+          </div>
+
+          <div class="kpi-main">
+            <div class="kpi-label">月間営業利益（仮定）</div>
+            <div class="kpi-value profit" id="r_profit">¥0</div>
+            <div style="font-size:12px; color:#DFC6EC; margin-top:4px;">営業利益率：<span id="r_profit_rate">0%</span> ／ 年間利益換算：<span id="r_annual_profit">¥0</span></div>
+          </div>
+
+          <ul class="sim-breakdown">
+            <li><span>① 診断売上</span><strong id="r_diag_rev">¥0</strong></li>
+            <li><span>② 月額会員売上（継続）</span><strong id="r_sub_rev">¥0</strong></li>
+            <li><span>③ 同行・アフター売上</span><strong id="r_shop_rev">¥0</strong></li>
+            <li><span>④ 商品販売売上</span><strong id="r_prod_rev">¥0</strong></li>
+            <li><span>⑤ 法人契約売上</span><strong id="r_corp_rev">¥0</strong></li>
+            <li style="margin-top:8px; color:#F0C6C6;"><span>変動費（原価・決済・サロン費）</span><strong id="r_var_cost">-¥0</strong></li>
+            <li style="color:#F0C6C6;"><span>固定費（広告・システム・外注）</span><strong id="r_fix_cost">-¥0</strong></li>
+            <li class="total"><span>ストック＋法人売上比率</span><strong id="r_stock_ratio">0%</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section class="chapter allow-break" id="ch8">
+      <div class="chapter-header">
+        <span class="chapter-num en-accent">CHAPTER 08</span>
+        <h2>導入ロードマップとColletの将来像</h2>
+        <p class="chapter-lead">一度にすべてを完璧にするのではなく、負担の少ない順番で5段階に分けて着実に育てていきます。</p>
+      </div>
+
+      <div class="roadmap-list">
+        <div class="roadmap-item">
+          <div style="font-size:11px; color:var(--accent-lilac); font-weight:700;">PHASE 01</div>
+          <h3>第1段階：顧客・診断カルテ・予約管理</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted);">Web予約フォームと顧客管理・デジタル診断カルテを導入し、まずは日々の事務作業と資料作成の時間を削減します。</p>
+        </div>
+        <div class="roadmap-item">
+          <div style="font-size:11px; color:var(--accent-lilac); font-weight:700;">PHASE 02</div>
+          <h3>第2段階：事前決済・LINE連携・顧客フォロー</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted);">Stripe事前決済と公式LINE通知を連携。入金確認・予約確定連絡・来店リマインド・季節のフォローを自動化します。</p>
+        </div>
+        <div class="roadmap-item">
+          <div style="font-size:11px; color:var(--accent-lilac); font-weight:700;">PHASE 03</div>
+          <h3>第3段階：AIスタイリスト・月額会員</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted);">既存の診断済みお客様からテスト販売を開始。フィードバックを反映しながらAIスタイル会員・専門家サポート会員を本格展開します。</p>
+        </div>
+        <div class="roadmap-item">
+          <div style="font-size:11px; color:var(--accent-lilac); font-weight:700;">PHASE 04</div>
+          <h3>第4段階：商品販売・セレクト紹介</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted);">診断タイプ別に厳選したコスメ・ファッションアイテムの紹介機能を稼働し、在庫リスクを抑えた物販収益を上乗せします。</p>
+        </div>
+        <div class="roadmap-item">
+          <div style="font-size:11px; color:var(--accent-lilac); font-weight:700;">PHASE 05</div>
+          <h3>第5段階：法人提携・全国展開</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted);">那須高原・宇都宮周辺の式場・結婚相談所・写真館との紹介契約・イベントを拡大しつつ、オンライン会員を全国へ広げます。</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:20px;">
+        <h3>大平氏との初回すり合わせ「要確認」リスト <span class="tag tag-tbd">要確認</span></h3>
+        <ul>
+          <li>ペア割の具体的な割引条件・金額および、婚活向け新設メニューの有無</li>
+          <li>月額会員（¥1,980 / ¥4,980 仮）の正式価格と、専門家サポート会員の月間定員数</li>
+          <li>レンタルサロン候補場所のリストと、キャンセル規定（7日前〜の実費）のシステム表示文言</li>
+          <li>決済手段の移行方針（現在のSquare決済・銀行振込と、今後のStripe決済の併用可否）</li>
+          <li>法人提携の優先候補先（那須高原の結婚式場・近隣の結婚相談所・フォトスタジオ等）</li>
+        </ul>
+      </div>
+
+      <div class="vision-banner">
+        <span class="en-accent">OUR FUTURE VISION</span>
+        <p>診断から始まり、その人の人生のさまざまな場面で<br />ファッションと印象づくりを支える、<br />長期的なスタイルパートナーへ。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const fmt = (n) => '¥' + Math.round(n).toLocaleString('ja-JP');
+
+    const presets = {
+      phase1: {
+        diag_count: 10, diag_price: 26000,
+        sub_count: 10, sub_price: 1980,
+        shop_count: 2, shop_price: 16500,
+        prod_count: 5, prod_price: 6000, prod_margin: 20,
+        corp_count: 0, corp_price: 50000,
+        fee_rate: 3.6, salon_cost: 3500, ad_cost: 15000, fixed_cost: 15000
+      },
+      phase2: {
+        diag_count: 12, diag_price: 28000,
+        sub_count: 30, sub_price: 2480,
+        shop_count: 4, shop_price: 18000,
+        prod_count: 10, prod_price: 8000, prod_margin: 25,
+        corp_count: 1, corp_price: 60000,
+        fee_rate: 3.6, salon_cost: 3500, ad_cost: 30000, fixed_cost: 25000
+      },
+      phase3: {
+        diag_count: 15, diag_price: 30000,
+        sub_count: 80, sub_price: 2680,
+        shop_count: 6, shop_price: 20000,
+        prod_count: 25, prod_price: 9000, prod_margin: 28,
+        corp_count: 3, corp_price: 80000,
+        fee_rate: 3.6, salon_cost: 3500, ad_cost: 50000, fixed_cost: 40000
+      }
+    };
+
+    function applyPreset(key, btn) {
+      const p = presets[key];
+      if (!p) return;
+      document.getElementById('s_diag_count').value = p.diag_count;
+      document.getElementById('s_diag_price').value = p.diag_price;
+      document.getElementById('s_sub_count').value = p.sub_count;
+      document.getElementById('s_sub_price').value = p.sub_price;
+      document.getElementById('s_shop_count').value = p.shop_count;
+      document.getElementById('s_shop_price').value = p.shop_price;
+      document.getElementById('s_prod_count').value = p.prod_count;
+      document.getElementById('s_prod_price').value = p.prod_price;
+      document.getElementById('s_prod_margin').value = p.prod_margin;
+      document.getElementById('s_corp_count').value = p.corp_count;
+      document.getElementById('s_corp_price').value = p.corp_price;
+      document.getElementById('s_fee_rate').value = p.fee_rate;
+      document.getElementById('s_salon_cost').value = p.salon_cost;
+      document.getElementById('s_ad_cost').value = p.ad_cost;
+      document.getElementById('s_fixed_cost').value = p.fixed_cost;
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      calcSim();
+    }
+
+    function calcSim() {
+      const val = (id) => Math.max(0, Number(document.getElementById(id).value) || 0);
+      const diagRev = val('s_diag_count') * val('s_diag_price');
+      const subRev = val('s_sub_count') * val('s_sub_price');
+      const shopRev = val('s_shop_count') * val('s_shop_price');
+      const prodRev = val('s_prod_count') * val('s_prod_price');
+      const corpRev = val('s_corp_count') * val('s_corp_price');
+
+      const totalRev = diagRev + subRev + shopRev + prodRev + corpRev;
+      const prodCost = prodRev * (1 - Math.min(100, val('s_prod_margin')) / 100);
+      const feeCost = totalRev * (val('s_fee_rate') / 100);
+      const salonCost = val('s_diag_count') * val('s_salon_cost');
+      const varCost = prodCost + feeCost + salonCost;
+      const fixCost = val('s_ad_cost') + val('s_fixed_cost');
+      const profit = totalRev - varCost - fixCost;
+      const profitRate = totalRev > 0 ? (profit / totalRev) * 100 : 0;
+      const stockRatio = totalRev > 0 ? ((subRev + corpRev) / totalRev) * 100 : 0;
+
+      document.getElementById('r_total_rev').textContent = fmt(totalRev);
+      document.getElementById('r_annual_rev').textContent = fmt(totalRev * 12);
+      document.getElementById('r_profit').textContent = fmt(profit);
+      document.getElementById('r_annual_profit').textContent = fmt(profit * 12);
+      document.getElementById('r_profit_rate').textContent = profitRate.toFixed(1) + '%';
+
+      document.getElementById('r_diag_rev').textContent = fmt(diagRev);
+      document.getElementById('r_sub_rev').textContent = fmt(subRev);
+      document.getElementById('r_shop_rev').textContent = fmt(shopRev);
+      document.getElementById('r_prod_rev').textContent = fmt(prodRev);
+      document.getElementById('r_corp_rev').textContent = fmt(corpRev);
+      document.getElementById('r_var_cost').textContent = '-' + fmt(varCost);
+      document.getElementById('r_fix_cost').textContent = '-' + fmt(fixCost);
+      document.getElementById('r_stock_ratio').textContent = stockRatio.toFixed(1) + '%';
+    }
+
+    // 初期表示はモデル②（安定期）
+    applyPreset('phase2', document.querySelectorAll('.preset-btn')[1]);
+  </script>
+</body>
+</html>

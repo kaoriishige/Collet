@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // 顧客プロフィール・会員ステータス
+    match /customers/{customerId} {
+      allow read: if isOwner(customerId) || isAdmin();
+      allow create: if isOwner(customerId) || isAdmin();
+      allow update: if isOwner(customerId) || isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // デジタル診断カルテ（本人閲覧のみ・登録編集は管理者のみ）
+    match /kartes/{customerId} {
+      allow read: if isOwner(customerId) || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // 予約情報
+    match /reservations/{reservationId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.customerId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.customerId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // AI相談履歴
+    match /consultations/{consultationId} {
+      allow read: if isAdmin() || (isSignedIn() && resource.data.customerId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.customerId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // 法人パートナー・経営分析データ（管理者専用）
+    match /partners/{partnerId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /analytics/{docId} {
+      allow read, write: if isAdmin();
+    }
+
+    // お知らせ・公開メニュー（全ユーザー閲覧可・管理者のみ編集）
+    match /announcements/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

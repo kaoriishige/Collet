@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    function isImageUnder5MB() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // 診断写真（管理者アップロード・本人と管理者のみ閲覧）
+    match /kartes/{customerId}/{allPaths=**} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == customerId);
+      allow write: if isAdmin() && isImageUnder5MB();
+    }
+
+    // AIスタイリスト相談用の洋服写真（本人アップロード・本人と管理者のみ閲覧）
+    match /consultations/{customerId}/{allPaths=**} {
+      allow read: if isAdmin() || (isSignedIn() && request.auth.uid == customerId);
+      allow write: if (isAdmin() || (isSignedIn() && request.auth.uid == customerId)) && isImageUnder5MB();
+    }
+  }
+}
